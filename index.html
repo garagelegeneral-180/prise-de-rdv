@@ -134,6 +134,8 @@ aside.side h2{font-size:1.3rem}
 .accueil ol li{margin:4px 0}
 .foot{padding-block:24px 32px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#idVehs button{min-height:48px}
+#idVehs button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
 </style>
 </head>
 <body>
@@ -149,7 +151,7 @@ aside.side h2{font-size:1.3rem}
 
   <div class="layout">
     <main>
-      <ol class="progress" id="progress"><li>Travaux</li><li>Véhicule</li><li>Moment</li><li>Coordonnées</li></ol>
+      <ol class="progress" id="progress"><li>Travaux</li><li>Vous et votre véhicule</li><li>Moment</li><li>Confirmation</li></ol>
 
       <section class="pane" data-step="0">
         <h2>De quoi votre véhicule a-t-il besoin?</h2>
@@ -168,7 +170,21 @@ aside.side h2{font-size:1.3rem}
       </section>
 
       <section class="pane" data-step="1" hidden>
-        <h2>Votre véhicule</h2>
+        <h2>Vos coordonnées</h2>
+        <p class="sub" style="margin:0">Entrez votre cellulaire : si vous êtes déjà client, on retrouve votre dossier et vos véhicules.</p>
+        <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
+          <label style="flex:1;min-width:200px">Cellulaire<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="819 555-1234"></label>
+          <button type="button" id="idBtn">Me retrouver</button>
+        </div>
+        <p class="muted" id="idMsg" role="status" hidden></p>
+        <div class="fields">
+          <label class="full">Nom complet<input id="nom" autocomplete="name" maxlength="80"></label>
+          <label class="full">Courriel (optionnel)<input id="courriel" type="email" autocomplete="email" maxlength="120"></label>
+          <label class="trap" aria-hidden="true">Site web<input id="site" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="muted">La confirmation de votre rendez-vous vous sera envoyée par texto à ce numéro.</p>
+        <h2 style="font-size:1.25rem">Votre véhicule</h2>
+        <div id="idVehs" style="display:grid;gap:8px" hidden></div>
         <div class="fields">
           <label>Année<input id="vAnnee" inputmode="numeric" maxlength="4" placeholder="2019"></label>
           <label>Marque<input id="vMarque" maxlength="40" placeholder="Toyota"></label>
@@ -197,14 +213,7 @@ aside.side h2{font-size:1.3rem}
       </section>
 
       <section class="pane" data-step="3" hidden>
-        <h2>Vos coordonnées</h2>
-        <div class="fields">
-          <label class="full">Nom complet<input id="nom" autocomplete="name" maxlength="80"></label>
-          <label>Cellulaire<input id="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
-          <label>Courriel (optionnel)<input id="courriel" type="email" autocomplete="email" maxlength="120"></label>
-          <label class="trap" aria-hidden="true">Site web<input id="site" tabindex="-1" autocomplete="off"></label>
-        </div>
-        <p class="muted">La confirmation de votre rendez-vous vous sera envoyée par texto à ce numéro. Inscrivez un numéro de cellulaire.</p>
+        <h2>Confirmation</h2>
         <label>Autre chose à nous dire? (optionnel)<textarea id="notes" rows="2" maxlength="300"></textarea></label>
         <dl class="recap" id="recap"></dl>
         <p class="err" id="msg" role="alert" hidden></p>
@@ -300,7 +309,7 @@ const serveur = (fn, ...args) => {
     google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](...args));
   const req = fn === "getDispos"
     ? fetch(API_RDV + "?api=dispos&_=" + Date.now())
-    : fetch(API_RDV, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: fn === "estime" ? "estime" : "reserver", f: args[0] }) });
+    : fetch(API_RDV, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: fn === "estime" || fn === "identifier" ? fn : "reserver", f: args[0] }) });
   return req
     .then(r => r.json(), () => { throw new Error("Connexion impossible. Vérifiez votre Internet et réessayez."); })
     .then(j => { if (!j || j.erreur || !j.ok) throw new Error((j && j.erreur) || "Réponse invalide du serveur."); return j.data; });
@@ -406,12 +415,53 @@ function recapRows() {
 }
 const telOk = () => /^1?\d{10}$/.test($("tel").value.replace(/\D/g, ""));
 const mailOk = () => { const v = $("courriel").value.trim(); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+/* ===== Identification par le cellulaire (2026-12-02) ===== */
+const champsVeh = () => ["vAnnee", "vMarque", "vModele"].map(id => $(id).closest("label"));
+function montrerChampsVeh(oui) { champsVeh().forEach(l => l.hidden = !oui); }
+function choisirVeh(v) {
+  st.vehId = v ? v.id : 0;
+  if (v) { $("vAnnee").value = String(v.a || ""); $("vMarque").value = v.m || ""; $("vModele").value = v.mo || ""; }
+  else if (st.vehAuto) { $("vAnnee").value = ""; $("vMarque").value = ""; $("vModele").value = ""; }
+  st.vehAuto = !!v;
+  montrerChampsVeh(!v);
+  [...$("idVehs").children].forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.id === (v ? v.id : 0))));
+  update();
+}
+let idDernier = "";
+async function identifier(force) {
+  const msg = $("idMsg"), box = $("idVehs"), tel = $("tel").value.replace(/\D/g, "").slice(-10);
+  if (tel.length !== 10) { if (force) { msg.hidden = false; msg.textContent = "Entrez les 10 chiffres de votre cellulaire."; } return; }
+  if (tel === idDernier && !force) return;
+  idDernier = tel;
+  msg.hidden = false; msg.textContent = "Recherche de votre dossier…"; $("idBtn").disabled = true;
+  try {
+    const r = await serveur("identifier", { tel });
+    box.replaceChildren(); st.vehId = 0;
+    if (!r || !r.trouve) { if (st.nomAuto) { $("nom").value = ""; st.nomAuto = false; } if (st.vehAuto) choisirVeh(null); msg.textContent = "Bienvenue! Ce numéro n'est pas encore à notre dossier : inscrivez votre nom et votre véhicule."; box.hidden = true; montrerChampsVeh(true); update(); return; }
+    msg.textContent = "Bonjour " + (r.nom || r.prenom || "") + "! Choisissez le véhicule que vous apportez.";
+    if (r.nom) { $("nom").value = r.nom; st.nomAuto = true; }
+    [...r.vehicules, null].forEach(v => {
+      const b = document.createElement("button"); b.type = "button"; b.dataset.id = v ? v.id : 0;
+      b.textContent = v ? [v.a, v.m, v.mo].filter(Boolean).join(" ") || "Véhicule" : "Un autre véhicule";
+      b.style.textAlign = "left"; b.setAttribute("aria-pressed", "false");
+      b.onclick = () => choisirVeh(v);
+      box.append(b);
+    });
+    box.hidden = false;
+    if (r.vehicules.length === 1) choisirVeh(r.vehicules[0]); else { montrerChampsVeh(!r.vehicules.length); update(); }
+  } catch (e) { idDernier = ""; msg.textContent = msgErreur(e) || "Recherche impossible pour le moment : inscrivez votre nom et votre véhicule."; }
+  finally { $("idBtn").disabled = false; }
+}
+$("idBtn").onclick = () => identifier(true);
+$("tel").addEventListener("input", () => { if ($("tel").value.replace(/\D/g, "").length >= 10) identifier(false); });
+$("tel").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); identifier(true); } });
+["vAnnee", "vMarque", "vModele"].forEach(id => $(id).addEventListener("input", () => { if (st.vehId) { st.vehId = 0; st.vehAuto = false; [...$("idVehs").children].forEach(b => b.setAttribute("aria-pressed", "false")); } }));
 function canNext() {
   if (st.busy) return false;
   if (st.step === 0) return st.servs.length > 0 && (!st.servs.includes("Autre") || $("autre").value.trim()) && (!aReparation() || st.dejaDiag !== null);
-  if (st.step === 1) return !!vehTxt();
+  if (st.step === 1) return $("nom").value.trim() && telOk() && mailOk() && !!vehTxt();
   if (st.step === 2) return !!st.slot;
-  if (st.step === 3) return $("nom").value.trim() && telOk() && mailOk() && !st.demo;
+  if (st.step === 3) return $("nom").value.trim() && telOk() && mailOk() && !!vehTxt() && !st.demo;
   return false;
 }
 function update() {
@@ -484,7 +534,7 @@ async function book() {
   try {
     const r = await serveur(st.estime ? "estime" : "reserver", {
       photos: Object.entries(st.photos).map(([type, data]) => ({ type, data })),
-      nom: $("nom").value, tel: $("tel").value, courriel: $("courriel").value, site: $("site").value,
+      nom: $("nom").value, tel: $("tel").value, courriel: $("courriel").value, site: $("site").value, vehiculeId: st.vehId || 0,
       servs: st.servs, dejaDiag: st.dejaDiag === true, autre: $("autreLbl").hidden ? "" : $("autre").value, annee: $("vAnnee").value, marque: $("vMarque").value, modele: $("vModele").value,
       pneus: $("pneuLbl").hidden ? "" : $("vPneus").value, mode: st.mode, notes: $("notes").value,
       day: st.estime ? "" : st.day, t: st.estime ? 0 : st.slot.t
