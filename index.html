@@ -166,6 +166,7 @@ aside.side h2{font-size:1.3rem}
         </div>
         <button type="button" class="estime-lien" id="estimeBtn" aria-pressed="false">Je veux seulement un estimé, sans rendez-vous</button>
         <p class="muted" id="estimeTxt" hidden>On vous prépare un estimé et on vous l'envoie. Ça ne vous engage à rien et ne réserve pas de plage horaire.</p>
+        <label id="precLbl" hidden>Une précision sur vos travaux? (optionnel)<textarea id="prec" rows="2" maxlength="300" placeholder="Ex. lumière de frein arrière à remplacer, pneus d'hiver déjà sur jantes, bruit côté gauche…"></textarea></label>
         <label id="autreLbl" hidden><span id="autreTitre">Décrivez le problème</span><textarea id="autre" rows="2" maxlength="300" placeholder="Bruit en freinant, voyant moteur allumé…"></textarea></label>
       </section>
 
@@ -369,6 +370,7 @@ function renderServices() {
     $("services").append(b);
   });
   $("autreLbl").hidden = !besoinProbleme();
+  $("precLbl").hidden = !st.servs.length || !$("autreLbl").hidden;
   $("autreTitre").textContent = st.servs.includes("Autre") ? "Décrivez le problème" : "Décrivez le problème (optionnel)";
   $("diagQ").hidden = !aReparation();
   [...$("diagSeg").children].forEach(x => x.setAttribute("aria-pressed", String(st.dejaDiag) === x.dataset.v));
@@ -407,9 +409,11 @@ function renderDays() {
   });
 }
 const vehTxt = () => [$("vAnnee").value, $("vMarque").value, $("vModele").value].map(x => x.trim()).filter(Boolean).join(" ");
+const precTxt = () => $("precLbl").hidden ? "" : $("prec").value.trim();
 function recapRows() {
   return [["Travaux", st.servs.length ? st.servs.join(", ") : "—"], ["Véhicule", vehTxt() || "—"],
     ...(st.estime ? [["Demande", "Estimé seulement, sans rendez-vous"]] : [["Quand", st.slot ? `${dayLong(st.day)} à ${fmtFr(st.slot.t)}` : "—"], ["Pendant", st.mode === "depot" ? "Vous laissez le véhicule" : "Vous attendez sur place"]]),
+    ...(precTxt() ? [["Précision", precTxt()]] : []),
     ...(Object.keys(st.photos).length ? [["Photos", Object.keys(st.photos).join(", ")]] : [])]
     .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
 }
@@ -524,7 +528,7 @@ function renderPhotos() {
   });
 }
 renderPhotos();
-["autre", "vAnnee", "vMarque", "vModele", "nom", "tel", "courriel"].forEach(id => $(id).addEventListener("input", update));
+["prec", "autre", "vAnnee", "vMarque", "vModele", "nom", "tel", "courriel"].forEach(id => $(id).addEventListener("input", update));
 $("diagSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.dejaDiag = b.dataset.v === "true"; st.slot = null; renderServices(); update(); };
 $("mode").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.mode = b.dataset.v; [...$("mode").children].forEach(x => x.setAttribute("aria-pressed", x === b)); update(); };
 
@@ -536,7 +540,7 @@ async function book() {
       photos: Object.entries(st.photos).map(([type, data]) => ({ type, data })),
       nom: $("nom").value, tel: $("tel").value, courriel: $("courriel").value, site: $("site").value, vehiculeId: st.vehId || 0,
       servs: st.servs, dejaDiag: st.dejaDiag === true, autre: $("autreLbl").hidden ? "" : $("autre").value, annee: $("vAnnee").value, marque: $("vMarque").value, modele: $("vModele").value,
-      pneus: $("pneuLbl").hidden ? "" : $("vPneus").value, mode: st.mode, notes: $("notes").value,
+      pneus: $("pneuLbl").hidden ? "" : $("vPneus").value, mode: st.mode, precision: precTxt(), notes: [precTxt() && "Précision du client : " + precTxt(), $("notes").value.trim()].filter(Boolean).join(" · "),
       day: st.estime ? "" : st.day, t: st.estime ? 0 : st.slot.t
     });
     remember();
