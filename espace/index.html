@@ -80,6 +80,14 @@ tr.tot td{font-weight:700;border-bottom:0}
 .membre .info span small{display:block;font-weight:400;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .membre img{position:absolute;right:16px;top:14px;height:46px;opacity:.9;mix-blend-mode:multiply}
 .bienvenue{border:1px solid var(--gold-lo);background:var(--soft);border-radius:10px;padding:12px 14px}
+.note{border-left:3px solid var(--gold);background:var(--soft);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.92rem;color:var(--ink)}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;justify-self:start}
+.badge.attente{border:1px solid var(--gold);color:var(--gold)}.badge.ok{background:var(--ok);color:#0f1a12}
+.jours,.heures{display:flex;flex-wrap:wrap;gap:6px}
+.jours button,.heures button,.seg button{min-height:40px;padding:8px 12px}
+.jours button[aria-pressed="true"],.heures button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--or);color:var(--accent-ink);border-color:var(--gold-lo)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.estime-act{padding:0 14px 14px;display:grid;gap:8px}
 footer{color:var(--muted);font-size:.88rem;display:grid;gap:6px}
 .piege{position:absolute;left:-9999px}
 @media (max-width:520px){td{padding:6px 8px}.logo{height:46px}}
@@ -139,8 +147,20 @@ footer{color:var(--muted);font-size:.88rem;display:grid;gap:6px}
     </section>
     <section class="pane" id="sRdv" hidden><h2>Prochain rendez-vous</h2><div class="grid" id="lRdv"></div></section>
     <section class="pane"><h2>Mes véhicules</h2><div class="grid" id="lVeh"></div></section>
-    <section class="pane" id="sEst" hidden><h2>Mes estimés</h2><div style="display:grid;gap:8px" id="lEst"></div></section>
-    <section class="pane"><h2>Historique</h2><div style="display:grid;gap:8px" id="lHist"></div></section>
+    <section class="pane" id="sEst" hidden><h2>Estimés en attente</h2><p class="muted" style="margin:0">Choisissez vous-même votre plage horaire : le garage confirme ensuite par courriel.</p><div style="display:grid;gap:8px" id="lEst"></div></section>
+    <section class="pane" id="planif" hidden>
+      <h2>Planifier les travaux</h2>
+      <div id="pInfo" class="muted"></div>
+      <div class="seg" id="pMode"><button type="button" data-m="attente" aria-pressed="true">J'attends sur place</button><button type="button" data-m="depot" aria-pressed="false">Je laisse le véhicule</button></div>
+      <div class="jours" id="pJours"></div>
+      <div class="heures" id="pHeures"></div>
+      <div id="pMsg" class="msg" hidden></div>
+      <div class="row"><button class="primary" id="pOk" disabled>Réserver cette plage</button><button type="button" id="pAnnuler">Annuler</button></div>
+    </section>
+    <section class="pane" id="sMsg" hidden><h2>Messages du garage</h2><div style="display:grid;gap:8px" id="lMsg"></div></section>
+    <section class="pane"><h2>Historique</h2>
+      <p class="note" id="noteHist" style="margin:0">Votre historique en ligne commence à l'automne 2026, quand nous avons changé de système. Pour une facture ou des travaux plus anciens, appelez-nous au 819 239-7671 : on vous les retrouvera.</p>
+      <div style="display:grid;gap:8px" id="lHist"></div></section>
     <footer>
       <div id="maj"></div>
       <div>Une question sur un estimé? Appelez-nous au <a id="telG" href="tel:+18192397671">819 239-7671</a>.</div>
@@ -241,6 +261,7 @@ function afficher(d) {
   $("qui").textContent = d.courriel;
   $("maj").textContent = d.maj ? "Données du garage à jour au " + new Date(d.maj).toLocaleString("fr-CA", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + "." : "";
   montrer("dossier");
+  $("planif").hidden = true;
   rendre();
 }
 
@@ -257,7 +278,9 @@ function rendre() {
   $("sRdv").hidden = !x.rdv.length; $("lRdv").textContent = "";
   x.rdv.forEach(r => $("lRdv").append(el("div", { class: "card rdv" },
     el("h3", { text: jourLong(r.date) + (r.heure ? " à " + heure(r.heure) : "") }),
-    el("div", { class: "muted", text: vehs[r.vehicule] ? nomVeh(vehs[r.vehicule]) : "" }))));
+    r.statut === "Confirmé" ? el("span", { class: "badge ok", text: "Confirmé ✓" })
+      : r.statut === "À confirmer" ? el("span", { class: "badge attente", text: "En attente de confirmation du garage" }) : null,
+    el("div", { class: "muted", text: [vehs[r.vehicule] ? nomVeh(vehs[r.vehicule]) : "", r.vente ? "Estimé n° " + r.vente : ""].filter(Boolean).join(" · ") }))));
 
   /* Véhicules */
   $("lVeh").textContent = "";
@@ -274,16 +297,21 @@ function rendre() {
   });
 
   /* Estimés et historique */
-  const est = x.ventes.filter(s => s.type === "estime");
+  const est = x.ventes.filter(s => s.type === "estime" && !s.planifie);
   const hist = x.ventes.filter(s => s.type !== "estime");
   $("sEst").hidden = !est.length;
-  $("lEst").textContent = ""; est.forEach(s => $("lEst").append(vente(s, vehs)));
+  $("lEst").textContent = ""; est.forEach(s => $("lEst").append(vente(s, vehs, true)));
+
+  /* Messages du garage */
+  $("sMsg").hidden = !(x.messages || []).length; $("lMsg").textContent = "";
+  (x.messages || []).forEach(m => $("lMsg").append(el("div", { class: "card" },
+    el("div", { class: "k", text: m.date }), el("div", { text: m.texte }))));
   $("lHist").textContent = "";
   if (!hist.length) $("lHist").append(el("p", { class: "muted", text: "Aucune facture pour l'instant." }));
   hist.forEach(s => $("lHist").append(vente(s, vehs)));
 }
 
-function vente(s, vehs) {
+function vente(s, vehs, planifiable) {
   const titre = { estime: "Estimé", facture: "Facture", en_cours: "Travaux en cours" }[s.type];
   const tb = el("table");
   s.lignes.forEach(l => tb.append(el("tr", {},
@@ -292,12 +320,71 @@ function vente(s, vehs) {
     el("td", { class: "n", text: l.total ? argent(l.total) : "" }))));
   tb.append(el("tr", {}, el("td", { text: "Sous-total" }), el("td"), el("td", { class: "n", text: argent(s.sous_total) })));
   tb.append(el("tr", { class: "tot" }, el("td", { text: "Total avec taxes" }), el("td"), el("td", { class: "n", text: argent(s.total) })));
-  return el("details", { class: "vente" },
+  const d = el("details", { class: "vente" },
     el("summary", {},
       el("span", { class: "t" }, el("span", { class: "tag " + s.type, text: titre }), "n° " + s.no),
       el("span", { class: "m", text: argent(s.total) }),
       el("span", { class: "s", text: [jour(s.date), vehs[s.vehicule] ? nomVeh(vehs[s.vehicule]) : ""].filter(Boolean).join(" · ") })),
     tb);
+  if (!planifiable) return d;
+  const act = el("div", { class: "estime-act" });
+  if ((s.minutes || 60) > 420) act.append(el("p", { class: "muted", style: "margin:0", text: "Ce travail prend plus d'une journée : appelez-nous au 819 239-7671 pour le planifier." }));
+  else {
+    const b = el("button", { type: "button", class: "primary", text: "Planifier ce travail" });
+    b.onclick = () => ouvrirPlanif(s, vehs);
+    act.append(el("div", { class: "row" }, b, el("span", { class: "muted", text: "Durée prévue : " + duree(s.minutes || 60) })));
+  }
+  return el("div", { style: "display:grid;border:1px solid var(--line);border-radius:8px;overflow:hidden" }, d, act);
+}
+const duree = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : "");
+const hTxt = t => Math.floor(t / 60) + " h " + String(t % 60).padStart(2, "0");
+
+/* ===== Planifier un estimé ===== */
+let P = null;
+async function ouvrirPlanif(s, vehs) {
+  P = { s, jour: null, t: null, mode: "attente", jours: [] };
+  $("pInfo").textContent = "Estimé n° " + s.no + (vehs[s.vehicule] ? " · " + nomVeh(vehs[s.vehicule]) : "") + " · durée prévue " + duree(s.minutes || 60);
+  $("pJours").textContent = ""; $("pHeures").textContent = ""; $("pOk").disabled = true;
+  message($("pMsg"), "Recherche des plages libres…");
+  $("planif").hidden = false; $("planif").scrollIntoView({ behavior: "smooth", block: "start" });
+  try {
+    const r = await serveur({ api: "portail_plages", s: session(), sid: s.sid });
+    if (r.trop_long) { message($("pMsg"), "Ce travail prend plus d'une journée : appelez-nous au 819 239-7671 pour le planifier.", "err"); return; }
+    P.jours = r.jours || [];
+    if (!P.jours.length) { message($("pMsg"), "Aucune plage libre dans les deux prochaines semaines. Appelez-nous au 819 239-7671.", "err"); return; }
+    message($("pMsg"), "");
+    P.jours.forEach(j => {
+      const b = el("button", { type: "button", "aria-pressed": "false", text: jourLong(j.day) });
+      b.onclick = () => { P.jour = j.day; P.t = null; $("pOk").disabled = true; [...$("pJours").children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); heures(j); };
+      $("pJours").append(b);
+    });
+  } catch (e) { erreurSession(e, $("pMsg")); }
+}
+function heures(j) {
+  $("pHeures").textContent = "";
+  j.plages.forEach(t => {
+    const b = el("button", { type: "button", "aria-pressed": "false", text: hTxt(t) });
+    b.onclick = () => { P.t = t; $("pOk").disabled = false; [...$("pHeures").children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); };
+    $("pHeures").append(b);
+  });
+}
+$("pMode").onclick = ev => { const b = ev.target.closest("button"); if (!b || !P) return; P.mode = b.dataset.m; [...$("pMode").children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); };
+$("pAnnuler").onclick = () => { $("planif").hidden = true; P = null; };
+$("pOk").onclick = async () => {
+  if (!P || !P.jour || P.t == null) return;
+  $("pOk").disabled = true; message($("pMsg"), "Réservation…");
+  try {
+    await serveur({ api: "portail_planifier", s: session(), sid: P.s.sid, day: P.jour, t: P.t, mode: P.mode });
+    message($("pMsg"), "C'est réservé : " + jourLong(P.jour) + " à " + hTxt(P.t) + ". Le garage va confirmer, et vous recevrez la confirmation par courriel.", "ok");
+    $("pJours").textContent = ""; $("pHeures").textContent = "";
+    afficher(await serveur({ api: "portail_dossier", s: session() }));
+    $("planif").hidden = false;
+  } catch (e) { erreurSession(e, $("pMsg")); $("pOk").disabled = false; }
+};
+function session() { try { return localStorage.getItem(CLE); } catch { return null; } }
+function erreurSession(e, cible) {
+  if (estSession(e)) { try { localStorage.removeItem(CLE); } catch {} montrer("accueil"); message($("mLien"), sansPrefixe(e), "err"); return; }
+  message(cible, sansPrefixe(e), "err");
 }
 
 /* Réserver : on remplit d'avance la page de prise de RDV (même site) */
