@@ -54,6 +54,9 @@ header{display:grid;gap:4px;padding-bottom:8px;border-bottom:2px solid var(--ink
 h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,4vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
 .marque{display:flex;align-items:center;gap:14px}.logo{height:62px;width:auto;flex:0 0 auto}
 @media (max-width:420px){.logo{height:50px}}
+.vip-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:linear-gradient(100deg,#7a5410,#c99a2e 30%,#f1d98a 50%,#c99a2e 70%,#8c6216);color:#1d1a14;border:1px solid #8c6216;font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.03em;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(140,98,22,.35)}
+.vip-btn:hover{filter:brightness(1.08)}.vip-btn:focus-visible{outline:2px solid #8c6216;outline-offset:2px}
+@media (max-width:520px){.marque{flex-wrap:wrap}.vip-btn{margin-left:0;width:100%;justify-content:center}}
 .addr{color:var(--muted);font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 14px}
 .banner{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:.92rem}
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
@@ -144,6 +147,7 @@ aside.side h2{font-size:1.3rem}
     <div class="marque">
       <img class="logo" src="logo.png" alt="Garage Le Général – Pneus et mécanique" width="85" height="62">
       <div><span class="eyebrow">Garage Le Général</span><h1>Prise de RDV</h1></div>
+      <a class="vip-btn" href="https://garagelegeneral-180.github.io/prise-de-rdv/espace/" target="_top">★ Portail client</a>
     </div>
     <div class="addr"><span>180, rue Galt Ouest, Sherbrooke</span><span>Lun. au ven., 9 h à 17 h</span><span class="tel"></span></div>
   </header>
