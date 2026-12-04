@@ -190,11 +190,35 @@ details.retires summary{cursor:pointer;color:var(--muted)}
           <div class="nom" id="cNom"></div>
           <div class="info"><span><small>Client depuis</small><b id="cDepuis"></b></span><span><small>Véhicules</small><b id="cVeh"></b></span></div>
         </div>
-        <div class="row"><button id="bSortir">Se déconnecter</button></div>
+        <div class="row"><button type="button" id="ouvrirFiche">Mes informations</button><button id="bSortir">Se déconnecter</button></div>
       </div>
       <div class="bienvenue" id="bienvenue" hidden>Bienvenue dans votre espace VIP! Merci de votre fidélité. Ajoutez cette page à votre écran d'accueil pour la retrouver en un geste. La prochaine fois, entrez simplement votre courriel : pas de mot de passe.</div>
       <div class="muted" id="qui"></div>
       <div class="tabs" id="tabsDossiers" hidden></div>
+    </section>
+    <section class="pane" id="fiche" hidden>
+      <h2>Mes informations</h2>
+      <p class="muted" style="margin:0">Corrigez vos coordonnées au besoin : elles sont mises à jour tout de suite dans votre dossier au garage.</p>
+      <div id="fChargement" class="muted">Chargement de votre fiche…</div>
+      <form id="fFiche" style="display:grid;gap:12px" novalidate hidden>
+        <div class="grid">
+          <label><span>Nom complet <span class="req">*</span></span><input id="fNom" autocomplete="name" required></label>
+          <label><span>Cellulaire <span class="req">*</span></span><input id="fTel" type="tel" autocomplete="tel" inputmode="tel" required placeholder="819 555-1234"></label>
+        </div>
+        <label class="coche"><input type="checkbox" id="fSms"><span>Oui, je veux recevoir des textos du garage (rappels et confirmations de rendez-vous).</span></label>
+        <div class="grid">
+          <label>Adresse<input id="fAdr" autocomplete="street-address"></label>
+          <label>Ville<input id="fVille" autocomplete="address-level2"></label>
+          <label>Code postal<input id="fCp" autocomplete="postal-code" placeholder="J1H 1A1"></label>
+        </div>
+        <div class="row"><button class="primary" id="bFiche">Enregistrer</button><button type="button" id="annulerFiche">Fermer</button></div>
+        <div id="mFiche" class="msg" hidden></div>
+      </form>
+      <form id="fCourriel" style="display:grid;gap:10px;border-top:1px solid var(--ligne, #3a3226);padding-top:14px" novalidate hidden>
+        <div><b>Courriel</b> <span class="muted" id="fCourrielAct"></span><br><span class="aide">C'est l'adresse qui sert à vous connecter et à recevoir vos soumissions. Pour la changer, on envoie un lien de confirmation à la nouvelle adresse.</span></div>
+        <div class="row"><input id="fNouv" type="email" autocomplete="email" inputmode="email" placeholder="Nouveau courriel" style="flex:1;min-width:220px"><button id="bCourriel">Changer mon courriel</button></div>
+        <div id="mCourriel" class="msg" hidden></div>
+      </form>
     </section>
     <section class="pane" id="sRdv" hidden><h2>Prochain rendez-vous</h2><div class="grid" id="lRdv"></div></section>
     <section class="pane">
@@ -306,6 +330,19 @@ async function demarrer() {
     catch (e) { montrer("accueil"); message($("mLien"), sansPrefixe(e), "err"); }
     return;
   }
+  if (h.indexOf("#k=") === 0) {
+    const k = decodeURIComponent(h.slice(3));
+    history.replaceState(null, "", location.pathname);
+    montrer("attente"); $("attenteTxt").textContent = "Confirmation de votre nouveau courriel…";
+    try {
+      const d = await serveur({ api: "portail_courriel_confirmer", k });
+      try { localStorage.setItem(CLE, d.session); localStorage.setItem("glg-vip-vu", "1"); } catch {}
+      afficher(d); message($("mLien"), "");
+      alert("Votre courriel est changé. La prochaine fois, connectez-vous avec " + d.courriel + ".");
+    }
+    catch (e) { montrer("accueil"); message($("mLien"), sansPrefixe(e), "err"); }
+    return;
+  }
   if (h.indexOf("#i=") === 0) {
     const i = decodeURIComponent(h.slice(3));
     history.replaceState(null, "", location.pathname);
@@ -367,7 +404,7 @@ function afficher(d) {
   $("qui").textContent = d.courriel;
   $("maj").textContent = d.maj ? "Données du garage à jour au " + new Date(d.maj).toLocaleString("fr-CA", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + "." : "";
   montrer("dossier");
-  $("planif").hidden = true; $("ajout").hidden = true; $("soum").hidden = true;
+  $("planif").hidden = true; $("ajout").hidden = true; $("soum").hidden = true; $("fiche").hidden = true;
   rendre();
 }
 
@@ -537,6 +574,51 @@ async function ouvrirInspection(x, i, bouton) {
   bouton.disabled = false;
 }
 
+/* ===== Mes informations ===== */
+function remplirFiche(f) {
+  $("fNom").value = f.nom || ""; $("fTel").value = f.tel || ""; $("fSms").checked = !!f.sms;
+  $("fAdr").value = f.adresse || ""; $("fVille").value = f.ville || ""; $("fCp").value = f.cp || "";
+  $("fCourrielAct").textContent = (f.courriels && f.courriels.length ? f.courriels.join(", ") : D.courriel);
+}
+$("ouvrirFiche").onclick = async () => {
+  const x = D.dossiers[choix];
+  $("fiche").hidden = false; $("fFiche").hidden = true; $("fCourriel").hidden = true; $("fChargement").hidden = false;
+  message($("mFiche"), ""); message($("mCourriel"), ""); $("fNouv").value = "";
+  $("fiche").scrollIntoView({ behavior: "smooth", block: "start" });
+  try {
+    remplirFiche(await serveur({ api: "portail_fiche", s: session(), c: x.id }));
+    $("fChargement").hidden = true; $("fFiche").hidden = false; $("fCourriel").hidden = false;
+  } catch (e) { $("fChargement").hidden = true; erreurSession(e, $("mFiche")); $("fFiche").hidden = false; }
+};
+$("annulerFiche").onclick = () => { $("fiche").hidden = true; };
+$("fFiche").onsubmit = async ev => {
+  ev.preventDefault();
+  const tel = val("fTel").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  if (val("fNom").length < 3) return message($("mFiche"), "Entrez votre nom complet.", "err");
+  if (!/^\d{10}$/.test(tel)) return message($("mFiche"), "Entrez votre numéro de cellulaire à 10 chiffres.", "err");
+  $("bFiche").disabled = true; message($("mFiche"), "Enregistrement…");
+  try {
+    const r = await serveur({ api: "portail_fiche_maj", s: session(), c: D.dossiers[choix].id,
+      f: { nom: val("fNom"), tel, sms: $("fSms").checked, adresse: val("fAdr"), ville: val("fVille"), cp: val("fCp") } });
+    const c = choix; afficher(r.dossier); choix = Math.min(c, D.dossiers.length - 1); rendre();
+    $("fiche").hidden = false; $("fFiche").hidden = false; $("fCourriel").hidden = false; $("fChargement").hidden = true;
+    remplirFiche(r.fiche);
+    message($("mFiche"), r.rien ? "Aucun changement à enregistrer." : "C'est enregistré. Merci!", "ok");
+  } catch (e) { erreurSession(e, $("mFiche")); }
+  $("bFiche").disabled = false;
+};
+$("fCourriel").onsubmit = async ev => {
+  ev.preventDefault();
+  const n = val("fNouv");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(n)) return message($("mCourriel"), "Entrez une adresse courriel valide.", "err");
+  $("bCourriel").disabled = true; message($("mCourriel"), "Envoi…");
+  try {
+    await serveur({ api: "portail_courriel_changer", s: session(), c: D.dossiers[choix].id, courriel: n });
+    message($("mCourriel"), "On vient d'envoyer un lien à " + n + ". Cliquez-le dans l'heure pour confirmer le changement (regardez aussi les indésirables).", "ok");
+  } catch (e) { erreurSession(e, $("mCourriel")); }
+  $("bCourriel").disabled = false;
+};
+
 /* ===== Nouveau client ===== */
 $("ouvrirIns").onclick = () => { $("iCourriel").value = $("courriel").value; montrer("inscrire"); };
 $("annulerIns").onclick = () => montrer("accueil");
@@ -644,7 +726,7 @@ $("sortirPartout").onclick = async ev => {
   try { await serveur({ api: "portail_sortir_partout", s }); } catch {}
   $("bSortir").click();
 };
-window.addEventListener("hashchange", () => { if (/^#[li]=/.test(location.hash)) demarrer(); });
+window.addEventListener("hashchange", () => { if (/^#[lik]=/.test(location.hash)) demarrer(); });
 demarrer();
 </script>
 </body>
