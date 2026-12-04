@@ -249,6 +249,9 @@ details.retires summary{cursor:pointer;color:var(--muted)}
       <div class="row"><button class="primary" id="pOk" disabled>Réserver cette plage</button><button type="button" id="pAnnuler">Annuler</button></div>
     </section>
     <section class="pane" id="sMsg" hidden><h2>Messages du garage</h2><div style="display:grid;gap:8px" id="lMsg"></div></section>
+    <section class="pane" id="sInsp" hidden><h2>Mes inspections</h2>
+      <p class="muted" style="margin:0">La grille d'inspection complète de chaque visite : l'état de chaque point vérifié par nos mécaniciens, en vert, jaune ou rouge.</p>
+      <div style="display:grid;gap:8px" id="lInsp"></div><div id="mInsp" class="msg" hidden></div></section>
     <section class="pane"><h2>Historique</h2>
       <p class="note" id="noteHist" style="margin:0">Votre historique en ligne commence à l'automne 2026, quand nous avons changé de système. Pour une facture ou des travaux plus anciens, appelez-nous au 819 239-7671 : on vous les retrouvera.</p>
       <div style="display:grid;gap:8px" id="lHist"></div></section>
@@ -430,6 +433,16 @@ function rendre() {
   $("sMsg").hidden = !(x.messages || []).length; $("lMsg").textContent = "";
   (x.messages || []).forEach(m => $("lMsg").append(el("div", { class: "card" },
     el("div", { class: "k", text: m.date }), el("div", { text: m.texte }))));
+  const insp = x.inspections || [];
+  $("sInsp").hidden = !insp.length; $("lInsp").textContent = ""; message($("mInsp"), "");
+  insp.forEach(i => {
+    const b = el("button", { type: "button", text: "Voir la grille (PDF)" });
+    b.onclick = () => ouvrirInspection(x, i, b);
+    $("lInsp").append(el("div", { class: "card" },
+      el("div", { class: "k", text: jour(i.date) + " · Inspection n° " + i.no }),
+      el("h3", { text: vehs[i.vehicule] ? nomVeh(vehs[i.vehicule]) : (i.vehicule_txt || "Véhicule") }),
+      el("div", { class: "row" }, b)));
+  });
   $("lHist").textContent = "";
   if (!hist.length) $("lHist").append(el("p", { class: "muted", text: "Aucune facture pour l'instant." }));
   hist.forEach(s => $("lHist").append(vente(s, vehs)));
@@ -509,6 +522,19 @@ function session() { try { return localStorage.getItem(CLE); } catch { return nu
 function erreurSession(e, cible) {
   if (estSession(e)) { try { localStorage.removeItem(CLE); } catch {} montrer("accueil"); message($("mLien"), sansPrefixe(e), "err"); return; }
   message(cible, sansPrefixe(e), "err");
+}
+
+/* ===== Grille d'inspection : le lien PDF est demandé au serveur au moment du clic ===== */
+async function ouvrirInspection(x, i, bouton) {
+  const w = window.open("", "_blank");   // ouverte tout de suite, sinon le navigateur bloque la fenêtre
+  bouton.disabled = true; message($("mInsp"), "Ouverture de la grille…");
+  try {
+    const r = await serveur({ api: "portail_inspection", s: session(), c: x.id, doc: i.doc });
+    if (!/^https:\/\//.test(r.url || "")) throw new Error("Grille introuvable.");
+    if (w) { w.opener = null; w.location.href = r.url; } else location.href = r.url;
+    message($("mInsp"), "");
+  } catch (e) { if (w) w.close(); erreurSession(e, $("mInsp")); }
+  bouton.disabled = false;
 }
 
 /* ===== Nouveau client ===== */
