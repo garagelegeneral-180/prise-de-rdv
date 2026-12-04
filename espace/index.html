@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espace client VIP | Garage Le Général</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#110f0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#110f0c; --panel:#1b1814; --panel2:#221e18; --line:#3a3226; --ink:#f1e9d8; --muted:#a89c86;
+  --gold:#d8b660; --gold-hi:#f1d98a; --gold-lo:#8c6216;
+  --or:linear-gradient(100deg,#7a5410,#c99a2e 30%,#f1d98a 50%,#c99a2e 70%,#8c6216);
+  --accent:#d8b660; --accent-ink:#1d1a14; --pick:#f1d98a; --ok:#7fc79a; --err:#f2786c; --soft:#2a2419;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -200px,#2a2214,transparent 70%),var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding:24px 16px 40px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:18px}
+header{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--gold-lo);position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--or);opacity:.8}
+.logo{height:74px;width:auto;filter:drop-shadow(0 4px 14px rgba(201,154,46,.25))}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--f-display);font-weight:700;color:var(--gold-hi);letter-spacing:.02em;font-size:clamp(1.9rem,4vw,2.4rem);line-height:1.05;margin:0}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;color:var(--gold-hi);letter-spacing:.02em;margin:0;line-height:1.1}
+h3{margin:0;font-size:1.05rem}
+.muted{color:var(--muted)}
+section.pane{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px;min-width:0}
+label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
+input{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:44px;width:100%}
+button,.btn{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover:not(:disabled),.btn:hover{border-color:var(--accent)}
+button:focus-visible,input:focus,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.primary{background:var(--or);color:var(--accent-ink);border-color:var(--gold-lo);border-radius:999px;padding-inline:20px}
+.primary:hover:not(:disabled){filter:brightness(1.08)}
+a{color:var(--gold)}
+button:disabled{opacity:.6;cursor:default}
+.msg{border-radius:8px;padding:10px 14px;font-size:.95rem;background:var(--soft);border:1px solid var(--line)}
+.msg.err{border-color:var(--err);color:var(--err);background:transparent}
+.msg.ok{border-color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:6px;background:var(--panel)}
+.card .k{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.rdv{border-left:4px solid var(--gold)}
+details.vente{border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+details.vente summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+details.vente summary::-webkit-details-marker{display:none}
+details.vente summary .t{font-weight:600}
+details.vente summary .m{font-family:var(--f-mono);font-weight:500;white-space:nowrap}
+details.vente summary .s{grid-column:1/-1;color:var(--muted);font-size:.9rem}
+details.vente[open] summary{border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.tag.estime{background:var(--or);color:#1d1a14}.tag.facture{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.tag.en_cours{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:6px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+td small{display:block;color:var(--muted)}
+tr.tot td{font-weight:700;border-bottom:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+/* Carte de membre */
+.membre{position:relative;overflow:hidden;border-radius:16px;padding:20px 22px;color:#1d1a14;background:var(--or);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.25);display:grid;gap:4px;min-height:170px;max-width:420px}
+.membre::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);transform:translateX(-60%);animation:reflet 6s ease-in-out infinite}
+@keyframes reflet{0%,70%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+@media (prefers-reduced-motion:reduce){.membre::before{animation:none}}
+.membre .vip{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.3em;font-weight:500}
+.membre .nom{font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1.05;margin-top:auto}
+.membre .info{display:flex;gap:18px;font-size:.92rem;font-weight:600}
+.membre .info span small{display:block;font-weight:400;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.membre img{position:absolute;right:16px;top:14px;height:46px;opacity:.9;mix-blend-mode:multiply}
+.bienvenue{border:1px solid var(--gold-lo);background:var(--soft);border-radius:10px;padding:12px 14px}
+footer{color:var(--muted);font-size:.88rem;display:grid;gap:6px}
+.piege{position:absolute;left:-9999px}
+@media (max-width:520px){td{padding:6px 8px}.logo{height:46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo-or.png" alt="Garage Le Général">
+    <div><div class="eyebrow">Espace client VIP</div><h1>Garage Le Général</h1></div>
+  </header>
+
+  <!-- ===== Pas connecté ===== -->
+  <section class="pane" id="accueil" hidden>
+    <h2>Entrer avec mon courriel</h2>
+    <p class="muted" style="margin:0">Réservé aux clients du garage. Pas de mot de passe : entrez votre courriel et on vous envoie un lien de connexion. Vous y verrez vos véhicules, vos estimés et votre historique, et vous prendrez rendez-vous en quelques secondes.</p>
+    <form id="fLien" class="row" novalidate>
+      <label style="flex:1 1 260px">Courriel inscrit à votre dossier
+        <input id="courriel" type="email" autocomplete="email" inputmode="email" required></label>
+      <button class="primary" id="bLien" style="align-self:end">Recevoir mon lien</button>
+    </form>
+    <div id="mLien" class="msg" hidden></div>
+    <p style="margin:0"><a href="#" id="ouvrirJum">Mon courriel n'est pas à mon dossier</a> · <a href="../">Réserver sans compte</a></p>
+  </section>
+
+  <section class="pane" id="jumeler" hidden>
+    <h2>Lier mon courriel à mon dossier</h2>
+    <p class="muted" style="margin:0">L'espace VIP est offert aux clients qui sont déjà venus au garage. Le plus simple : donnez votre courriel au comptoir à votre prochaine visite. Sinon, envoyez la demande ici : le garage la vérifie et vous écrit quand c'est prêt.</p>
+    <form id="fJum" class="grid" novalidate>
+      <label>Nom au dossier<input id="jNom" autocomplete="name" required></label>
+      <label>Téléphone au dossier<input id="jTel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>Courriel à lier<input id="jCourriel" type="email" autocomplete="email" inputmode="email" required></label>
+      <label>Votre véhicule (facultatif)<input id="jVeh" placeholder="ex. Honda Civic 2018"></label>
+      <input class="piege" id="jSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row"><button class="primary" id="bJum">Envoyer la demande</button><button type="button" id="annulerJum">Retour</button></div>
+    </form>
+    <div id="mJum" class="msg" hidden></div>
+  </section>
+
+  <section class="pane" id="attente" hidden><p style="margin:0" id="attenteTxt">Ouverture de votre dossier…</p></section>
+
+  <!-- ===== Connecté ===== -->
+  <div id="dossier" hidden style="display:grid;gap:18px">
+    <section class="pane">
+      <div class="row" style="justify-content:space-between;align-items:start">
+        <div class="membre" id="carte">
+          <img src="logo-or.png" alt="">
+          <div class="vip">MEMBRE VIP</div>
+          <div class="nom" id="cNom"></div>
+          <div class="info"><span><small>Client depuis</small><b id="cDepuis"></b></span><span><small>Véhicules</small><b id="cVeh"></b></span></div>
+        </div>
+        <div class="row"><button id="bSortir">Se déconnecter</button></div>
+      </div>
+      <div class="bienvenue" id="bienvenue" hidden>Bienvenue dans votre espace VIP! Merci de votre fidélité. Ajoutez cette page à votre écran d'accueil pour la retrouver en un geste. La prochaine fois, entrez simplement votre courriel : pas de mot de passe.</div>
+      <div class="muted" id="qui"></div>
+      <div class="tabs" id="tabsDossiers" hidden></div>
+    </section>
+    <section class="pane" id="sRdv" hidden><h2>Prochain rendez-vous</h2><div class="grid" id="lRdv"></div></section>
+    <section class="pane"><h2>Mes véhicules</h2><div class="grid" id="lVeh"></div></section>
+    <section class="pane" id="sEst" hidden><h2>Mes estimés</h2><div style="display:grid;gap:8px" id="lEst"></div></section>
+    <section class="pane"><h2>Historique</h2><div style="display:grid;gap:8px" id="lHist"></div></section>
+    <footer>
+      <div id="maj"></div>
+      <div>Une question sur un estimé? Appelez-nous au <a id="telG" href="tel:+18192397671">819 239-7671</a>.</div>
+      <div><a href="#" id="sortirPartout">Déconnecter tous mes appareils</a></div>
+    </footer>
+  </div>
+</div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbxFp3OZiZPGePBxwsTuoEXEIblfnzKI1sZw_Ff3opRW5dSa8CZoIWzm6a9C2zwHJp4r/exec";
+const $ = id => document.getElementById(id);
+const CLE = "glg-session";
+let D = null, choix = 0;
+
+function serveur(q) {
+  return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(q) })
+    .then(r => r.json(), () => { throw new Error("Connexion impossible. Vérifiez votre Internet et réessayez."); })
+    .then(j => { if (!j || j.erreur || !j.ok) throw new Error((j && j.erreur) || "Réponse invalide du serveur."); return j.data; });
+}
+const msgErr = e => String((e && e.message) || e || "").replace(/^(Error|Exception|Erreur)\s*:\s*/i, "");
+const estSession = e => /^SESSION:/.test(msgErr(e));
+const sansPrefixe = e => msgErr(e).replace(/^SESSION:/, "");
+function montrer(id) { ["accueil", "jumeler", "attente", "dossier"].forEach(x => $(x).hidden = x !== id); window.scrollTo(0, 0); }
+function message(el, txt, cls) { el.hidden = !txt; el.textContent = txt || ""; el.className = "msg" + (cls ? " " + cls : ""); }
+const argent = n => (+n || 0).toLocaleString("fr-CA", { style: "currency", currency: "CAD" });
+const jour = iso => iso ? new Date(iso + "T12:00").toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" }) : "";
+const jourLong = iso => new Date(iso + "T12:00").toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" });
+const heure = h => h ? h.replace(":", " h ") : "";
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  Object.entries(props || {}).forEach(([k, v]) => { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v); });
+  kids.flat().forEach(k => k != null && e.append(k));
+  return e;
+}
+
+/* ===== Démarrage ===== */
+async function demarrer() {
+  const h = location.hash;
+  if (h.indexOf("#l=") === 0) {
+    const l = decodeURIComponent(h.slice(3));
+    history.replaceState(null, "", location.pathname); // le lien ne reste pas dans l'historique
+    montrer("attente");
+    try {
+      const d = await serveur({ api: "portail_entrer", l });
+      let premier = false;
+      try { localStorage.setItem(CLE, d.session); premier = !localStorage.getItem("glg-vip-vu"); localStorage.setItem("glg-vip-vu", "1"); } catch {}
+      afficher(d); $("bienvenue").hidden = !premier;
+    }
+    catch (e) { montrer("accueil"); message($("mLien"), sansPrefixe(e), "err"); }
+    return;
+  }
+  let s = null; try { s = localStorage.getItem(CLE); } catch {}
+  if (!s) { montrer("accueil"); return; }
+  montrer("attente");
+  try { afficher(await serveur({ api: "portail_dossier", s })); }
+  catch (e) {
+    if (estSession(e)) { try { localStorage.removeItem(CLE); } catch {} }
+    montrer("accueil"); message($("mLien"), sansPrefixe(e), "err");
+  }
+}
+
+/* ===== Recevoir un lien ===== */
+$("fLien").onsubmit = async ev => {
+  ev.preventDefault();
+  const c = $("courriel").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) { message($("mLien"), "Entrez une adresse courriel valide.", "err"); return; }
+  $("bLien").disabled = true; message($("mLien"), "Envoi…");
+  try {
+    await serveur({ api: "portail_lien", courriel: c });
+    message($("mLien"), "Si ce courriel est inscrit à votre dossier, vous recevrez un lien dans quelques minutes (regardez aussi les indésirables). Rien reçu? Votre courriel n'est peut-être pas à votre dossier : cliquez « Mon courriel n'est pas à mon dossier ».", "ok");
+  } catch (e) { message($("mLien"), sansPrefixe(e), "err"); }
+  $("bLien").disabled = false;
+};
+
+/* ===== Jumelage ===== */
+$("ouvrirJum").onclick = ev => { ev.preventDefault(); $("jCourriel").value = $("courriel").value; montrer("jumeler"); };
+$("annulerJum").onclick = () => montrer("accueil");
+$("fJum").onsubmit = async ev => {
+  ev.preventDefault();
+  $("bJum").disabled = true; message($("mJum"), "Envoi…");
+  try {
+    await serveur({ api: "portail_jumeler", f: { nom: $("jNom").value, tel: $("jTel").value, courriel: $("jCourriel").value, vehicule: $("jVeh").value, site: $("jSite").value } });
+    message($("mJum"), "Demande envoyée. Le garage vérifie et vous écrit par courriel quand votre espace est prêt.", "ok");
+    $("fJum").hidden = true;
+  } catch (e) { message($("mJum"), sansPrefixe(e), "err"); $("bJum").disabled = false; }
+};
+
+/* ===== Le dossier ===== */
+function afficher(d) {
+  D = d; choix = 0;
+  const t = $("tabsDossiers"); t.textContent = "";
+  t.hidden = d.dossiers.length < 2;
+  d.dossiers.forEach((x, i) => {
+    const b = el("button", { type: "button", "aria-pressed": String(i === 0), text: x.nom });
+    b.onclick = () => { choix = i; [...t.children].forEach((c, k) => c.setAttribute("aria-pressed", String(k === i))); rendre(); };
+    t.append(b);
+  });
+  $("qui").textContent = d.courriel;
+  $("maj").textContent = d.maj ? "Données du garage à jour au " + new Date(d.maj).toLocaleString("fr-CA", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + "." : "";
+  montrer("dossier");
+  rendre();
+}
+
+function nomVeh(v) { return [v.annee, v.marque, v.modele].filter(Boolean).join(" ") || "Véhicule"; }
+
+function rendre() {
+  const x = D.dossiers[choix];
+  const vehs = {}; x.vehicules.forEach(v => vehs[v.id] = v);
+  $("cNom").textContent = x.nom;
+  $("cDepuis").textContent = x.depuis ? new Date(x.depuis + "T12:00").getFullYear() : "—";
+  $("cVeh").textContent = x.vehicules.length || "—";
+
+  /* Rendez-vous */
+  $("sRdv").hidden = !x.rdv.length; $("lRdv").textContent = "";
+  x.rdv.forEach(r => $("lRdv").append(el("div", { class: "card rdv" },
+    el("h3", { text: jourLong(r.date) + (r.heure ? " à " + heure(r.heure) : "") }),
+    el("div", { class: "muted", text: vehs[r.vehicule] ? nomVeh(vehs[r.vehicule]) : "" }))));
+
+  /* Véhicules */
+  $("lVeh").textContent = "";
+  if (!x.vehicules.length) $("lVeh").append(el("p", { class: "muted", text: "Aucun véhicule à votre dossier." }));
+  x.vehicules.forEach(v => {
+    const b = el("button", { type: "button", class: "primary", text: "Prendre rendez-vous" });
+    b.onclick = () => reserver(x, v);
+    $("lVeh").append(el("div", { class: "card" },
+      el("h3", { text: nomVeh(v) }),
+      v.plaque ? el("div", { class: "k", text: "Plaque " + v.plaque }) : null,
+      v.km ? el("div", { class: "k", text: v.km.toLocaleString("fr-CA") + " km (dernière lecture)" }) : null,
+      v.pneus ? el("div", { class: "k", text: "Pneus " + v.pneus + (v.pneus_hiver && v.pneus_hiver !== v.pneus ? " · hiver " + v.pneus_hiver : "") }) : null,
+      el("div", { class: "row" }, b)));
+  });
+
+  /* Estimés et historique */
+  const est = x.ventes.filter(s => s.type === "estime");
+  const hist = x.ventes.filter(s => s.type !== "estime");
+  $("sEst").hidden = !est.length;
+  $("lEst").textContent = ""; est.forEach(s => $("lEst").append(vente(s, vehs)));
+  $("lHist").textContent = "";
+  if (!hist.length) $("lHist").append(el("p", { class: "muted", text: "Aucune facture pour l'instant." }));
+  hist.forEach(s => $("lHist").append(vente(s, vehs)));
+}
+
+function vente(s, vehs) {
+  const titre = { estime: "Estimé", facture: "Facture", en_cours: "Travaux en cours" }[s.type];
+  const tb = el("table");
+  s.lignes.forEach(l => tb.append(el("tr", {},
+    el("td", {}, l.nom, l.desc && l.desc !== l.nom ? el("small", { text: l.desc }) : null),
+    el("td", { class: "n", text: l.qte && l.qte !== 1 ? "× " + l.qte.toLocaleString("fr-CA") : "" }),
+    el("td", { class: "n", text: l.total ? argent(l.total) : "" }))));
+  tb.append(el("tr", {}, el("td", { text: "Sous-total" }), el("td"), el("td", { class: "n", text: argent(s.sous_total) })));
+  tb.append(el("tr", { class: "tot" }, el("td", { text: "Total avec taxes" }), el("td"), el("td", { class: "n", text: argent(s.total) })));
+  return el("details", { class: "vente" },
+    el("summary", {},
+      el("span", { class: "t" }, el("span", { class: "tag " + s.type, text: titre }), "n° " + s.no),
+      el("span", { class: "m", text: argent(s.total) }),
+      el("span", { class: "s", text: [jour(s.date), vehs[s.vehicule] ? nomVeh(vehs[s.vehicule]) : ""].filter(Boolean).join(" · ") })),
+    tb);
+}
+
+/* Réserver : on remplit d'avance la page de prise de RDV (même site) */
+function reserver(x, v) {
+  try {
+    localStorage.setItem("glg-client", JSON.stringify({ nom: x.nom, tel: x.tel || "", courriel: D.courriel, a: String(v.annee || ""), m: v.marque || "", mo: v.modele || "" }));
+  } catch {}
+  location.href = "../";
+}
+
+$("bSortir").onclick = () => { try { localStorage.removeItem(CLE); } catch {} D = null; message($("mLien"), "Vous êtes déconnecté.", "ok"); montrer("accueil"); };
+$("sortirPartout").onclick = async ev => {
+  ev.preventDefault();
+  if (!confirm("Fermer la session sur tous vos appareils (cellulaire, ordinateur…)?")) return;
+  let s = null; try { s = localStorage.getItem(CLE); } catch {}
+  try { await serveur({ api: "portail_sortir_partout", s }); } catch {}
+  $("bSortir").click();
+};
+window.addEventListener("hashchange", () => { if (location.hash.indexOf("#l=") === 0) demarrer(); });
+demarrer();
+</script>
+</body>
+</html>
