@@ -117,7 +117,7 @@ details.retires summary{cursor:pointer;color:var(--muted)}
   <!-- ===== Pas connecté ===== -->
   <section class="pane" id="accueil" hidden>
     <h2>Entrer avec mon courriel</h2>
-    <p class="muted" style="margin:0">Réservé aux clients du garage. Pas de mot de passe : entrez votre courriel et on vous envoie un lien de connexion. Vous y verrez vos véhicules, vos estimés et votre historique, et vous prendrez rendez-vous en quelques secondes.</p>
+    <p class="muted" style="margin:0">Réservé aux clients du garage. Pas de mot de passe : entrez votre courriel et on vous envoie un lien de connexion. Vous y verrez vos véhicules, vos estimés et votre historique, et vous prendrez rendez-vous en quelques secondes. En utilisant l'espace VIP, vous acceptez de recevoir les courriels du garage.</p>
     <form id="fLien" class="row" novalidate>
       <label style="flex:1 1 260px">Courriel inscrit à votre dossier
         <input id="courriel" type="email" autocomplete="email" inputmode="email" required></label>
@@ -139,7 +139,7 @@ details.retires summary{cursor:pointer;color:var(--muted)}
           <label><span>Courriel <span class="req">*</span></span><input id="iCourriel" type="email" autocomplete="email" inputmode="email" required></label>
         </div>
         <label class="coche"><input type="checkbox" id="iSms" checked><span>Oui, je veux recevoir des textos du garage (rappels et confirmations de rendez-vous).</span></label>
-        <label class="coche"><input type="checkbox" id="iInfo" checked><span>Oui, je veux recevoir des courriels du garage (soumissions, rappels d'entretien).</span></label>
+        <label class="coche"><input type="checkbox" id="iInfo" checked disabled><span>Oui, je recevrai les courriels du garage : soumissions, confirmations et rappels d'entretien. <span class="aide">Obligatoire pour l'espace VIP.</span></span></label>
         <div class="grid">
           <label>Adresse<input id="iAdr" autocomplete="street-address"></label>
           <label>Ville<input id="iVille" autocomplete="address-level2"></label>
@@ -550,7 +550,7 @@ $("fIns").onsubmit = async ev => {
   if (!/^\d{4}$/.test(val("iAn")) || !val("iMarque") || !val("iModele")) return message($("mIns"), "Entrez l'année, la marque et le modèle de votre véhicule.", "err");
   $("bIns").disabled = true; message($("mIns"), "Envoi…");
   try {
-    await serveur({ api: "portail_inscrire", f: { nom: val("iNom"), tel, courriel: val("iCourriel"), sms: $("iSms").checked, infolettre: $("iInfo").checked,
+    await serveur({ api: "portail_inscrire", f: { nom: val("iNom"), tel, courriel: val("iCourriel"), sms: $("iSms").checked, infolettre: true,
       adresse: val("iAdr"), ville: val("iVille"), cp: val("iCp"), site: $("iSite").value,
       v: { annee: val("iAn"), marque: val("iMarque"), modele: val("iModele"), niv: val("iNiv"), km: val("iKm"), plaque: val("iPlaque") } } });
     $("fIns").hidden = true;
