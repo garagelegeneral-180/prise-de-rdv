@@ -102,7 +102,7 @@ td:first-child{color:var(--muted);width:38%}
   <!-- Entrée : code d'atelier une seule fois -->
   <section id="vEntrer" hidden>
     <h2>Bienvenue</h2>
-    <p class="muted small" style="margin:0">Entre le code d'atelier que David t'a donné et ton prénom. Le cellulaire s'en souviendra.</p>
+    <p class="muted small" style="margin:0">Entre le code d'atelier et ton prénom (seuls les prénoms autorisés par David fonctionnent). Le cellulaire s'en souviendra.</p>
     <form id="fEntrer" style="display:grid;gap:10px" novalidate>
       <label>Code d'atelier<input id="eCode" inputmode="numeric" autocomplete="off" maxlength="6" pattern="\d*"></label>
       <label>Ton prénom<input id="eNom" autocomplete="given-name" maxlength="40"></label>
@@ -210,7 +210,7 @@ const nf = new Intl.NumberFormat("fr-CA");
 const erreur = e => String((e && e.message) || e || "").replace(/^(Error|Exception|Erreur)\s*:\s*/i, "");
 
 function serveur(api, extra) {
-  return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ api, k: S.code || "" }, extra || {})) })
+  return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ api, k: S.code || "", par: S.par || "" }, extra || {})) })
     .then(r => r.json(), () => { throw new Error("Pas de connexion. Vérifie le Wi-Fi ou les données et réessaie."); })
     .then(j => {
       if (!j || j.erreur || !j.ok) {
@@ -232,7 +232,7 @@ $("fEntrer").onsubmit = async ev => {
   if (!nom) return msg($("mEntrer"), "Écris ton prénom.", "err");
   $("bEntrer").disabled = true; msg($("mEntrer"), "Vérification…");
   S.code = code; S.par = nom;
-  try { await serveur("fiche_entrer"); garder(); msg($("mEntrer"), ""); demarrer(); }
+  try { const r = await serveur("fiche_entrer"); if (r && r.par) S.par = r.par; garder(); msg($("mEntrer"), ""); demarrer(); }
   catch (e) { if (!/^CODE:/.test(erreur(e))) msg($("mEntrer"), erreur(e), "err"); }
   $("bEntrer").disabled = false;
 };
