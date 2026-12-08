@@ -233,13 +233,11 @@ td:first-child{color:var(--muted);width:38%}
     <div class="toutes"><button type="button" id="dOuvrir">Tout afficher</button><button type="button" id="dMasquer">Tout masquer</button></div>
     <div id="dCorps"></div>
     <h3 id="hChat">💬 Demander à Claude</h3>
-    <div id="qFil" class="chat"></div>
     <form id="fQuestion" style="display:grid;gap:8px" novalidate>
-      <textarea id="qTexte" rows="3" maxlength="1500" placeholder="Ex. : couple des boulons d'étrier arrière? Faut-il recalibrer quelque chose après?"></textarea>
+      <textarea id="qTexte" rows="3" maxlength="1200" placeholder="Ex. : couple des boulons d'étrier arrière? Faut-il recalibrer quelque chose après?"></textarea>
       <div id="mQuestion" class="msg" hidden></div>
-      <button class="primary" id="bQuestion">Envoyer la question</button>
-      <div class="muted small" id="qAide">Claude répond ici, d'habitude en moins de 30 minutes pendant les heures d'ouverture, et la réponse reste dans le dossier.</div>
-      <a id="qDirect" class="ouvrirClaude" target="_blank" rel="noopener noreferrer" href="https://claude.ai/new">⚡ Réponse tout de suite dans l'app Claude</a>
+      <button class="primary" id="bQuestion">Envoyer à Claude</button>
+      <div class="muted small" id="qAide">Claude s'ouvre avec ta question et le véhicule déjà écrits (année, modèle, moteur, NIV, travaux). Appuie sur envoyer dans Claude : la réponse arrive tout de suite.</div>
     </form>
     <h3 id="hNote">Note pour la prochaine fois</h3>
     <form id="fNote" style="display:grid;gap:8px" novalidate>
@@ -495,11 +493,11 @@ function ouvrirDossier(x0) {
   const x = Object.assign({}, x0, { dossier: x0.dossier || ("v" + x0.vehicule.id + "_" + JOUR) });   // sans recherche : on peut quand même discuter
   DOSX = x; DOS = null; vue("vDossier");
   $("dTitre").textContent = x.vehicule.titre; $("dSous").textContent = [x.vehicule.client, x.heure + (x.fin ? "–" + x.fin : "")].filter(Boolean).join(" · ");
-  $("dCorps").replaceChildren(); $("qFil").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
+  $("dCorps").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
   msg($("dMsg"), TXT[LANGUE].charge);
   serveur("fiche_dossier", { cle_dossier: x.dossier }).then(d => {
     if (DOSX !== x) return;
-    if (!d || !d.trouve) { DOS = { discussion: [], vehicule: {} }; dessinerFil(); return msg($("dMsg"), TXT[LANGUE].vide, "warn"); }
+    if (!d || !d.trouve) { DOS = { vehicule: {} }; return msg($("dMsg"), TXT[LANGUE].vide, "warn"); }
     DOS = d; msg($("dMsg"), ""); dessinerDossier(); majDirect();
   }).catch(e => msg($("dMsg"), erreur(e).replace(/^CODE:/, ""), "err"));
 }
@@ -564,58 +562,27 @@ function dessinerDossier() {
     sect(box, L.liens, w);
   }
   if (d.sources_note) box.append(el("p", "muted small", txt(d.sources_note)));
-  dessinerFil();
 }
-/* ===== Discussion avec Claude ===== */
-function dessinerFil() {
-  const f = $("qFil"); f.replaceChildren();
-  const disc = (DOS && DOS.discussion) || [];
-  const rep = new Set(disc.filter(m => m.de === "claude").map(m => m.repond_a));
-  disc.forEach(m => {
-    const b = el("div", "bulle " + (m.de === "claude" ? "claude" : "meca"));
-    b.append(el("small", "", (m.de === "claude" ? "Claude" : txt(m.par)) + " · " + txt(m.date)));
-    b.append(document.createTextNode(m.de === "claude" && LANGUE === "en" && m.texte_en ? txt(m.texte_en) : txt(m.texte)));
-    (m.liens || []).filter(l => /^https:\/\//.test(txt(l.url))).forEach(l => { const a = el("a", "", "↗ " + txt(l.titre)); a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer"; b.append(a); });
-    f.append(b);
-    if (m.de !== "claude" && !rep.has(m.id)) f.append(el("div", "bulle attente", LANGUE === "en" ? "Claude is researching… the answer will show up here." : "Claude cherche… la réponse va s'afficher ici."));
-  });
-  planifierRafraichir();
-}
-let QMINU = null;
-function planifierRafraichir() {
-  clearTimeout(QMINU);
-  const disc = (DOS && DOS.discussion) || [], rep = new Set(disc.filter(m => m.de === "claude").map(m => m.repond_a));
-  if (!disc.some(m => m.de !== "claude" && !rep.has(m.id))) return;
-  const x = DOSX;
-  QMINU = setTimeout(() => {
-    if ($("vDossier").hidden || DOSX !== x) return;
-    serveur("fiche_dossier", { cle_dossier: x.dossier }).then(d => { if (DOSX === x && d && d.trouve) { DOS = d; dessinerDossier(); } else planifierRafraichir(); }).catch(planifierRafraichir);
-  }, 60000);
-}
+/* ===== Demander à Claude : ouvre Claude (app ou site) avec la question et le contexte du véhicule, réponse instantanée ===== */
 function majDirect() {
-  const v = (DOS && DOS.vehicule) || {}, q = $("qTexte").value.trim();
+  const v = Object.assign({}, DOSX && DOSX.vehicule, DOS && DOS.vehicule), q = $("qTexte").value.trim();
   const veh = [v.annee, v.marque, v.modele].filter(Boolean).join(" ") || (DOSX && DOSX.vehicule && DOSX.vehicule.titre) || "";
-  const trav = ((DOS && DOS.travaux) || []).map(t => txt(t.nom || t)).filter(Boolean).slice(0, 6).join(" ; ");
+  const trav = ((DOS && DOS.travaux) || []).map(t => txt(t.nom || t)).filter(Boolean).slice(0, 6).join(" ; ") || txt(DOSX && DOSX.travaux);
   const en = LANGUE === "en";
   const ctx = (en ? "I'm an experienced auto technician. Vehicle: " : "Je suis mécanicien d'expérience. Véhicule : ") + veh +
     (v.moteur ? (en ? ", engine " : ", moteur ") + v.moteur : "") + (v.niv ? ", NIV/VIN " + v.niv : "") + (v.km ? ", " + v.km + " km" : "") + "." +
     (trav ? (en ? " Job: " : " Travaux : ") + trav + "." : "") +
     (en ? " Give exact torque specs, fluids and capacities, procedure and pitfalls, with your sources. Question: " : " Donne les couples de serrage exacts, liquides et capacités, la procédure et les pièges, avec tes sources. Question : ") + (q || "");
-  $("qDirect").href = "https://claude.ai/new?q=" + encodeURIComponent(ctx.slice(0, 1800));
-  $("qDirect").textContent = en ? "⚡ Instant answer in the Claude app" : "⚡ Réponse tout de suite dans l'app Claude";
+  $("bQuestion").textContent = en ? "Send to Claude" : "Envoyer à Claude";
+  $("qAide").textContent = en ? "Claude opens with your question and the vehicle already filled in (year, model, engine, VIN, job). Tap send in Claude: the answer comes right away."
+    : "Claude s'ouvre avec ta question et le véhicule déjà écrits (année, modèle, moteur, NIV, travaux). Appuie sur envoyer dans Claude : la réponse arrive tout de suite.";
+  return "https://claude.ai/new?q=" + encodeURIComponent(ctx.slice(0, 1800));
 }
-$("qTexte").oninput = majDirect;
-$("fQuestion").onsubmit = async ev => {
+$("fQuestion").onsubmit = ev => {
   ev.preventDefault();
-  const t = $("qTexte").value.trim();
-  if (t.length < 3 || !DOSX) return msg($("mQuestion"), LANGUE === "en" ? "Type your question." : "Écris ta question.", "err");
-  $("bQuestion").disabled = true; msg($("mQuestion"), "Envoi…");
-  try {
-    const r = await serveur("fiche_question", { cle_dossier: DOSX.dossier, texte: t, langue: LANGUE, vehicule: DOSX.vehicule && DOSX.vehicule.titre });
-    if (DOS) DOS.discussion = r.discussion; $("qTexte").value = ""; majDirect();
-    msg($("mQuestion"), LANGUE === "en" ? "✓ Sent. Claude will answer here." : "✓ Question envoyée. Claude va répondre ici.", "ok"); dessinerFil();
-  } catch (e) { msg($("mQuestion"), erreur(e).replace(/^CODE:/, ""), "err"); }
-  $("bQuestion").disabled = false;
+  if ($("qTexte").value.trim().length < 3 || !DOSX) return msg($("mQuestion"), LANGUE === "en" ? "Type your question." : "Écris ta question.", "err");
+  msg($("mQuestion"), "");
+  window.open(majDirect(), "_blank", "noopener");
 };
 $("fNote").onsubmit = async ev => {
   ev.preventDefault();
