@@ -124,13 +124,13 @@ td:first-child{color:var(--muted);width:38%}
       <div id="mRdv" class="msg" hidden></div>
     </section>
     <section>
-      <h2>Autre véhicule</h2>
+      <h2>Chercher un client</h2>
       <form id="fTel" class="row" novalidate>
-        <input id="tTel" type="tel" inputmode="tel" placeholder="Cellulaire du client" autocomplete="off" style="flex:1 1 180px">
+        <input id="tTel" type="search" enterkeyhint="search" placeholder="Nom ou téléphone du client" autocomplete="off" autocapitalize="words" style="flex:1 1 180px">
         <button id="bTel" class="primary" style="flex:0 0 auto">Chercher</button>
       </form>
-      <div id="lTel" class="liste"></div>
       <div id="mTel" class="msg" hidden></div>
+      <div id="lTel" class="liste"></div>
       <button type="button" id="bNouvCli" class="big">+ Nouveau client</button>
       <form id="fNouv" style="display:grid;gap:10px" hidden novalidate>
         <h2>Nouveau client</h2>
@@ -201,7 +201,7 @@ const $ = id => document.getElementById(id);
 const CLE = "fiche-eclair";
 let S = {}; try { S = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) {}
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} };
-let JOUR = isoLocal(new Date()), CHOIX = null, DERNIER = null, CONF = {}, RDVJ = null;
+let JOUR = isoLocal(new Date()), CHOIX = null, DERNIER = null, CONF = {}, RDVJ = null, RECH = null;
 
 function isoLocal(d) { const z = new Date(d); z.setMinutes(z.getMinutes() - z.getTimezoneOffset()); return z.toISOString().slice(0, 10); }
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -297,20 +297,40 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && S.
 /* ===== Recherche par cellulaire ===== */
 $("fTel").onsubmit = async ev => {
   ev.preventDefault();
-  const tel = $("tTel").value.replace(/\D/g, "").slice(-10), box = $("lTel"); box.replaceChildren();
-  if (tel.length !== 10) return msg($("mTel"), "Entre les 10 chiffres du cellulaire.", "err");
+  const q = $("tTel").value.trim(), box = $("lTel"); box.replaceChildren();
+  const estTel = /^[\d\s().+-]+$/.test(q), chif = q.replace(/\D/g, "");
+  if (estTel ? chif.length < 4 : q.replace(/[^\p{L}\d]/gu, "").length < 2) return msg($("mTel"), "Écris au moins 2 lettres du nom, ou 4 chiffres du téléphone.", "err");
   $("bTel").disabled = true; msg($("mTel"), "Recherche…");
   try {
-    const r = await serveur("fiche_client", { tel });
-    if (!r.trouve) { msg($("mTel"), "Aucun client avec ce cellulaire. Crée-le ci-dessous.", "warn"); montrerNouv(tel); }
-    else {
-      msg($("mTel"), r.client.nom + " : " + (r.vehicules.length ? "choisis le véhicule." : "aucun véhicule au dossier."));
-      r.vehicules.forEach(v => box.append(carteAuto(v, "", "", () => ouvrir(v))));
-      box.append(carteAuto(null, "+", "pour " + r.client.nom, () => ouvrir(null, r.client)));
-    }
+    const r = await serveur("fiche_chercher", { q });
+    RECH = { q, r };
+    if (!r.clients.length) {
+      msg($("mTel"), "Aucun client trouvé. Crée-le ci-dessous.", "warn");
+      if (estTel && chif.length >= 10) montrerNouv(chif); else { montrerNouv(""); if (!estTel) $("nNom").value = q; }
+    } else if (r.clients.length === 1) await choisirClient(r.clients[0]);
+    else afficherResultats();
   } catch (e) { msg($("mTel"), erreur(e).replace(/^CODE:/, ""), "err"); }
   $("bTel").disabled = false;
 };
+function afficherResultats() {
+  const r = RECH.r, box = $("lTel"); box.replaceChildren();
+  msg($("mTel"), r.total > r.clients.length ? r.total + " clients : voici les " + r.clients.length + " premiers. Précise le nom pour réduire." : r.total + " clients : choisis le bon.");
+  r.clients.forEach(c => {
+    const b = el("button", "auto"); b.type = "button";
+    b.append(el("span", "h", "👤"), el("span", "t", c.nom), el("span", "s", c.tel || "pas de téléphone"));
+    b.onclick = () => choisirClient(c); box.append(b);
+  });
+}
+async function choisirClient(c) {
+  const box = $("lTel"); box.replaceChildren(); msg($("mTel"), "Chargement des véhicules de " + c.nom + "…");
+  try {
+    const r = await serveur("fiche_client_id", { id: c.id });
+    msg($("mTel"), r.client.nom + " : " + (r.vehicules.length ? "choisis le véhicule." : "aucun véhicule au dossier."));
+    r.vehicules.forEach(v => box.append(carteAuto(v, "", "", () => ouvrir(v))));
+    box.append(carteAuto(null, "+", "pour " + r.client.nom, () => ouvrir(null, r.client)));
+    if (RECH && RECH.r.clients.length > 1) { const b = el("button", "", "‹ Autres clients trouvés"); b.type = "button"; b.onclick = afficherResultats; box.append(b); }
+  } catch (e) { msg($("mTel"), erreur(e).replace(/^CODE:/, ""), "err"); }
+}
 
 /* ===== Nouveau client : nom + cellulaire, textos à oui ===== */
 function telAff(t) { t = String(t || "").replace(/\D/g, "").slice(-10); return t.length === 10 ? t.slice(0, 3) + " " + t.slice(3, 6) + "-" + t.slice(6) : t; }
@@ -319,7 +339,7 @@ function montrerNouv(tel) {
   if (tel) $("nTel").value = telAff(tel);
   $("nNom").focus(); $("fNouv").scrollIntoView({ behavior: "smooth", block: "start" });
 }
-$("bNouvCli").onclick = () => montrerNouv($("tTel").value);
+$("bNouvCli").onclick = () => { const v = $("tTel").value.trim(); if (/^[\d\s().+-]+$/.test(v)) montrerNouv(v); else { montrerNouv(""); if (v) $("nNom").value = v; } };
 $("fNouv").onsubmit = async ev => {
   ev.preventDefault();
   const nom = $("nNom").value.trim().replace(/\s+/g, " "), tel = $("nTel").value.replace(/\D/g, "").slice(-10);
