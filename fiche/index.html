@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fiche Éclair</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#110f0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fiche Éclair">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#110f0c;--panel:#1b1814;--line:#3a3226;--ink:#f1e9d8;--muted:#a89c86;
+  --gold:#d8b660;--gold-hi:#f1d98a;--gold-lo:#8c6216;
+  --or:linear-gradient(100deg,#7a5410,#c99a2e 30%,#f1d98a 50%,#c99a2e 70%,#8c6216);
+  --soft:#2a2419;--ok:#7fc79a;--err:#f2786c;--warn:#f2b45c;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 400px at 50% -160px,#2a2214,transparent 70%),var(--bg);color:var(--ink);font:16px/1.45 var(--f-body);
+  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.wrap{max-width:640px;margin:0 auto;display:grid;gap:14px}
+header{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--gold-lo)}
+header img{height:44px;width:44px;border-radius:10px}
+h1{font:700 1.7rem/1 var(--f-display);color:var(--gold-hi);margin:0;letter-spacing:.02em}
+h2{font:600 1.35rem/1.1 var(--f-display);color:var(--gold-hi);margin:0}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+header .qui{margin-left:auto;text-align:right;font-size:.85rem;color:var(--muted)}
+header .qui button{min-height:32px;padding:4px 10px;font-size:.82rem}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#141210;color:var(--ink);min-height:48px;width:100%}
+input.mono{font-family:var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:10px 14px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:disabled{opacity:.55}
+.primary{background:var(--or);color:#1d1a14;border-color:var(--gold-lo);font-size:1.08rem}
+.big{width:100%;min-height:56px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1 1 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:8px}
+.jours{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.jours b{text-align:center;font:600 1.15rem var(--f-display);color:var(--gold-hi)}
+.jours button{min-width:48px}
+.liste{display:grid;gap:8px}
+.auto{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;padding:12px;border-radius:10px;border:1px solid var(--line);background:#141210;width:100%}
+.auto .h{grid-row:1/3;font:500 .95rem var(--f-mono);color:var(--gold);align-self:center}
+.auto .t{font-weight:700}
+.auto .s{color:var(--muted);font-size:.86rem}
+.manque{color:var(--warn);font-weight:600}
+.msg{border-radius:10px;padding:10px 12px;font-size:.95rem;background:var(--soft);border:1px solid var(--line)}
+.msg.err{border-color:var(--err);color:var(--err);background:transparent}
+.msg.ok{border-color:var(--ok)}
+.msg.warn{border-color:var(--warn)}
+.fiche-h{display:grid;gap:2px}
+.fiche-h .t{font:700 1.3rem/1.15 var(--f-display);color:var(--gold-hi)}
+.niv{display:grid;grid-template-columns:1fr auto;gap:8px}
+.ctl{font:500 .8rem var(--f-mono)}
+.ctl.ok{color:var(--ok)}.ctl.bad{color:var(--err)}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--muted);width:38%}
+#scan{position:fixed;inset:0;background:#000;z-index:10;display:grid;grid-template-rows:1fr auto}
+#scan video{width:100%;height:100%;object-fit:cover}
+#scan .cadre{position:absolute;left:6%;right:6%;top:38%;height:22%;border:3px solid var(--gold-hi);border-radius:12px;box-shadow:0 0 0 2000px rgba(0,0,0,.45)}
+#scan .laser{position:absolute;left:8%;right:8%;top:49%;height:2px;background:#ff3b30;box-shadow:0 0 8px #ff3b30}
+#scan .bas{padding:14px max(14px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));display:grid;gap:8px;background:#110f0c}
+#scan .bas p{margin:0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icone-192.png" alt="">
+    <div><h1>Fiche Éclair</h1><div class="muted small">Garage Le Général</div></div>
+    <div class="qui" id="quiBox" hidden><span id="quiNom"></span><br><button type="button" id="sortir">Changer</button></div>
+  </header>
+
+  <!-- Entrée : code d'atelier une seule fois -->
+  <section id="vEntrer" hidden>
+    <h2>Bienvenue</h2>
+    <p class="muted small" style="margin:0">Entre le code d'atelier que David t'a donné et ton prénom. Le cellulaire s'en souviendra.</p>
+    <form id="fEntrer" style="display:grid;gap:10px" novalidate>
+      <label>Code d'atelier<input id="eCode" inputmode="numeric" autocomplete="off" maxlength="6" pattern="\d*"></label>
+      <label>Ton prénom<input id="eNom" autocomplete="given-name" maxlength="40"></label>
+      <button class="primary big" id="bEntrer">Entrer</button>
+    </form>
+    <div id="mEntrer" class="msg" hidden></div>
+    <p class="muted small" style="margin:0">Astuce : ajoute Fiche Éclair à l'écran d'accueil (iPhone : bouton Partager → « Sur l'écran d'accueil » ; Android : menu ⋮ → « Ajouter à l'écran d'accueil »).</p>
+  </section>
+
+  <!-- Liste : RDV du jour + recherche par cellulaire -->
+  <div id="vListe" hidden style="display:grid;gap:14px">
+    <section>
+      <div class="jours"><button type="button" id="jPrec" aria-label="Jour précédent">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Jour suivant">›</button></div>
+      <div id="lRdv" class="liste"></div>
+      <div id="mRdv" class="msg" hidden></div>
+    </section>
+    <section>
+      <h2>Autre véhicule</h2>
+      <form id="fTel" class="row" novalidate>
+        <input id="tTel" type="tel" inputmode="tel" placeholder="Cellulaire du client" autocomplete="off" style="flex:1 1 180px">
+        <button id="bTel" style="flex:0 0 auto">Chercher</button>
+      </form>
+      <div id="lTel" class="liste"></div>
+      <div id="mTel" class="msg" hidden></div>
+    </section>
+  </div>
+
+  <!-- Fiche d'un véhicule -->
+  <section id="vFiche" hidden>
+    <button type="button" id="retour" style="justify-self:start;min-height:40px">‹ Retour</button>
+    <div class="fiche-h"><div class="t" id="fTitre"></div><div class="muted" id="fSous"></div></div>
+    <form id="fFiche" style="display:grid;gap:12px" novalidate>
+      <label>NIV (VIN)
+        <div class="niv"><input id="fNiv" class="mono" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 caractères">
+        <button type="button" id="bScan" class="primary" style="min-width:110px">▮▯▮ Scanner</button></div>
+        <span class="ctl" id="fCtl"></span>
+      </label>
+      <div id="nouveauVeh" class="three" hidden>
+        <label>Année<input id="fAn" inputmode="numeric" maxlength="4"></label>
+        <label>Marque<input id="fMarque" autocomplete="off"></label>
+        <label>Modèle<input id="fModele" autocomplete="off"></label>
+      </div>
+      <div class="two">
+        <label>Km (odomètre)<input id="fKm" inputmode="numeric" autocomplete="off"></label>
+        <label>Plaque<input id="fPlaque" class="mono" maxlength="12" autocomplete="off" autocapitalize="characters"></label>
+      </div>
+      <div class="two">
+        <label>Pneus<input id="fPneus" class="mono" placeholder="225/65R17" autocomplete="off" autocapitalize="characters"></label>
+        <label>Pneus d'hiver<input id="fPneusH" class="mono" placeholder="si différents" autocomplete="off" autocapitalize="characters"></label>
+      </div>
+      <div id="mFiche" class="msg" hidden></div>
+      <button type="button" id="bConfirmer" class="big" hidden>Oui, envoyer quand même</button>
+      <button class="primary big" id="bEnvoyer">Envoyer à GEM-CAR</button>
+    </form>
+  </section>
+
+  <!-- Résultat -->
+  <section id="vFait" hidden>
+    <h2 id="rTitre">✓ Dans GEM-CAR</h2>
+    <div id="rSous" class="muted"></div>
+    <table id="rTable"></table>
+    <div id="rMsg" class="msg" hidden></div>
+    <button class="primary big" id="bAutre" type="button">Véhicule suivant</button>
+  </section>
+</div>
+
+<!-- Lecteur de code-barres -->
+<div id="scan" hidden>
+  <div style="position:relative;overflow:hidden"><video id="sVid" playsinline muted></video><div class="cadre"></div><div class="laser"></div></div>
+  <div class="bas">
+    <p id="sTxt">Vise le code-barres du NIV (portière côté conducteur ou bas du pare-brise).</p>
+    <div class="row"><button type="button" id="sPhoto">Prendre une photo</button><button type="button" id="sFermer">Fermer</button></div>
+    <input type="file" id="sFichier" accept="image/*" capture="environment" hidden>
+  </div>
+</div>
+
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+{
+const API = "https://script.google.com/macros/s/AKfycbxFp3OZiZPGePBxwsTuoEXEIblfnzKI1sZw_Ff3opRW5dSa8CZoIWzm6a9C2zwHJp4r/exec";
+const $ = id => document.getElementById(id);
+const CLE = "fiche-eclair";
+let S = {}; try { S = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) {}
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} };
+let JOUR = isoLocal(new Date()), CHOIX = null, DERNIER = null, CONF = {};
+
+function isoLocal(d) { const z = new Date(d); z.setMinutes(z.getMinutes() - z.getTimezoneOffset()); return z.toISOString().slice(0, 10); }
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function msg(e, t, cls) { e.hidden = !t; e.textContent = t || ""; e.className = "msg" + (cls ? " " + cls : ""); }
+const nf = new Intl.NumberFormat("fr-CA");
+const erreur = e => String((e && e.message) || e || "").replace(/^(Error|Exception|Erreur)\s*:\s*/i, "");
+
+function serveur(api, extra) {
+  return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ api, k: S.code || "" }, extra || {})) })
+    .then(r => r.json(), () => { throw new Error("Pas de connexion. Vérifie le Wi-Fi ou les données et réessaie."); })
+    .then(j => {
+      if (!j || j.erreur || !j.ok) {
+        const m = (j && j.erreur) || "Réponse invalide.";
+        if (/^CODE:/.test(m)) { delete S.code; garder(); vue("vEntrer"); msg($("mEntrer"), m.slice(5), "err"); }
+        throw new Error(m);
+      }
+      return j.data;
+    });
+}
+function vue(id) { ["vEntrer", "vListe", "vFiche", "vFait"].forEach(x => $(x).hidden = x !== id); $("quiBox").hidden = id === "vEntrer"; window.scrollTo(0, 0); }
+
+/* ===== Entrer ===== */
+$("eNom").value = S.par || "";
+$("fEntrer").onsubmit = async ev => {
+  ev.preventDefault();
+  const code = $("eCode").value.replace(/\D/g, ""), nom = $("eNom").value.trim();
+  if (code.length !== 6) return msg($("mEntrer"), "Le code a 6 chiffres.", "err");
+  if (!nom) return msg($("mEntrer"), "Écris ton prénom.", "err");
+  $("bEntrer").disabled = true; msg($("mEntrer"), "Vérification…");
+  S.code = code; S.par = nom;
+  try { await serveur("fiche_entrer"); garder(); msg($("mEntrer"), ""); demarrer(); }
+  catch (e) { if (!/^CODE:/.test(erreur(e))) msg($("mEntrer"), erreur(e), "err"); }
+  $("bEntrer").disabled = false;
+};
+$("sortir").onclick = () => { delete S.code; garder(); $("eCode").value = ""; vue("vEntrer"); };
+
+/* ===== Liste du jour ===== */
+function jourTxt(iso) {
+  const d = new Date(iso + "T12:00:00"), auj = isoLocal(new Date());
+  const t = d.toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" });
+  return iso === auj ? "Aujourd'hui · " + t : t.charAt(0).toUpperCase() + t.slice(1);
+}
+function bougeJour(n) {
+  const d = new Date(JOUR + "T12:00:00");
+  do { d.setDate(d.getDate() + n); } while (d.getDay() === 0 || d.getDay() === 6);
+  JOUR = isoLocal(d); chargerJour();
+}
+$("jPrec").onclick = () => bougeJour(-1); $("jSuiv").onclick = () => bougeJour(1);
+function carteAuto(v, haut, bas, onclick) {
+  const b = el("button", "auto"); b.type = "button";
+  b.append(el("span", "h", haut || "▸"));
+  b.append(el("span", "t", v ? v.titre : "+ Nouveau véhicule"));
+  const s = el("span", "s");
+  if (v) {
+    const manque = [!v.niv && "NIV", !v.km && "km", !v.pneus && "pneus"].filter(Boolean);
+    s.append(document.createTextNode([v.client, bas].filter(Boolean).join(" · ")));
+    if (manque.length) { s.append(document.createTextNode(" · ")); s.append(el("span", "manque", "manque " + manque.join(", "))); }
+  } else s.textContent = bas || "";
+  b.append(s); b.onclick = onclick; return b;
+}
+async function chargerJour() {
+  $("jTxt").textContent = jourTxt(JOUR);
+  const box = $("lRdv"); box.replaceChildren(); msg($("mRdv"), "Chargement…");
+  try {
+    const r = await serveur("fiche_jour", { jour: JOUR });
+    if (r.jour !== JOUR) return;
+    msg($("mRdv"), r.rdv.length ? "" : "Aucun rendez-vous ce jour-là.");
+    r.rdv.forEach(x => box.append(carteAuto(x.vehicule, x.heure, x.travaux, () => ouvrir(x.vehicule))));
+  } catch (e) { msg($("mRdv"), erreur(e).replace(/^CODE:/, ""), "err"); }
+}
+
+/* ===== Recherche par cellulaire ===== */
+$("fTel").onsubmit = async ev => {
+  ev.preventDefault();
+  const tel = $("tTel").value.replace(/\D/g, "").slice(-10), box = $("lTel"); box.replaceChildren();
+  if (tel.length !== 10) return msg($("mTel"), "Entre les 10 chiffres du cellulaire.", "err");
+  $("bTel").disabled = true; msg($("mTel"), "Recherche…");
+  try {
+    const r = await serveur("fiche_client", { tel });
+    if (!r.trouve) msg($("mTel"), "Aucun client avec ce cellulaire. Le bureau doit d'abord créer le client.", "warn");
+    else {
+      msg($("mTel"), r.client.nom + " : " + (r.vehicules.length ? "choisis le véhicule." : "aucun véhicule au dossier."));
+      r.vehicules.forEach(v => box.append(carteAuto(v, "", "", () => ouvrir(v))));
+      box.append(carteAuto(null, "+", "pour " + r.client.nom, () => ouvrir(null, r.client)));
+    }
+  } catch (e) { msg($("mTel"), erreur(e).replace(/^CODE:/, ""), "err"); }
+  $("bTel").disabled = false;
+};
+
+/* ===== Fiche ===== */
+function vinOk(v) {
+  if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)) return false;
+  const t = { A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, J: 1, K: 2, L: 3, M: 4, N: 5, P: 7, R: 9, S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9 };
+  const w = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
+  let s = 0; for (let i = 0; i < 17; i++) { const c = v[i]; s += (/\d/.test(c) ? +c : t[c]) * w[i]; }
+  const k = s % 11; return v[8] === (k === 10 ? "X" : String(k));
+}
+function nettoieNiv(s) { s = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (s.length === 18 && s[0] === "I") s = s.slice(1); return s; }
+function majCtl() {
+  const v = nettoieNiv($("fNiv").value), c = $("fCtl");
+  if (!v) { c.textContent = ""; c.className = "ctl"; return; }
+  if (v.length !== 17) { c.textContent = v.length + " / 17 caractères"; c.className = "ctl bad"; return; }
+  if (/[IOQ]/.test(v)) { c.textContent = "✗ Pas de I, O ni Q dans un NIV (c'est 1 ou 0)"; c.className = "ctl bad"; return; }
+  c.textContent = vinOk(v) ? "✓ NIV valide" : "✗ Chiffre de contrôle faux : vérifie lettre par lettre"; c.className = "ctl " + (vinOk(v) ? "ok" : "bad");
+}
+$("fNiv").addEventListener("input", majCtl);
+function ouvrir(v, client) {
+  CHOIX = { v, client }; CONF = {};
+  $("fTitre").textContent = v ? v.titre : "Nouveau véhicule";
+  $("fSous").textContent = v ? [v.client, v.moteur].filter(Boolean).join(" · ") : "pour " + client.nom;
+  $("fNiv").value = v ? v.niv : ""; $("fKm").value = v && v.km ? v.km : ""; $("fPlaque").value = v ? v.plaque : "";
+  $("fPneus").value = v ? v.pneus : ""; $("fPneusH").value = v ? v.pneus_hiver : "";
+  $("fAn").value = $("fMarque").value = $("fModele").value = "";
+  $("nouveauVeh").hidden = !!v;
+  $("fKm").placeholder = v && v.km ? "dernier : " + nf.format(v.km) : "";
+  msg($("mFiche"), ""); $("bConfirmer").hidden = true; majCtl(); vue("vFiche");
+}
+$("retour").onclick = () => vue("vListe");
+async function envoyer() {
+  const niv = nettoieNiv($("fNiv").value);
+  if (niv && niv.length !== 17) return msg($("mFiche"), "Le NIV doit avoir 17 caractères, ou laisse-le vide.", "err");
+  if (!CHOIX.v && !niv && !($("fAn").value && $("fMarque").value && $("fModele").value)) return msg($("mFiche"), "Scanne le NIV, ou entre l'année, la marque et le modèle.", "err");
+  const f = Object.assign({ par: S.par, niv, km: $("fKm").value, plaque: $("fPlaque").value, pneus: $("fPneus").value, pneus_hiver: $("fPneusH").value,
+    annee: $("fAn").value, marque: $("fMarque").value, modele: $("fModele").value,
+    vehicule_id: CHOIX.v ? CHOIX.v.id : 0, client_id: CHOIX.v ? 0 : CHOIX.client.id }, CONF);
+  $("bEnvoyer").disabled = $("bConfirmer").disabled = true; $("bConfirmer").hidden = true; msg($("mFiche"), "Envoi à GEM-CAR…");
+  try {
+    const r = await serveur("fiche_envoyer", { f });
+    DERNIER = r; montrerFait(r);
+  } catch (e) {
+    const m = erreur(e), c = m.match(/^CONFIRMER:(\w+):([\s\S]*)$/);
+    if (c) { CONF[c[1]] = true; msg($("mFiche"), c[2], "warn"); $("bConfirmer").hidden = false; }
+    else msg($("mFiche"), m.replace(/^CODE:/, ""), "err");
+  }
+  $("bEnvoyer").disabled = $("bConfirmer").disabled = false;
+}
+$("fFiche").onsubmit = ev => { ev.preventDefault(); CONF = {}; envoyer(); };
+$("bConfirmer").onclick = () => envoyer();
+function montrerFait(r) {
+  $("rTitre").textContent = r.cree ? "✓ Véhicule créé dans GEM-CAR" : r.changements.length ? "✓ Fiche mise à jour" : "Rien n'a changé";
+  $("rSous").textContent = r.vehicule.titre + (r.vehicule.client ? " · " + r.vehicule.client : "");
+  const t = $("rTable"); t.replaceChildren();
+  r.changements.forEach(x => { const tr = el("tr"); tr.append(el("td", null, x.champ), el("td", null, (x.avant ? x.avant + " → " : "") + x.apres + (x.ok ? "" : " ⚠"))); t.append(tr); });
+  msg($("rMsg"), r.refuses && r.refuses.length ? "GEM-CAR n'a pas gardé : " + r.refuses.join(", ") + ". Le bureau est averti." : r.changements.length ? "" : "Les valeurs étaient déjà dans la fiche.", r.refuses && r.refuses.length ? "warn" : "");
+  vue("vFait");
+}
+$("bAutre").onclick = () => { vue("vListe"); chargerJour(); };
+
+/* ===== Lecteur de code-barres (ZXing, gratuit, dans le cellulaire) ===== */
+let LECTEUR = null;
+function lecteur() {
+  if (LECTEUR || !window.ZXing) return LECTEUR;
+  const h = new Map(); const F = ZXing.BarcodeFormat;
+  h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.CODE_39, F.CODE_128, F.DATA_MATRIX, F.QR_CODE, F.PDF_417]);
+  h.set(ZXing.DecodeHintType.TRY_HARDER, true);
+  LECTEUR = new ZXing.BrowserMultiFormatReader(h, 250); return LECTEUR;
+}
+function trouve(txt) {
+  const brut = String(txt || "").toUpperCase(), m = brut.replace(/[^A-Z0-9]/g, " ").match(/[A-HJ-NPR-Z0-9]{17,18}/g) || [];
+  const v = m.map(nettoieNiv).find(x => x.length === 17) || nettoieNiv(brut);
+  if (v.length !== 17) return false;
+  $("fNiv").value = v; majCtl(); fermerScan(); if (navigator.vibrate) navigator.vibrate(80); return true;
+}
+function fermerScan() { $("scan").hidden = true; try { LECTEUR && LECTEUR.reset(); } catch (e) {} }
+$("bScan").onclick = async () => {
+  const r = lecteur();
+  if (!r) return msg($("mFiche"), "Le lecteur ne s'est pas chargé. Tape le NIV à la main.", "err");
+  $("scan").hidden = false; $("sTxt").textContent = "Vise le code-barres du NIV (portière côté conducteur ou bas du pare-brise).";
+  try {
+    await r.decodeFromConstraints({ video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } } }, $("sVid"), (res) => {
+      if (res && !trouve(res.getText())) $("sTxt").textContent = "Code lu (" + res.getText().slice(0, 24) + "), mais ce n'est pas un NIV. Vise l'autre code-barres.";
+    });
+  } catch (e) { $("sTxt").textContent = "Caméra non disponible : prends une photo du code-barres."; }
+};
+$("sFermer").onclick = fermerScan;
+$("sPhoto").onclick = () => $("sFichier").click();
+$("sFichier").onchange = async () => {
+  const f = $("sFichier").files[0]; if (!f) return;
+  $("sTxt").textContent = "Lecture de la photo…";
+  const url = URL.createObjectURL(f);
+  try { const res = await lecteur().decodeFromImageUrl(url); if (!trouve(res.getText())) $("sTxt").textContent = "Ce code n'est pas un NIV. Essaie l'autre code-barres."; }
+  catch (e) { $("sTxt").textContent = "Aucun code-barres trouvé sur la photo. Approche-toi, évite le reflet, ou tape le NIV."; }
+  finally { URL.revokeObjectURL(url); $("sFichier").value = ""; }
+};
+
+/* ===== Départ ===== */
+function demarrer() { $("quiNom").textContent = S.par || ""; vue("vListe"); chargerJour(); }
+if (S.code) demarrer(); else vue("vEntrer");
+}
+</script>
+</body>
+</html>
