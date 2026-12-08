@@ -68,6 +68,22 @@ button:disabled{opacity:.55}
 .semaine button.on{background:var(--or);color:#1d1a14;border-color:var(--gold-lo)}.semaine button.on small{color:#1d1a14}
 .semaine button.auj{border-color:var(--gold)}
 #jAuj{min-height:44px;font-size:.95rem}
+.semaine button .nb{font:600 .72rem var(--f-body);color:var(--muted);text-transform:none}
+.semaine button.on .nb{color:#1d1a14}
+html[data-app=agenda] .semaine{gap:10px}
+html[data-app=agenda] .auto .manque{display:none}
+html[data-app=agenda] .semaine button{min-height:96px;font-size:1.9rem;border-radius:16px;font-family:var(--f-display)}
+html[data-app=agenda] .semaine button small{font-size:.95rem}
+html[data-app=agenda] .semaine button .nb{font-size:.85rem}
+html[data-app=agenda] .jours b{font-size:1.4rem}
+html[data-app=agenda] .jours button{min-height:72px;min-width:80px;font-size:2rem}
+.bon{display:grid;gap:8px}
+.bon .ln{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#141210}
+.bon .ln b{font-size:1.02rem}.bon .ln .q{font:700 1.05rem var(--f-mono);color:var(--gold-hi);text-align:right}
+.bon .ln .c{font:600 .95rem var(--f-mono);color:var(--gold-hi)}
+.bon .ln .x{grid-column:1/-1;color:var(--muted);font-size:.9rem;white-space:pre-wrap}
+.bon .ln .st{font-size:.82rem}.bon .ln .st.non{color:#e88}.bon .ln .st.oui{color:#8c8}
+.bonTete{display:flex;gap:10px;flex-wrap:wrap;font:600 .95rem var(--f-body);color:var(--muted)}.bonTete b{color:var(--gold-hi);font-family:var(--f-mono)}
 .liste{display:grid;gap:8px}
 .auto{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;text-align:left;padding:16px 14px;min-height:78px;border-radius:14px;border:1px solid var(--line);background:#141210;width:100%}
 .auto .h{grid-row:1/3;font:500 .95rem var(--f-mono);color:var(--gold);align-self:center}
@@ -161,14 +177,16 @@ td:first-child{color:var(--muted);width:38%}
 
   <!-- Liste : RDV du jour + recherche par cellulaire -->
   <div id="vListe" hidden style="display:grid;gap:14px">
+    <section id="sJours">
+      <div class="jours"><button type="button" id="jPrec" aria-label="Semaine précédente">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Semaine suivante">›</button></div>
+      <div id="jSem" class="semaine"></div>
+      <button type="button" id="jAuj" hidden>↩ Revenir à aujourd'hui</button>
+    </section>
     <section id="sMaint" hidden>
       <h2>En ce moment</h2>
       <div id="lMaint" class="liste"></div>
     </section>
     <section>
-      <div class="jours"><button type="button" id="jPrec" aria-label="Semaine précédente">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Semaine suivante">›</button></div>
-      <div id="jSem" class="semaine"></div>
-      <button type="button" id="jAuj" hidden>↩ Revenir à aujourd'hui</button>
       <h2 id="hAutres" hidden>Les autres de la journée</h2>
       <div id="lRdv" class="liste"></div>
       <div id="mRdv" class="msg" hidden></div>
@@ -229,6 +247,7 @@ td:first-child{color:var(--muted);width:38%}
     <button type="button" id="dRetour" style="justify-self:start;min-width:140px">‹ Retour</button>
     <div class="fiche-h"><div class="t" id="dTitre"></div><div class="muted" id="dSous"></div></div>
     <div class="langue"><button type="button" id="lgFr">Français</button><button type="button" id="lgEn">English</button></div>
+    <div id="dBon"></div>
     <div id="dMsg" class="msg" hidden></div>
     <div class="toutes"><button type="button" id="dOuvrir">Tout afficher</button><button type="button" id="dMasquer">Tout masquer</button></div>
     <div id="dCorps"></div>
@@ -344,6 +363,8 @@ function dessinerSemaine() {
   for (let i = 0; i < 5; i++) {
     const iso = isoLocal(d), b = el("button"); b.type = "button";
     b.append(el("small", "", d.toLocaleDateString("fr-CA", { weekday: "short" }).replace(".", "")), document.createTextNode(String(d.getDate())));
+    const nb = RDVJ && RDVJ.semaine ? RDVJ.semaine[iso] : undefined;
+    if (nb !== undefined) b.append(el("span", "nb", nb ? nb + (nb > 1 ? " autos" : " auto") : "libre"));
     if (iso === JOUR) b.classList.add("on"); if (iso === auj) b.classList.add("auj");
     b.onclick = () => { JOUR = iso; chargerJour(); };
     box.append(b); d.setDate(d.getDate() + 1);
@@ -370,7 +391,7 @@ async function chargerJour() {
     const r = await serveur("fiche_jour", { jour: JOUR });
     if (r.jour !== JOUR) return;
     msg($("mRdv"), r.rdv.length ? "" : "Aucun rendez-vous ce jour-là.");
-    RDVJ = r; dessinerJour();
+    RDVJ = r; dessinerSemaine(); dessinerJour();
   } catch (e) { msg($("mRdv"), erreur(e).replace(/^CODE:/, ""), "err"); }
 }
 function hhmm() { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
@@ -379,6 +400,7 @@ function hhmm() { const d = new Date(); return String(d.getHours()).padStart(2, 
 const minutes = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : 0; };
 function dessinerJour() {
   const r = RDVJ, box = $("lRdv"), mb = $("lMaint"); box.replaceChildren(); mb.replaceChildren();
+  $("lRdv").closest("section").hidden = false;
   if (!r || r.jour !== JOUR || !r.rdv.length) { $("sMaint").hidden = true; $("hAutres").hidden = true; return; }
   const auj = JOUR === isoLocal(new Date()), h = hhmm(), hm = minutes(h);
   const enCours = x => auj && x.heure <= h && h < (x.fin || x.heure);
@@ -403,10 +425,13 @@ function dessinerJour() {
   autres.forEach(x => box.append(carteRdv(x)));
   $("sMaint").hidden = false;
   $("hAutres").hidden = !autres.length;
+  $("lRdv").closest("section").hidden = !autres.length && $("mRdv").hidden;
 }
 function dans(m) { return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : ""); }
 function carteRdv(x) {
-  const c = carteAuto(x.vehicule, x.heure, x.travaux, () => AGENDA ? ouvrirDossier(x) : ouvrir(x.vehicule));
+  const b = x.bon || {}, np = (b.pieces || []).length;
+  const resume = AGENDA && b.travaux && b.travaux.length ? b.travaux.map(t => t.nom).filter(Boolean).slice(0, 3).join(" · ") + (np ? " · 🔧 " + np + " pièce" + (np > 1 ? "s" : "") : "") : x.travaux;
+  const c = carteAuto(x.vehicule, x.heure + (AGENDA && x.fin ? "–" + x.fin : ""), resume, () => AGENDA ? ouvrirDossier(x) : ouvrir(x.vehicule));
   if (AGENDA && x.dossier) etiq(c, "📘 DOSSIER PRÊT", "proch");
   return c;
 }
@@ -493,7 +518,7 @@ function ouvrirDossier(x0) {
   const x = Object.assign({}, x0, { dossier: x0.dossier || ("v" + x0.vehicule.id + "_" + JOUR) });   // sans recherche : on peut quand même discuter
   DOSX = x; DOS = null; vue("vDossier");
   $("dTitre").textContent = x.vehicule.titre; $("dSous").textContent = [x.vehicule.client, x.heure + (x.fin ? "–" + x.fin : "")].filter(Boolean).join(" · ");
-  $("dCorps").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
+  dessinerBon(x); $("dCorps").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
   msg($("dMsg"), TXT[LANGUE].charge);
   serveur("fiche_dossier", { cle_dossier: x.dossier }).then(d => {
     if (DOSX !== x) return;
@@ -502,8 +527,8 @@ function ouvrirDossier(x0) {
   }).catch(e => msg($("dMsg"), erreur(e).replace(/^CODE:/, ""), "err"));
 }
 function majLangue() { document.documentElement.lang = LANGUE === "en" ? "en" : "fr-CA"; $("dOuvrir").textContent = LANGUE === "en" ? "Show all" : "Tout afficher"; $("dMasquer").textContent = LANGUE === "en" ? "Hide all" : "Tout masquer"; $("hChat").textContent = LANGUE === "en" ? "💬 Ask Claude" : "💬 Demander à Claude"; $("lgFr").classList.toggle("on", LANGUE === "fr"); $("lgEn").classList.toggle("on", LANGUE === "en"); $("hNote").textContent = LANGUE === "en" ? "Note for next time" : "Note pour la prochaine fois"; }
-$("lgFr").onclick = () => { LANGUE = "fr"; S.langue = "fr"; garder(); majLangue(); dessinerDossier(); majDirect(); };
-$("lgEn").onclick = () => { LANGUE = "en"; S.langue = "en"; garder(); majLangue(); dessinerDossier(); majDirect(); };
+$("lgFr").onclick = () => { LANGUE = "fr"; S.langue = "fr"; garder(); majLangue(); if (DOSX) dessinerBon(DOSX); dessinerDossier(); majDirect(); };
+$("lgEn").onclick = () => { LANGUE = "en"; S.langue = "en"; garder(); majLangue(); if (DOSX) dessinerBon(DOSX); dessinerDossier(); majDirect(); };
 $("dRetour").onclick = () => vue("vListe");
 $("dOuvrir").onclick = () => toutes(true); $("dMasquer").onclick = () => toutes(false);
 $("dFiche").onclick = () => { if (DOSX) ouvrir(DOSX.vehicule); };
@@ -517,6 +542,36 @@ function sect(box, titre, enfant, cle) {
   const sm = el("summary", "", titre); d.append(sm, enfant);
   d.addEventListener("toggle", () => { S.masques = S.masques || {}; if (d.open) delete S.masques[cle]; else S.masques[cle] = 1; garder(); });
   box.append(d);
+}
+/* Bon de travail : ce qui est dans GEM-CAR pour cette auto (travaux, pièces, notes), toujours visible, même sans recherche */
+function dessinerBon(x) {
+  const box = $("dBon"); box.replaceChildren();
+  const b = x.bon; if (!b) return;
+  const en = LANGUE === "en", w = el("div", "bon");
+  const tete = el("div", "bonTete");
+  if (b.ventes && b.ventes.length) { tete.append(document.createTextNode(en ? "Work order " : "Bon de travail ")); tete.append(el("b", "", "#" + b.ventes.join(", #"))); }
+  const h = (b.travaux || []).reduce((t, l) => t + (+l.heures || 0), 0);
+  if (h) tete.append(el("span", "", "· " + (Math.round(h * 100) / 100) + " h"));
+  w.append(tete);
+  (b.travaux || []).forEach(t => { const d = el("div", "ln"); d.append(el("b", "", txt(t.nom)), el("span", "q", t.heures ? t.heures + " h" : "")); if (t.description) d.append(el("span", "x", txt(t.description))); w.append(d); });
+  if ((b.pieces || []).length) {
+    w.append(el("h3", "", en ? "Parts" : "Pièces"));
+    b.pieces.forEach(p => {
+      const d = el("div", "ln"), g = el("div");
+      g.append(el("span", "c", [p.ligne, p.code].filter(Boolean).join(" ")), document.createElement("br"), el("b", "", txt(p.nom)));
+      d.append(g, el("span", "q", "× " + txt(p.qte)));
+      const st = [];
+      if (p.en_main != null) st.push(el("span", "st " + (p.en_main >= p.qte ? "oui" : "non"), (en ? "In stock: " : "En main : ") + p.en_main));
+      if (p.emplacement) st.push(el("span", "st", (en ? " · Location: " : " · Emplacement : ") + p.emplacement));
+      if (st.length) { const s2 = el("span", "x"); s2.append(...st); d.append(s2); }
+      if (p.description) d.append(el("span", "x", txt(p.description)));
+      w.append(d);
+    });
+  } else w.append(el("div", "muted small", en ? "No parts on the work order." : "Aucune pièce sur le bon."));
+  (b.notes || []).forEach(n => w.append(el("div", "msg warn", "📝 " + n)));
+  const det = el("details"); det.open = true; det.dataset.cle = "bon";
+  det.append(el("summary", "", en ? "🔧 Work order" : "🔧 Bon de travail"), w);
+  box.className = "dos"; box.append(det);
 }
 function toutes(ouvrir) { document.querySelectorAll("#dCorps details").forEach(d => d.open = ouvrir); }
 function liste(items, ordonnee, rendu) {
