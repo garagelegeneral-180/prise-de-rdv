@@ -223,6 +223,13 @@ td:first-child{color:var(--muted);width:38%}
 .outils .coche2{display:flex;gap:10px;align-items:center;font-weight:600}.outils .coche2 input{width:28px;height:28px;min-height:0;accent-color:var(--gold)}
 .outils .form{display:grid;gap:10px}
 @media (max-width:600px){.outils .duo{grid-template-columns:1fr;justify-items:center}}
+
+.punch .pTete{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.punch #pEtat{display:grid;gap:2px}.punch #pEtat b{font:700 1.25rem/1.1 var(--f-display);color:var(--gold-hi)}.punch #pEtat span{color:var(--muted);font-size:.92rem}
+.punch #bPunch{min-height:76px;min-width:200px;font:700 1.45rem var(--f-display);letter-spacing:.04em;border-radius:16px}
+.punch #bPunch.in{background:#1d3a24;border-color:#7fc79a;color:#c9f0d4}.punch #bPunch.out{background:#3a1d19;border-color:#f2786c;color:#ffc9c1}
+.punch.oublie{border-color:var(--warn)}
+@media (max-width:600px){.punch .pTete{grid-template-columns:1fr}.punch #bPunch{width:100%}}
 </style>
 </head>
 <body>
@@ -243,11 +250,16 @@ td:first-child{color:var(--muted);width:38%}
       <button class="primary big" id="bEntrer">Entrer</button>
     </form>
     <div id="mEntrer" class="msg" hidden></div>
+    <a class="ouvrirClaude seulAgenda" id="ePunch" href="https://garagelegeneral-180.github.io/punch/">⏱ Punch in / out</a>
     <p class="muted small" style="margin:0">Astuce : ajoute Fiche Éclair à l'écran d'accueil (iPhone : bouton Partager → « Sur l'écran d'accueil » ; Android : menu ⋮ → « Ajouter à l'écran d'accueil »).</p>
   </section>
 
   <!-- Liste : RDV du jour + recherche par cellulaire -->
   <div id="vListe" hidden style="display:grid;gap:14px">
+    <section id="sPunch" class="seulAgenda punch" hidden>
+      <div class="pTete"><div id="pEtat"></div><button type="button" id="bPunch"></button></div>
+      <div id="pAide" class="muted small" hidden></div>
+    </section>
     <section id="sJours">
       <div class="jours"><button type="button" id="jPrec" aria-label="Semaine précédente">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Semaine suivante">›</button></div>
       <div id="jSem" class="semaine"></div>
@@ -1161,8 +1173,49 @@ async function envoyerPhoto(f, niv_lu, raison) {
     vehicule: v ? v.titre + (v.client ? " · " + v.client : "") + (v.plaque ? " · plaque " + v.plaque : "") : "Nouveau véhicule" + (c ? " pour " + c.nom : "") });
 }
 
+
+/* ===== Punch in / out (Agenda) : même site que l'app de punch, donc on lit le punch déjà relié sur CE téléphone.
+ * Aucun lien d'employé n'est dans la page : le jeton reste dans le téléphone de l'employé (clé « punch-jeton »). ===== */
+const PUNCH_API = "https://script.google.com/macros/s/AKfycbzlDYArvi1ZTjL5MZGDaq4_Rt2A-mYacA59NU5XA6Ts-_OtvRav26vrG-McYFUFCykY/exec", PUNCH_APP = "https://garagelegeneral-180.github.io/punch/";
+let PUNCH = null;
+const jetonPunch = () => { try { return localStorage.getItem("punch-jeton") || ""; } catch (e) { return ""; } };
+const apiPunch = (fn, args) => fetch(PUNCH_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn, args }), redirect: "follow" })
+  .then(r => r.json(), () => { throw new Error("Pas de connexion."); }).then(j => { if (!j || !j.ok) throw new Error((j && j.erreur) || "Réponse invalide."); return j.valeur; });
+const hMin = m => Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0");
+function dessinerPunch() {
+  const sec = $("sPunch"); if (!AGENDA || !sec) return;
+  sec.hidden = false; const j = jetonPunch(), b = $("bPunch"), et = $("pEtat"), aide = $("pAide"); et.replaceChildren(); b.className = "big"; aide.hidden = true; sec.classList.remove("oublie");
+  if (!j) {
+    et.append(el("b", "", "⏱ Punch"), el("span", "", "Pas relié sur cet appareil"));
+    b.textContent = "Ouvrir le punch"; b.onclick = () => { location.href = PUNCH_APP; };
+    aide.hidden = false; aide.textContent = "Pour puncher ici en une touche : ouvre une fois ton lien personnel de punch dans ce navigateur, puis reviens. Pas sur la tablette partagée de l'atelier.";
+    return;
+  }
+  if (!PUNCH) { et.append(el("b", "", "⏱ Punch"), el("span", "", "Chargement…")); b.textContent = "…"; b.disabled = true; return; }
+  if (PUNCH.erreur) { et.append(el("b", "", "⏱ Punch"), el("span", "", PUNCH.erreur)); b.disabled = false; b.textContent = "Ouvrir le punch"; b.onclick = () => { location.href = PUNCH_APP; }; return; }
+  const e = PUNCH, autre = S.par && e.nom && feNorm(e.nom).split(" ")[0] !== feNorm(S.par).split(" ")[0];
+  et.append(el("b", "", e.en_poste ? "🟢 En poste depuis " + e.depuis : "⚪ Pas en poste"),
+    el("span", "", (e.nom || "") + " · aujourd'hui " + hMin(e.minutes_jour || 0) + " · semaine " + hMin(e.minutes_semaine || 0)));
+  if (e.oublie) { sec.classList.add("oublie"); et.append(el("span", "manque", "⚠ Punch ouvert depuis longtemps : oubli de sortie?")); }
+  if (autre) { aide.hidden = false; aide.textContent = "⚠ Ce punch est celui de " + e.nom + ", pas de " + S.par + "."; }
+  b.disabled = false; b.classList.add(e.en_poste ? "out" : "in"); b.textContent = e.en_poste ? "⏱ PUNCH OUT" : "⏱ PUNCH IN";
+  b.onclick = async () => {
+    const action = e.en_poste ? "sortie" : "entree"; b.disabled = true; b.textContent = "…";
+    try { const r = await apiPunch("punch", [j, action]); PUNCH = r; if (navigator.vibrate) navigator.vibrate(action === "entree" ? 70 : [50, 60, 50]); }
+    catch (x) { PUNCH = Object.assign({}, e); aide.hidden = false; aide.textContent = "Punch pas enregistré : " + erreur(x); }
+    dessinerPunch();
+  };
+}
+const feNorm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+async function chargerPunch() {
+  if (!AGENDA) return; const j = jetonPunch(); PUNCH = null; dessinerPunch(); if (!j) return;
+  try { PUNCH = await apiPunch("etatEmploye", [j]); } catch (e) { PUNCH = { erreur: erreur(e) }; }
+  dessinerPunch();
+}
+setInterval(() => { if (AGENDA && !document.hidden && !$("vListe").hidden && PUNCH && !PUNCH.erreur) dessinerPunch(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (AGENDA && !document.hidden && S.code) chargerPunch(); });
 /* ===== Départ ===== */
-function demarrer() { $("quiNom").textContent = S.par || ""; vue("vListe"); chargerJour(); }
+function demarrer() { $("quiNom").textContent = S.par || ""; vue("vListe"); chargerJour(); chargerPunch(); }
 if (S.code) demarrer(); else vue("vEntrer");
 }
 </script>
