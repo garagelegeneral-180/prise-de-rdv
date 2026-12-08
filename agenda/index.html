@@ -210,6 +210,19 @@ td:first-child{color:var(--muted);width:38%}
 .visite small{color:var(--muted);display:block;font-family:var(--f-mono)}
 .journal{display:grid;gap:4px;font-size:.88rem;color:var(--muted)}.journal b{color:var(--ink);font-weight:600}
 @media (max-width:600px){.steps{grid-template-columns:repeat(3,1fr)}.chrono{grid-template-columns:1fr;justify-items:center}.chrono .info{width:100%}}
+
+.outils .rang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.outils .rang>button{flex:1 1 140px}
+.outils button.on{background:var(--gold);color:#141210;border-color:var(--gold)}
+.outils input,.outils select,.outils textarea{font:inherit;font-size:1.05rem;padding:12px;border-radius:12px;background:#141210;color:inherit;border:1px solid var(--line);width:100%}
+.outils .duo{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.outils canvas{width:174px;height:180px;border-radius:8px;background:#fff;display:block}
+.outils .vign{display:flex;gap:8px;flex-wrap:wrap}
+.outils .vign figure{margin:0;position:relative}.outils .vign img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.outils .vign button{position:absolute;top:-8px;right:-8px;min-height:30px;width:30px;padding:0;border-radius:50%;font-size:1rem}
+.outils .coche2{display:flex;gap:10px;align-items:center;font-weight:600}.outils .coche2 input{width:28px;height:28px;min-height:0;accent-color:var(--gold)}
+.outils .form{display:grid;gap:10px}
+@media (max-width:600px){.outils .duo{grid-template-columns:1fr;justify-items:center}}
 </style>
 </head>
 <body>
@@ -312,6 +325,7 @@ td:first-child{color:var(--muted);width:38%}
     <div class="langue"><button type="button" id="lgFr">Français</button><button type="button" id="lgEn">English</button></div>
     <div id="dCockpit" class="seulAgenda" style="display:grid;gap:12px"></div>
     <div id="dBon"></div>
+    <div id="dOutils" class="seulAgenda" style="display:grid;gap:12px"></div>
     <div id="dMsg" class="msg" hidden></div>
     <div class="toutes"><button type="button" id="dOuvrir">Tout afficher</button><button type="button" id="dMasquer">Tout masquer</button></div>
     <div id="dCorps"></div>
@@ -622,6 +636,127 @@ function dessinerCockpit() {
     const dt = el("details"); dt.append(el("summary", "", en ? "📋 Job log" : "📋 Journal de la job"), j); box.append(dt);
   }
 }
+
+/* ===== Outils de la job (Agenda) : fiche du véhicule, collant d'huile, photo pour le client, demande d'estimé ===== */
+const estHuile = x => ((x.bon || {}).travaux || []).some(l => /^CHR$/i.test(l.code || "") || /changement d.huile/i.test(l.nom || "")) || /huile/i.test(x.travaux || "");
+const imgCache = {};
+const charger = src => imgCache[src] || (imgCache[src] = new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; }));
+async function dessinerCollant(canvas, km) {
+  const S2 = 16, W = 58, H = 60; canvas.width = W * S2; canvas.height = H * S2; const c = canvas.getContext("2d");
+  c.fillStyle = "#fff"; c.fillRect(0, 0, canvas.width, canvas.height); c.fillStyle = "#000"; c.strokeStyle = "#000";
+  const boite = async (src, x, y, w, h) => { const i = await charger(src); const k = Math.min(w / i.width * S2, h / i.height * S2); const dw = i.width * k, dh = i.height * k; c.drawImage(i, x * S2 + (w * S2 - dw) / 2, y * S2 + (h * S2 - dh) / 2, dw, dh); };
+  const texte = (t, x, y, h, align) => { c.font = "bold " + (h * S2) + "px Arial, Helvetica, sans-serif"; c.textBaseline = "top"; c.textAlign = align; c.fillText(t, x * S2, y * S2); };
+  await boite("collant-logo.png", 9, 3, 39.8, 17.6);
+  c.lineWidth = 0.4 * S2; c.beginPath(); c.moveTo(10.7 * S2, 21.7 * S2); c.lineTo((10.7 + 36.4) * S2, 21.7 * S2); c.stroke();
+  texte("Prochain changement d'huile", 28.9, 23, 2.7, "center");
+  texte(km ? nf.format(km) : "", 26, 26.4, 8.5, "center");
+  texte("KM", 42.5, 31.3, 3.4, "left");
+  await boite("collant-qr.png", 20.9, 37.5, 15.9, 19.8);
+  texte("819 239-7671", 28.9, 57.2, 2.8, "center");
+}
+function pdfDepuisJpeg(jpeg,wPx,hPx,wMm,hMm){
+  const pt=v=>(v*72/25.4).toFixed(2), enc=new TextEncoder(), morceaux=[], offs=[];let n=0;
+  const ajoute=x=>{const b=typeof x==='string'?enc.encode(x):x;morceaux.push(b);n+=b.length;};
+  const obj=(i,corps)=>{offs[i]=n;ajoute(i+' 0 obj\n');corps();ajoute('\nendobj\n');};
+  ajoute('%PDF-1.4\n');
+  obj(1,()=>ajoute('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>ajoute('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3,()=>ajoute('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pt(wMm)+' '+pt(hMm)+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>'));
+  obj(4,()=>{ajoute('<< /Type /XObject /Subtype /Image /Width '+wPx+' /Height '+hPx+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n');ajoute(jpeg);ajoute('\nendstream');});
+  const cs='q '+pt(wMm)+' 0 0 '+pt(hMm)+' 0 0 cm /Im0 Do Q';
+  obj(5,()=>ajoute('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'));
+  const x=n;let t='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)t+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  ajoute(t+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n');
+  const out=new Uint8Array(n);let p=0;morceaux.forEach(b=>{out.set(b,p);p+=b.length;});return out;
+}
+
+const OUT = {};   // ce que le mécano a tapé, par job (survit aux rafraîchissements)
+function dessinerOutils(x) {
+  const box = $("dOutils"); if (!AGENDA || !box) return;
+  box.replaceChildren(); box.classList.add("outils", "dos");
+  const v = x.vehicule || {}, k = cleDe(x), st = OUT[k] || (OUT[k] = { odo: "", inter: "", autre: "", mode: "", texte: "", etat: "r", voit: true, imgs: [] });
+  const bF = el("button", "big", "🪪 Fiche du véhicule : scanner le NIV, km, plaque, pneus"); bF.type = "button"; bF.onclick = () => ouvrir(v);
+  box.append(bF);
+  /* Collant d'huile */
+  const col = el("div", "form"), ligne = el("div", "rang");
+  const odo = el("input"); odo.type = "text"; odo.inputMode = "numeric"; odo.placeholder = "Odomètre actuel" + (v.km ? " (dernier : " + nf.format(v.km) + ")" : ""); odo.value = st.odo; odo.setAttribute("aria-label", "Odomètre actuel");
+  const autre = el("input"); autre.type = "text"; autre.inputMode = "numeric"; autre.placeholder = "Autre intervalle (km)"; autre.value = st.autre; autre.hidden = st.inter !== "autre";
+  const bts = [["5000", "5 000 km"], ["8000", "8 000 km"], ["10000", "10 000 km (européenne)"], ["autre", "Autre"]].map(([val, t]) => {
+    const b = el("button", st.inter === val ? "on" : "", t); b.type = "button"; b.setAttribute("aria-pressed", st.inter === val);
+    b.onclick = () => { st.inter = val; bts.forEach(y => { y.classList.toggle("on", y === b); y.setAttribute("aria-pressed", y === b); }); autre.hidden = val !== "autre"; if (val === "autre") autre.focus(); maj(); }; return b; });
+  bts.forEach(b => ligne.append(b));
+  const cv = el("canvas"); cv.setAttribute("role", "img");
+  const mC = el("div", "msg"), bI = el("button", "primary big", "🖨 Confirmer le km et imprimer le collant"); bI.type = "button";
+  const kmN = () => Math.round(Number(String(odo.value).replace(/\D/g, ""))) || 0;
+  const prochain = () => { const a = kmN(), b = st.inter === "autre" ? Number(String(autre.value).replace(/\D/g, "")) : Number(st.inter); return a > 0 && b > 0 ? a + b : 0; };
+  const quoi = () => !kmN() ? "Entre l'odomètre actuel." : !st.inter ? "Choisis l'intervalle : 5 000, 8 000, 10 000 km ou autre." : "Écris l'autre intervalle en km.";
+  const maj = () => { const p = prochain(); cv.setAttribute("aria-label", "Aperçu du collant : prochain changement à " + (p || "?") + " km"); dessinerCollant(cv, p).catch(() => {});
+    msg(mC, p ? "Prochain changement à " + nf.format(p) + " km." + (v.km && kmN() < v.km ? " ⚠ L'odomètre est plus bas que le dernier km connu (" + nf.format(v.km) + ") : vérifie." : "") : quoi(), p ? "" : "warn"); };
+  odo.oninput = () => { st.odo = odo.value; maj(); }; autre.oninput = () => { st.autre = autre.value; maj(); };
+  let conf = {};
+  bI.onclick = async () => {
+    const p = prochain(); if (!p) return msg(mC, quoi(), "err");
+    bI.disabled = true;
+    try {
+      if (kmN() !== +v.km) {
+        msg(mC, "Km envoyé à GEM-CAR…");
+        try { await serveur("fiche_envoyer", { f: Object.assign({ par: S.par, vehicule_id: v.id, km: kmN() }, conf) }); v.km = kmN(); conf = {}; }
+        catch (e) { const m = erreur(e), c = m.match(/^CONFIRMER:(\w+):([\s\S]*)$/); if (c) { conf[c[1]] = true; bI.disabled = false; bI.textContent = "Oui, c'est le bon km : imprimer"; return msg(mC, c[2], "warn"); } throw e; }
+      }
+      await dessinerCollant(cv, p);
+      const b64 = cv.toDataURL("image/jpeg", 0.95).split(",")[1], bin = atob(b64), jpg = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+      const nom = "collant-huile-" + ((x.bon && x.bon.ventes || [])[0] || v.id) + "-" + p + "km.pdf", fic = new File([pdfDepuisJpeg(jpg, cv.width, cv.height, 58, 60)], nom, { type: "application/pdf" });
+      let partage = false;
+      if (navigator.canShare && navigator.canShare({ files: [fic] })) { try { await navigator.share({ files: [fic], title: "Collant d'huile" }); partage = true; } catch (e) { if (e && e.name === "AbortError") partage = true; } }
+      if (!partage) { const a = el("a"); a.href = URL.createObjectURL(fic); a.download = nom; document.body.append(a); a.click(); a.remove(); }
+      msg(mC, "✓ Km " + nf.format(kmN()) + " dans GEM-CAR. Collant prêt : choisis l'app Zebra pour l'imprimer (58 × 60, portrait).", "ok");
+    } catch (e) { msg(mC, "Pas terminé : " + erreur(e).replace(/^CODE:/, ""), "err"); }
+    bI.disabled = false; bI.textContent = "🖨 Confirmer le km et imprimer le collant";
+  };
+  const duo = el("div", "duo"), gauche = el("div", "form"); gauche.append(odo, ligne, autre, mC); duo.append(cv, gauche);
+  col.append(duo, bI);
+  const dC = el("details"); dC.open = estHuile(x); dC.append(el("summary", "", "🛢 Collant d'huile"), col); box.append(dC);
+  setTimeout(maj, 0);
+  /* Photo pour le client / demande d'estimé à Tony */
+  const dem = el("div", "form"), modes = el("div", "rang");
+  const bE = el("button", "", "🧾 Demander un estimé"), bP = el("button", "", "📷 Photo pour le client"); bE.type = bP.type = "button"; modes.append(bE, bP);
+  const f = el("form", "form"); f.noValidate = true;
+  const tx = el("textarea"); tx.rows = 3; tx.maxLength = 600; tx.value = st.texte; tx.oninput = () => st.texte = tx.value;
+  const etat = el("select"); etat.setAttribute("aria-label", "État");
+  [["r", "🔴 À réparer maintenant"], ["j", "🟡 À prévoir bientôt"], ["ok", "🟢 En bon état"], ["info", "ℹ️ Pour information"]].forEach(([val, t]) => { const o = el("option", "", t); o.value = val; etat.append(o); });
+  etat.value = st.etat; etat.onchange = () => st.etat = etat.value;
+  const lv = el("label", "coche2"), vu = el("input"); vu.type = "checkbox"; vu.checked = st.voit; vu.onchange = () => st.voit = vu.checked; lv.append(vu, document.createTextNode("Le client peut la voir (rapport et estimé)"));
+  const fi = el("input"); fi.type = "file"; fi.accept = "image/*"; fi.multiple = true; fi.hidden = true;
+  const bPh = el("button", "", "📷 Prendre / ajouter une photo"); bPh.type = "button"; bPh.onclick = () => fi.click();
+  const vign = el("div", "vign"), mD = el("div", "msg"); mD.hidden = true;
+  const bEnv = el("button", "primary big", "Envoyer");
+  const peindre = () => { vign.replaceChildren(); st.imgs.forEach((b, i) => { const fg = el("figure"), im = el("img"); im.src = "data:image/jpeg;base64," + b; im.alt = "Photo " + (i + 1);
+    const xx = el("button", "", "×"); xx.type = "button"; xx.setAttribute("aria-label", "Retirer la photo " + (i + 1)); xx.onclick = () => { st.imgs.splice(i, 1); peindre(); }; fg.append(im, xx); vign.append(fg); }); };
+  fi.onchange = async () => { const fs = [...(fi.files || [])]; fi.value = ""; for (const y of fs) { if (st.imgs.length >= 6) { msg(mD, "6 photos au maximum.", "warn"); break; } try { st.imgs.push(await reduire(y)); } catch (e) { msg(mD, "Une photo n'a pas pu être lue.", "err"); } } peindre(); };
+  const ouvreMode = m => { st.mode = st.mode === m ? "" : m; f.hidden = !st.mode; bE.classList.toggle("on", st.mode === "estime"); bP.classList.toggle("on", st.mode === "photo");
+    const est = st.mode === "estime"; etat.hidden = lv.hidden = est;
+    tx.placeholder = est ? "Ce qu'il faut estimer (ex. tie rod avant gauche lousse, code P0420, fuite d'huile au carter)" : "Ce qu'on voit sur la photo (ex. plaquettes avant 3 mm, code P0300 : raté cylindre 3)";
+    bEnv.textContent = est ? "Envoyer la demande d'estimé à Tony" : "Envoyer la photo au dossier"; };
+  bE.onclick = () => { ouvreMode("estime"); if (st.mode) tx.focus(); }; bP.onclick = () => { ouvreMode("photo"); if (st.mode === "photo" && !st.imgs.length) fi.click(); };
+  f.onsubmit = async ev => {
+    ev.preventDefault(); const t = tx.value.trim();
+    if (!t) return msg(mD, st.mode === "estime" ? "Écris ce qu'il faut estimer." : "Écris ce qu'on voit sur la photo.", "err");
+    if (st.mode === "photo" && !st.imgs.length) return msg(mD, "Ajoute au moins une photo.", "err");
+    bEnv.disabled = true; msg(mD, "Envoi" + (st.imgs.length ? " de " + st.imgs.length + " photo" + (st.imgs.length > 1 ? "s" : "") : "") + "…");
+    try {
+      await serveur("fiche_demande", { cle: k, type: st.mode, texte: t, etat: st.etat, client_voit: st.voit, images: st.imgs, vehicule_id: v.id, client: v.client, niv: v.niv,
+        vehicule: [v.titre, v.moteur, v.plaque && "plaque " + v.plaque].filter(Boolean).join(" · "), ventes: (x.bon && x.bon.ventes) || [] });
+      const ok = st.mode === "estime" ? "✓ Envoyé à Tony. David verra la demande ; l'estimé sera monté avec son OK." : "✓ Photo gardée au dossier. Elle ira au client seulement si David l'approuve.";
+      st.imgs = []; st.texte = ""; tx.value = ""; peindre(); msg(mD, ok, "ok");
+    } catch (e) { msg(mD, "Pas envoyé : " + erreur(e).replace(/^CODE:/, ""), "err"); }
+    bEnv.disabled = false;
+  };
+  f.append(tx, etat, lv, bPh, fi, vign, bEnv); f.hidden = true;
+  dem.append(modes, f, mD);
+  const dD = el("details"); dD.open = true; dD.append(el("summary", "", "📷 Photo pour le client · 🧾 Estimé"), dem); box.append(dD);
+  peindre(); if (st.mode) { const m = st.mode; st.mode = ""; ouvreMode(m); }
+}
 /* Chrono vivant : chaque seconde, sans redessiner la fiche */
 setInterval(() => {
   if (!AGENDA || $("vDossier").hidden || !DOSX) return;
@@ -743,7 +878,7 @@ function ouvrirDossier(x0) {
   const x = Object.assign({}, x0, { dossier: x0.dossier || ("v" + x0.vehicule.id + "_" + JOUR) });   // sans recherche : on peut quand même discuter
   DOSX = x; DOS = null; vue("vDossier");
   $("dTitre").textContent = x.vehicule.titre; $("dSous").textContent = [x.vehicule.client, x.heure + (x.fin ? "–" + x.fin : "")].filter(Boolean).join(" · ");
-  dessinerCockpit(); dessinerBon(x); $("dCorps").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
+  dessinerCockpit(); dessinerBon(x); dessinerOutils(x); $("dCorps").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
   msg($("dMsg"), TXT[LANGUE].charge);
   serveur("fiche_dossier", { cle_dossier: x.dossier }).then(d => {
     if (DOSX !== x) return;
@@ -910,7 +1045,7 @@ function ouvrir(v, client) {
   $("fKm").placeholder = v && v.km ? "avant : " + nf.format(v.km) : "";
   msg($("mFiche"), ""); $("bConfirmer").hidden = true; majCtl(); vue("vFiche");
 }
-$("retour").onclick = () => vue("vListe");
+$("retour").onclick = () => { if (AGENDA && DOSX) { vue("vDossier"); return; } vue("vListe"); };
 $("bAutreVeh").onclick = () => { const v = CHOIX && CHOIX.v; if (v && v.client_id) ouvrir(null, { id: v.client_id, nom: v.client }); };
 async function envoyer() {
   const niv = nettoieNiv($("fNiv").value);
@@ -938,9 +1073,10 @@ function montrerFait(r) {
   const t = $("rTable"); t.replaceChildren();
   r.changements.forEach(x => { const tr = el("tr"); tr.append(el("td", null, x.champ), el("td", null, (x.avant ? x.avant + " → " : "") + x.apres + (x.ok ? "" : " ⚠"))); t.append(tr); });
   msg($("rMsg"), r.refuses && r.refuses.length ? "GEM-CAR n'a pas gardé : " + r.refuses.join(", ") + ". Le bureau est averti." : r.changements.length ? "" : "Les valeurs étaient déjà dans la fiche.", r.refuses && r.refuses.length ? "warn" : "");
+  if (AGENDA && DOSX) $("bAutre").textContent = "‹ Retour à la job";
   vue("vFait");
 }
-$("bAutre").onclick = () => { vue("vListe"); chargerJour(); };
+$("bAutre").onclick = () => { if (AGENDA && DOSX) { vue("vDossier"); return; } vue("vListe"); chargerJour(); };
 
 /* ===== Lecteur de code-barres (ZXing, gratuit, dans le cellulaire) ===== */
 let LECTEUR = null;
