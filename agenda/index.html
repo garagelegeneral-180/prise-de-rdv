@@ -152,6 +152,63 @@ td:first-child{color:var(--muted);width:38%}
 #scan .bas button{min-height:72px;font-size:1.2rem}
 #scan .bas{padding:14px max(14px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));display:grid;gap:8px;background:#110f0c}
 #scan .bas p{margin:0;text-align:center}
+
+/* ===== Atelier (Agenda) : tableau des portes, étapes, chrono ===== */
+.atTete{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.kpi{display:flex;flex-wrap:wrap;gap:6px}
+.kpi span{white-space:nowrap;line-height:1.2;font:600 .85rem var(--f-body);padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#141210;color:var(--muted)}
+.kpi span b{color:var(--ink);font-family:var(--f-mono)}.kpi span.al{border-color:var(--err);color:#f6a69d}.kpi span.okk{border-color:var(--ok);color:#a9dcb9}
+.tl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line);background:#100e0b}
+.tlIn{position:relative;min-width:980px}
+.tlH,.lane{display:grid;grid-template-columns:92px 1fr}
+.tlH .tr{position:relative;height:30px;border-bottom:1px solid var(--line)}
+.tlH .tr span{white-space:nowrap;position:absolute;top:6px;transform:translateX(-50%);font:500 .78rem var(--f-mono);color:var(--muted)}
+.lane{min-height:104px;border-top:1px solid #2a241b}
+.lane .nm{display:flex;align-items:center;justify-content:center;text-align:center;font:700 1.05rem/1.05 var(--f-display);color:var(--gold-hi);letter-spacing:.03em;border-right:1px solid var(--line);background:#15120d;padding:4px}
+.lane .tr{position:relative}
+.tr .grille{position:absolute;top:0;bottom:0;width:1px;background:#231e16}
+.tr .diner{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#ffffff07 0 8px,transparent 8px 16px)}
+.blk{position:absolute;border-radius:12px;padding:7px 10px 10px;text-align:left;display:block;overflow:hidden;min-height:0;font-size:.86rem;line-height:1.2;font-weight:600;border:1.5px solid var(--line);background:#1a1712;color:var(--ink);box-shadow:0 4px 14px #0007;transition:transform .15s}
+.blk:active{transform:scale(.98)}
+.blk.etroit{padding:6px 7px 9px;font-size:.78rem}.blk.etroit b{font-size:.9rem;white-space:normal;line-height:1.05}.blk.etroit .et{font-size:.6rem;padding:1px 4px}.blk.etroit i+i{display:none}
+.blk b{display:block;font:700 1.02rem/1.1 var(--f-display);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk i{display:block;font-style:normal;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk .et{display:inline-block;font:700 .66rem var(--f-mono);letter-spacing:.06em;padding:1px 6px;border-radius:5px;margin-bottom:3px;background:#0006}
+.blk .pr{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);border-radius:0 3px 0 0}
+.e0{border-color:#4a4236}.e1{border-color:#4a7bb0;background:#141d27}.e2{border-color:#9a6fd0;background:#1e1628}
+.e3{border-color:var(--gold);background:#2a2010;box-shadow:0 0 0 1px #d8b66055,0 6px 22px #d8b66033}.e4{border-color:#3fb8a8;background:#102421}.e5{border-color:var(--ok);background:#12241a}
+.e1 .et{color:#9cc3ee}.e2 .et{color:#cbb0f0}.e3 .et{color:var(--gold-hi)}.e4 .et{color:#8fe0d4}.e5 .et{color:#a9dcb9}
+.blk .vit{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-left:6px;vertical-align:1px;animation:pouls 1.2s infinite}
+@keyframes pouls{0%{box-shadow:0 0 0 0 #ff3b3099}70%{box-shadow:0 0 0 9px #ff3b3000}100%{box-shadow:0 0 0 0 #ff3b3000}}
+.now{position:absolute;top:0;bottom:0;width:2px;background:#ff3b30;box-shadow:0 0 10px #ff3b30;z-index:3;pointer-events:none}
+.now span{position:absolute;top:4px;left:50%;transform:translateX(-50%);font:700 .72rem var(--f-mono);background:#ff3b30;color:#fff;padding:2px 6px;border-radius:6px}
+.chip{display:inline-block;font:700 .7rem var(--f-mono);letter-spacing:.05em;padding:2px 7px;border-radius:6px;border:1px solid;margin-right:6px}
+/* Fiche de la job */
+.hero{display:flex;flex-wrap:wrap;gap:6px}
+.hero span{display:inline-flex;gap:6px;align-items:center;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:#141210;font-size:.92rem}
+.hero span small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.hero span b{font-family:var(--f-mono);font-weight:500;color:var(--gold-hi)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;counter-reset:st}
+.steps button{min-height:76px;padding:6px 4px;font-size:.86rem;line-height:1.1;display:grid;gap:4px;justify-items:center;border-radius:14px;background:#141210}
+.steps button em{font-style:normal;font-size:1.5rem;line-height:1}
+.steps button.fait{border-color:#4d5a3e;color:#a9c79a;background:#151a12}
+.steps button.on{background:var(--or);color:#1d1a14;border-color:var(--gold-lo);box-shadow:0 6px 20px #c99a2e44}
+.chrono{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(400px 200px at 0 0,#2a2214,transparent),#141210}
+.chrono svg{width:150px;height:150px;display:block}
+.chrono .tps{font:600 1.55rem var(--f-mono);fill:var(--ink)}.chrono .sur{font:500 .8rem var(--f-body);fill:var(--muted)}
+.chrono .go{min-height:84px;font-size:1.4rem;width:100%}
+.chrono .go.pause{background:#2b1512;border-color:#a3453a;color:#ffb1a6}
+.chrono .info{display:grid;gap:8px}
+.alertes{display:grid;gap:6px}
+.bon .ln.coche{grid-template-columns:auto 1fr auto;cursor:pointer;user-select:none;-webkit-user-select:none}
+.bon .ln.coche .x{grid-column:2/-1}
+.bon .ln .box{grid-row:1/span 3;width:40px;height:40px;border-radius:10px;border:2px solid var(--gold-lo);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#141210;align-self:center}
+.bon .ln.ok{background:#12190f;border-color:#3f5a35}.bon .ln.ok .box{background:var(--ok);border-color:var(--ok)}.bon .ln.ok b{text-decoration:line-through;text-decoration-color:#7fc79a99;color:#bfd8b5}
+.prog{height:8px;border-radius:99px;background:#2a241b;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#8c6216,#f1d98a);transition:width .3s}
+.visite{border-left:3px solid var(--gold-lo);padding:6px 10px;margin:0 0 10px;background:#141210;border-radius:0 8px 8px 0}
+.visite small{color:var(--muted);display:block;font-family:var(--f-mono)}
+.journal{display:grid;gap:4px;font-size:.88rem;color:var(--muted)}.journal b{color:var(--ink);font-weight:600}
+@media (max-width:600px){.steps{grid-template-columns:repeat(3,1fr)}.chrono{grid-template-columns:1fr;justify-items:center}.chrono .info{width:100%}}
 </style>
 </head>
 <body>
@@ -181,6 +238,11 @@ td:first-child{color:var(--muted);width:38%}
       <div class="jours"><button type="button" id="jPrec" aria-label="Semaine précédente">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Semaine suivante">›</button></div>
       <div id="jSem" class="semaine"></div>
       <button type="button" id="jAuj" hidden>↩ Revenir à aujourd'hui</button>
+    </section>
+    <section id="sAtelier" class="seulAgenda" hidden>
+      <div class="atTete"><h2>Tableau de l'atelier</h2><div class="kpi" id="atKpi"></div></div>
+      <div class="tl" id="atTl"></div>
+      <div class="muted small">Touche une auto pour ouvrir sa job. Les couleurs suivent l'étape ; la ligne rouge, c'est l'heure.</div>
     </section>
     <section id="sMaint" hidden>
       <h2>En ce moment</h2>
@@ -247,6 +309,7 @@ td:first-child{color:var(--muted);width:38%}
     <button type="button" id="dRetour" style="justify-self:start;min-width:140px">‹ Retour</button>
     <div class="fiche-h"><div class="t" id="dTitre"></div><div class="muted" id="dSous"></div></div>
     <div class="langue"><button type="button" id="lgFr">Français</button><button type="button" id="lgEn">English</button></div>
+    <div id="dCockpit" class="seulAgenda" style="display:grid;gap:12px"></div>
     <div id="dBon"></div>
     <div id="dMsg" class="msg" hidden></div>
     <div class="toutes"><button type="button" id="dOuvrir">Tout afficher</button><button type="button" id="dMasquer">Tout masquer</button></div>
@@ -391,7 +454,7 @@ async function chargerJour() {
     const r = await serveur("fiche_jour", { jour: JOUR });
     if (r.jour !== JOUR) return;
     msg($("mRdv"), r.rdv.length ? "" : "Aucun rendez-vous ce jour-là.");
-    RDVJ = r; dessinerSemaine(); dessinerJour();
+    RDVJ = r; if (r.maintenant) DECAL = r.maintenant - Date.now(); if (AGENDA) delete $("atTl").dataset.centre; dessinerSemaine(); dessinerJour();
   } catch (e) { msg($("mRdv"), erreur(e).replace(/^CODE:/, ""), "err"); }
 }
 function hhmm() { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
@@ -401,7 +464,7 @@ const minutes = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? 
 function dessinerJour() {
   const r = RDVJ, box = $("lRdv"), mb = $("lMaint"); box.replaceChildren(); mb.replaceChildren();
   $("lRdv").closest("section").hidden = false;
-  if (!r || r.jour !== JOUR || !r.rdv.length) { $("sMaint").hidden = true; $("hAutres").hidden = true; return; }
+  if (!r || r.jour !== JOUR || !r.rdv.length) { $("sMaint").hidden = true; $("hAutres").hidden = true; if (AGENDA) $("sAtelier").hidden = true; return; }
   const auj = JOUR === isoLocal(new Date()), h = hhmm(), hm = minutes(h);
   const enCours = x => auj && x.heure <= h && h < (x.fin || x.heure);
   let haut = [], etiquette = "";
@@ -426,6 +489,7 @@ function dessinerJour() {
   $("sMaint").hidden = false;
   $("hAutres").hidden = !autres.length;
   $("lRdv").closest("section").hidden = !autres.length && $("mRdv").hidden;
+  dessinerAtelier();
 }
 function dans(m) { return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : ""); }
 function carteRdv(x) {
@@ -433,11 +497,171 @@ function carteRdv(x) {
   const resume = AGENDA && b.travaux && b.travaux.length ? b.travaux.map(t => t.nom).filter(Boolean).slice(0, 3).join(" · ") + (np ? " · 🔧 " + np + " pièce" + (np > 1 ? "s" : "") : "") : x.travaux;
   const c = carteAuto(x.vehicule, x.heure + (AGENDA && x.fin ? "–" + x.fin : ""), resume, () => AGENDA ? ouvrirDossier(x) : ouvrir(x.vehicule));
   if (AGENDA && x.dossier) etiq(c, "📘 DOSSIER PRÊT", "proch");
+  if (AGENDA) { const s = suiviDe(x); if (s.etape) etiq(c, ETAPES[s.etape][2] + " " + nomEt(s.etape).toUpperCase() + (s.debut ? " · ⏱" : ""), "proch"); }
   return c;
 }
 function etiq(carte, txt, cls) { carte.querySelector(".t").prepend(el("span", "etiq " + cls, txt), document.createElement("br")); }
 setInterval(() => { if (!$("vListe").hidden) dessinerJour(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && S.code && !$("vListe").hidden && JOUR === isoLocal(new Date())) chargerJour(); });
+/* ===== Atelier (Agenda) : tableau des portes, étapes, chrono, bon à cocher — partagé entre les tablettes ===== */
+const ETAPES = [["Prévu", "Planned", "🗓"], ["Arrivé", "Arrived", "🚗"], ["Diagnostic", "Diagnosis", "🔍"], ["En cours", "In progress", "🔧"], ["Essai routier", "Road test", "🛣"], ["Prêt", "Ready", "✅"]];
+let DECAL = 0;   // écart d'horloge avec le serveur (le chrono est le même sur toutes les tablettes)
+const cleDe = x => x.cle || ("v" + x.vehicule.id + "_" + (RDVJ ? RDVJ.jour : JOUR));
+const suiviDe = x => { const s = (RDVJ && RDVJ.suivi || {})[cleDe(x)] || {}; return { etape: +s.etape || 0, cumul: +s.cumul || 0, debut: +s.debut || 0, coches: s.coches || {}, journal: s.journal || [] }; };
+const ecoule = s => s.cumul + (s.debut ? Math.max(0, Date.now() + DECAL - s.debut) : 0);
+const hPrevues = x => { const h = ((x.bon || {}).travaux || []).reduce((t, l) => t + (+l.heures || 0), 0); return h || Math.max(0, (minutes(x.fin) - minutes(x.heure)) / 60); };
+const idsBon = x => { const b = x.bon || {}; return (b.travaux || []).map((t, i) => "t" + i).concat((b.pieces || []).map((p, i) => "p" + i + "_" + (p.code || ""))); };
+const avance = x => { const ids = idsBon(x), c = suiviDe(x).coches; return ids.length ? ids.filter(i => c[i]).length / ids.length : 0; };
+const manquantes = x => ((x.bon || {}).pieces || []).filter(p => p.en_main != null && p.en_main < p.qte);
+const duree = ms => { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); };
+const nomEt = e => ETAPES[e][LANGUE === "en" ? 1 : 0];
+
+function dessinerAtelier() {
+  const sec = $("sAtelier"); if (!AGENDA || !sec) return;
+  const r = RDVJ; if (!r || r.jour !== JOUR || !r.rdv.length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  /* Chiffres de la journée */
+  const k = $("atKpi"); k.replaceChildren();
+  const tot = r.rdv.reduce((t, x) => t + hPrevues(x), 0), sv = r.rdv.map(suiviDe);
+  const enc = sv.filter(s => s.etape >= 1 && s.etape <= 4).length, prets = sv.filter(s => s.etape === 5).length, man = r.rdv.reduce((t, x) => t + manquantes(x).length, 0);
+  const pill = (txt, n, cls) => { const s = el("span", cls || ""); s.append(el("b", "", n), document.createTextNode(" " + txt)); k.append(s); };
+  pill(r.rdv.length > 1 ? "autos" : "auto", r.rdv.length); pill("h prévues", String(Math.round(tot * 10) / 10).replace(".", ","));
+  if (enc) pill("à l'atelier", enc); if (prets) pill(prets > 1 ? "prêtes" : "prête", prets, "okk");
+  if (man) pill(man > 1 ? "pièces pas en main" : "pièce pas en main", man, "al");
+  /* Ligne du temps : une rangée par porte, de 7 h à 18 h */
+  const D = 7 * 60, F = 18 * 60, pos = m => Math.max(0, Math.min(100, (m - D) / (F - D) * 100));
+  const debut = Math.min.apply(null, r.rdv.map(x => minutes(x.heure)));
+  const tl = $("atTl"); tl.replaceChildren(); const inn = el("div", "tlIn"); tl.append(inn);
+  const tete = el("div", "tlH"), tt = el("div", "tr"); tete.append(el("div"), tt);
+  for (let h = 7; h <= 18; h++) { const s = el("span", "", h + " h"); s.style.left = pos(h * 60) + "%"; if (h === 7) s.style.transform = "none"; if (h === 18) s.style.transform = "translateX(-100%)"; tt.append(s); }
+  inn.append(tete);
+  const lanes = {};
+  r.rdv.forEach(x => ((x.portes && x.portes.length) ? x.portes : ["Sans porte"]).forEach(p => (lanes[p] = lanes[p] || []).push(x)));
+  const noms = Object.keys(lanes).sort((a, b) => (a === "Sans porte") - (b === "Sans porte") || a.localeCompare(b, "fr", { numeric: true }));
+  const auj = JOUR === isoLocal(new Date()), now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+  noms.forEach(nom => {
+    const lane = el("div", "lane"), tr = el("div", "tr");
+    lane.append(el("div", "nm", nom.replace(/^PORTE\s*/i, "Porte ")), tr);
+    for (let h = 8; h < 18; h++) { const g = el("i", "grille"); g.style.left = pos(h * 60) + "%"; tr.append(g); }
+    const di = el("i", "diner"); di.style.left = pos(720) + "%"; di.style.width = (pos(780) - pos(720)) + "%"; tr.append(di);
+    /* Chevauchements : sous-rangées */
+    const rangs = [], place = [];
+    lanes[nom].slice().sort((a, b) => a.heure.localeCompare(b.heure)).forEach(x => {
+      const a = minutes(x.heure), b = Math.max(minutes(x.fin || x.heure), a + 30);
+      let i = rangs.findIndex(f => f <= a); if (i < 0) { i = rangs.length; rangs.push(0); } rangs[i] = b; place.push([x, a, b, i]);
+    });
+    lane.style.minHeight = Math.max(104, rangs.length * 92) + "px";
+    place.forEach(([x, a, b, i]) => {
+      const s = suiviDe(x), bl = el("button", "blk e" + s.etape + (b - a <= 75 ? " etroit" : "")); bl.type = "button";
+      bl.style.left = "calc(" + pos(a) + "% + 3px)"; bl.style.width = "calc(" + (pos(b) - pos(a)) + "% - 6px)";
+      bl.style.top = "calc(" + (i / rangs.length * 100) + "% + 6px)"; bl.style.height = "calc(" + (100 / rangs.length) + "% - 12px)";
+      const et = el("span", "et", ETAPES[s.etape][2] + " " + nomEt(s.etape).toUpperCase()); if (s.debut) et.append(el("span", "vit"));
+      bl.append(et, el("b", "", x.vehicule.titre), el("i", "", x.heure + "–" + (x.fin || "") + " · " + (x.vehicule.client || "")));
+      const tv = ((x.bon || {}).travaux || []).map(t => t.nom).filter(Boolean)[0] || x.travaux; if (tv) bl.append(el("i", "", tv));
+      if (manquantes(x).length) bl.append(el("i", "", "⚠ " + manquantes(x).length + " pièce(s) pas en main"));
+      const pr = el("span", "pr"); pr.style.width = Math.round(avance(x) * 100) + "%"; bl.append(pr);
+      bl.onclick = () => ouvrirDossier(x);
+      tr.append(bl);
+    });
+    if (auj && nm >= D && nm <= F) { const n = el("div", "now"); n.style.left = pos(nm) + "%"; if (nom === noms[0]) n.append(el("span", "", hhmm())); tr.append(n); }
+    inn.append(lane);
+  });
+  /* Sur une tablette, on centre la ligne de l'heure */
+  if (!tl.dataset.centre) {   // sur un téléphone : on centre la ligne de l'heure, sinon le premier RDV
+    tl.dataset.centre = 1; const cible = auj && nm >= D && nm <= F ? nm : debut;
+    requestAnimationFrame(() => { tl.scrollLeft = Math.max(0, 92 + (pos(cible) / 100) * (inn.scrollWidth - 92) - (cible === nm ? tl.clientWidth / 2 : 100)); });
+  }
+}
+
+/* Fiche de la job : le véhicule en un coup d'œil, les étapes, le chrono, l'historique */
+function dessinerCockpit() {
+  const box = $("dCockpit"); if (!AGENDA || !box || !DOSX) return;
+  const x = DOSX, v = x.vehicule || {}, s = suiviDe(x), en = LANGUE === "en"; box.replaceChildren();
+  const hero = el("div", "hero"), chip = (et, val) => { if (!val) return; const c = el("span"); c.append(el("small", "", et), el("b", "", String(val))); hero.append(c); };
+  chip(en ? "Bay" : "Porte", (x.portes || []).join(", ").replace(/PORTE\s*/gi, ""));
+  chip(en ? "Engine" : "Moteur", v.moteur); chip("NIV", v.niv); chip("km", v.km ? nf.format(v.km) : ""); chip(en ? "Plate" : "Plaque", v.plaque); chip(en ? "Tires" : "Pneus", v.pneus);
+  box.append(hero);
+  const al = el("div", "alertes");
+  manquantes(x).forEach(p => al.append(el("div", "msg err", "⚠ " + (en ? "Not in stock: " : "Pas en main : ") + [p.ligne, p.code].filter(Boolean).join(" ") + " · " + p.nom + " (" + (en ? "need " : "il en faut ") + p.qte + ", " + (en ? "have " : "en main ") + p.en_main + ")")));
+  if (x.huile && x.huile.date) al.append(el("div", "msg", "🛢 " + (en ? "Last oil change: " : "Dernier changement d'huile : ") + x.huile.date + ((x.huile.huile || []).length ? " · " + x.huile.huile.join(", ") : "")));
+  if (al.childNodes.length) box.append(al);
+  /* Étapes */
+  const st = el("div", "steps");
+  ETAPES.forEach((e, i) => {
+    const b = el("button", i === s.etape ? "on" : i < s.etape ? "fait" : ""); b.type = "button";
+    b.append(el("em", "", i < s.etape ? "✓" : e[2]), document.createTextNode(e[en ? 1 : 0]));
+    b.onclick = () => majSuivi(x, { etape: i });
+    st.append(b);
+  });
+  box.append(st);
+  /* Chrono */
+  const prev = hPrevues(x), ms = ecoule(s), ratio = prev ? ms / (prev * 3600e3) : 0;
+  const ch = el("div", "chrono"), R = 62, C = 2 * Math.PI * R;
+  const coul = ratio > 1 ? "#f2786c" : ratio > .85 ? "#f2b45c" : "#d8b660";
+  const svg = '<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="' + R + '" fill="none" stroke="#2a241b" stroke-width="12"/>' +
+    '<circle id="ckRond" cx="75" cy="75" r="' + R + '" fill="none" stroke="' + coul + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - Math.min(1, ratio))) + '" transform="rotate(-90 75 75)"/>' +
+    '<text id="ckTemps" class="tps" x="75" y="80" text-anchor="middle">' + duree(ms) + '</text><text class="sur" x="75" y="102" text-anchor="middle">' + (prev ? (en ? "of " : "sur ") + String(Math.round(prev * 100) / 100).replace(".", ",") + " h" : "") + '</text></svg>';
+  const ronde = el("div"); ronde.innerHTML = svg; ch.append(ronde);
+  const inf = el("div", "info"), go = el("button", "go " + (s.debut ? "pause" : "primary"), s.debut ? (en ? "⏸ Pause" : "⏸ Arrêter le chrono") : (en ? "▶ Start" : "▶ Partir le chrono"));
+  go.type = "button"; go.onclick = () => majSuivi(x, { chrono: s.debut ? "pause" : "go" });
+  inf.append(go);
+  const pc = Math.round(avance(x) * 100), pg = el("div", "prog"), pi = el("i"); pi.style.width = pc + "%"; pg.append(pi);
+  inf.append(el("div", "muted small", (en ? "Work order checked: " : "Bon coché : ") + pc + " %"), pg);
+  if (prev && ratio > 1) inf.append(el("div", "msg warn", (en ? "Over the planned time by " : "Dépasse le temps prévu de ") + duree(ms - prev * 3600e3)));
+  ch.append(inf); box.append(ch);
+  /* Historique et journal */
+  if ((x.historique || []).length) {
+    const h = el("div"); x.historique.forEach(vi => { const d = el("div", "visite"); d.append(el("small", "", vi.date + (vi.facture ? " · #" + vi.facture : ""))); (vi.travaux || []).forEach(t => d.append(el("div", "", t))); if ((vi.pieces || []).length) d.append(el("div", "muted small", "🔧 " + vi.pieces.join(", "))); h.append(d); });
+    const dt = el("details"); dt.dataset.cle = "histo"; dt.open = !(S.masques || {}).histo;
+    dt.addEventListener("toggle", () => { S.masques = S.masques || {}; if (dt.open) delete S.masques.histo; else S.masques.histo = 1; garder(); });
+    dt.append(el("summary", "", (en ? "🕘 History with us (" : "🕘 Historique chez nous (") + x.historique.length + ")"), h); box.append(dt);
+  }
+  if (s.journal.length) {
+    const j = el("div", "journal"); s.journal.slice(0, 12).forEach(e => { const l = el("div"); l.append(el("b", "", e.qui || ""), document.createTextNode(" · " + new Date(e.t).toLocaleTimeString("fr-CA", { hour: "2-digit", minute: "2-digit" }) + " · " + e.quoi)); j.append(l); });
+    const dt = el("details"); dt.append(el("summary", "", en ? "📋 Job log" : "📋 Journal de la job"), j); box.append(dt);
+  }
+}
+/* Chrono vivant : chaque seconde, sans redessiner la fiche */
+setInterval(() => {
+  if (!AGENDA || $("vDossier").hidden || !DOSX) return;
+  const s = suiviDe(DOSX), t = $("ckTemps"), r = $("ckRond"); if (!t || !s.debut) return;
+  const ms = ecoule(s), prev = hPrevues(DOSX), C = 2 * Math.PI * 62, ratio = prev ? ms / (prev * 3600e3) : 0;
+  t.textContent = duree(ms); r.setAttribute("stroke-dashoffset", C * (1 - Math.min(1, ratio))); r.setAttribute("stroke", ratio > 1 ? "#f2786c" : ratio > .85 ? "#f2b45c" : "#d8b660");
+}, 1000);
+async function majSuivi(x, extra) {
+  const cle = cleDe(x), avant = JSON.stringify((RDVJ.suivi || {})[cle] || null);
+  RDVJ.suivi = RDVJ.suivi || {};
+  const s = Object.assign({ etape: 0, cumul: 0, debut: 0, coches: {}, journal: [] }, RDVJ.suivi[cle] || {}), now = Date.now() + DECAL;
+  if (extra.etape != null) { s.etape = extra.etape; if (extra.etape === 5 && s.debut) { s.cumul += now - s.debut; s.debut = 0; } }
+  if (extra.chrono === "go" && !s.debut) { s.debut = now; if (s.etape < 3) s.etape = 3; }
+  if (extra.chrono === "pause" && s.debut) { s.cumul += now - s.debut; s.debut = 0; }
+  if (extra.coche) { s.coches = Object.assign({}, s.coches); if (extra.coche.v) s.coches[extra.coche.id] = { qui: S.par }; else delete s.coches[extra.coche.id]; }
+  RDVJ.suivi[cle] = s; redessinerAtelier();   // tout de suite à l'écran
+  try {
+    const r = await serveur("fiche_suivi", Object.assign({ cle }, extra));
+    DECAL = r.maintenant - Date.now(); RDVJ.suivi[cle] = r.suivi; redessinerAtelier();
+  } catch (e) {
+    RDVJ.suivi[cle] = JSON.parse(avant); redessinerAtelier();
+    if (!$("vDossier").hidden) msg($("dMsg"), (LANGUE === "en" ? "Not saved: " : "Pas enregistré : ") + erreur(e).replace(/^CODE:/, ""), "err");
+  }
+}
+function redessinerAtelier() {
+  if (!$("vDossier").hidden && DOSX) { dessinerCockpit(); dessinerBon(DOSX); }
+  if (!$("vListe").hidden) dessinerJour();
+}
+/* Les tablettes se mettent à jour toutes seules (30 s) : l'étape et le chrono d'un collègue apparaissent partout */
+setInterval(async () => {
+  if (!AGENDA || document.hidden || !S.code || ($("vListe").hidden && $("vDossier").hidden)) return;
+  try {
+    const r = await serveur("fiche_jour", { jour: JOUR });
+    if (r.jour !== JOUR) return;
+    if (r.maintenant) DECAL = r.maintenant - Date.now();
+    RDVJ = r;
+    if (DOSX) { const n = r.rdv.find(y => cleDe(y) === cleDe(DOSX)); if (n) DOSX = Object.assign({}, n, { dossier: DOSX.dossier }); }
+    if (!$("vListe").hidden) { dessinerSemaine(); dessinerJour(); } else redessinerAtelier();
+  } catch (e) {}
+}, 30000);
+
 
 /* ===== Recherche par cellulaire ===== */
 $("fTel").onsubmit = async ev => {
@@ -518,7 +742,7 @@ function ouvrirDossier(x0) {
   const x = Object.assign({}, x0, { dossier: x0.dossier || ("v" + x0.vehicule.id + "_" + JOUR) });   // sans recherche : on peut quand même discuter
   DOSX = x; DOS = null; vue("vDossier");
   $("dTitre").textContent = x.vehicule.titre; $("dSous").textContent = [x.vehicule.client, x.heure + (x.fin ? "–" + x.fin : "")].filter(Boolean).join(" · ");
-  dessinerBon(x); $("dCorps").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
+  dessinerCockpit(); dessinerBon(x); $("dCorps").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
   msg($("dMsg"), TXT[LANGUE].charge);
   serveur("fiche_dossier", { cle_dossier: x.dossier }).then(d => {
     if (DOSX !== x) return;
@@ -527,9 +751,9 @@ function ouvrirDossier(x0) {
   }).catch(e => msg($("dMsg"), erreur(e).replace(/^CODE:/, ""), "err"));
 }
 function majLangue() { document.documentElement.lang = LANGUE === "en" ? "en" : "fr-CA"; $("dOuvrir").textContent = LANGUE === "en" ? "Show all" : "Tout afficher"; $("dMasquer").textContent = LANGUE === "en" ? "Hide all" : "Tout masquer"; $("hChat").textContent = LANGUE === "en" ? "💬 Ask Claude" : "💬 Demander à Claude"; $("lgFr").classList.toggle("on", LANGUE === "fr"); $("lgEn").classList.toggle("on", LANGUE === "en"); $("hNote").textContent = LANGUE === "en" ? "Note for next time" : "Note pour la prochaine fois"; }
-$("lgFr").onclick = () => { LANGUE = "fr"; S.langue = "fr"; garder(); majLangue(); if (DOSX) dessinerBon(DOSX); dessinerDossier(); majDirect(); };
-$("lgEn").onclick = () => { LANGUE = "en"; S.langue = "en"; garder(); majLangue(); if (DOSX) dessinerBon(DOSX); dessinerDossier(); majDirect(); };
-$("dRetour").onclick = () => vue("vListe");
+$("lgFr").onclick = () => { LANGUE = "fr"; S.langue = "fr"; garder(); majLangue(); if (DOSX) { dessinerCockpit(); dessinerBon(DOSX); } dessinerDossier(); majDirect(); };
+$("lgEn").onclick = () => { LANGUE = "en"; S.langue = "en"; garder(); majLangue(); if (DOSX) { dessinerCockpit(); dessinerBon(DOSX); } dessinerDossier(); majDirect(); };
+$("dRetour").onclick = () => { vue("vListe"); if (AGENDA) dessinerJour(); };
 $("dOuvrir").onclick = () => toutes(true); $("dMasquer").onclick = () => toutes(false);
 $("dFiche").onclick = () => { if (DOSX) ouvrir(DOSX.vehicule); };
 const txt = v => String(v == null ? "" : v);
@@ -553,10 +777,14 @@ function dessinerBon(x) {
   const h = (b.travaux || []).reduce((t, l) => t + (+l.heures || 0), 0);
   if (h) tete.append(el("span", "", "· " + (Math.round(h * 100) / 100) + " h"));
   w.append(tete);
-  (b.travaux || []).forEach(t => { const d = el("div", "ln"); d.append(el("b", "", txt(t.nom)), el("span", "q", t.heures ? t.heures + " h" : "")); if (t.description) d.append(el("span", "x", txt(t.description))); w.append(d); });
+  const sv = AGENDA ? suiviDe(x) : null;
+  const cocher = (d, id) => { if (!sv) return; const ok = !!sv.coches[id]; d.classList.add("coche"); if (ok) d.classList.add("ok"); d.prepend(el("span", "box", ok ? "✓" : "")); d.setAttribute("role", "checkbox"); d.setAttribute("aria-checked", ok); d.tabIndex = 0;
+    d.onclick = ev => { if (ev.target.closest("a")) return; majSuivi(x, { coche: { id, v: !ok } }); }; };
+  if (sv) { const ids = idsBon(x); if (ids.length) tete.append(el("span", "", "· ✓ " + ids.filter(i => sv.coches[i]).length + "/" + ids.length)); }
+  (b.travaux || []).forEach((t, i) => { const d = el("div", "ln"); d.append(el("b", "", txt(t.nom)), el("span", "q", t.heures ? t.heures + " h" : "")); if (t.description) d.append(el("span", "x", txt(t.description))); cocher(d, "t" + i); w.append(d); });
   if ((b.pieces || []).length) {
     w.append(el("h3", "", en ? "Parts" : "Pièces"));
-    b.pieces.forEach(p => {
+    b.pieces.forEach((p, i) => {
       const d = el("div", "ln"), g = el("div");
       g.append(el("span", "c", [p.ligne, p.code].filter(Boolean).join(" ")), document.createElement("br"), el("b", "", txt(p.nom)));
       d.append(g, el("span", "q", "× " + txt(p.qte)));
@@ -565,6 +793,7 @@ function dessinerBon(x) {
       if (p.emplacement) st.push(el("span", "st", (en ? " · Location: " : " · Emplacement : ") + p.emplacement));
       if (st.length) { const s2 = el("span", "x"); s2.append(...st); d.append(s2); }
       if (p.description) d.append(el("span", "x", txt(p.description)));
+      cocher(d, "p" + i + "_" + (p.code || ""));
       w.append(d);
     });
   } else w.append(el("div", "muted small", en ? "No parts on the work order." : "Aucune pièce sur le bon."));
