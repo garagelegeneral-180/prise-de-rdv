@@ -224,12 +224,7 @@ td:first-child{color:var(--muted);width:38%}
 .outils .form{display:grid;gap:10px}
 @media (max-width:600px){.outils .duo{grid-template-columns:1fr;justify-items:center}}
 
-.punch .pTete{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.punch #pEtat{display:grid;gap:2px}.punch #pEtat b{font:700 1.25rem/1.1 var(--f-display);color:var(--gold-hi)}.punch #pEtat span{color:var(--muted);font-size:.92rem}
-.punch #bPunch{min-height:76px;min-width:200px;font:700 1.45rem var(--f-display);letter-spacing:.04em;border-radius:16px}
-.punch #bPunch.in{background:#1d3a24;border-color:#7fc79a;color:#c9f0d4}.punch #bPunch.out{background:#3a1d19;border-color:#f2786c;color:#ffc9c1}
-.punch.oublie{border-color:var(--warn)}
-@media (max-width:600px){.punch .pTete{grid-template-columns:1fr}.punch #bPunch{width:100%}}
+.punch #bPunch{min-height:72px;font:700 1.4rem var(--f-display);letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -237,7 +232,7 @@ td:first-child{color:var(--muted);width:38%}
   <header>
     <img src="icone-192.png" alt="">
     <div><h1 id="hApp">Fiche Éclair</h1><div class="muted small">Garage Le Général</div></div>
-    <div class="qui" id="quiBox" hidden><span id="quiNom"></span><br><button type="button" id="sortir">Changer</button></div>
+    <div class="qui" id="quiBox" hidden><span id="quiNom"></span><br><button type="button" id="sortir" data-en="Switch">Changer</button> <button type="button" id="lgHaut" class="seulAgenda" aria-label="English / Français">EN</button></div>
   </header>
 
   <!-- Entrée : code d'atelier une seule fois -->
@@ -257,25 +252,24 @@ td:first-child{color:var(--muted);width:38%}
   <!-- Liste : RDV du jour + recherche par cellulaire -->
   <div id="vListe" hidden style="display:grid;gap:14px">
     <section id="sPunch" class="seulAgenda punch" hidden>
-      <div class="pTete"><div id="pEtat"></div><button type="button" id="bPunch"></button></div>
-      <div id="pAide" class="muted small" hidden></div>
+      <a class="ouvrirClaude" id="bPunch" href="https://garagelegeneral-180.github.io/punch/">⏱ Punch in / out</a>
     </section>
     <section id="sJours">
       <div class="jours"><button type="button" id="jPrec" aria-label="Semaine précédente">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Semaine suivante">›</button></div>
       <div id="jSem" class="semaine"></div>
-      <button type="button" id="jAuj" hidden>↩ Revenir à aujourd'hui</button>
+      <button type="button" id="jAuj" hidden data-en="↩ Back to today">↩ Revenir à aujourd'hui</button>
     </section>
     <section id="sAtelier" class="seulAgenda" hidden>
-      <div class="atTete"><h2>Tableau de l'atelier</h2><div class="kpi" id="atKpi"></div></div>
+      <div class="atTete"><h2 data-en="Shop board">Tableau de l'atelier</h2><div class="kpi" id="atKpi"></div></div>
       <div class="tl" id="atTl"></div>
-      <div class="muted small">Touche une auto pour ouvrir sa job. Les couleurs suivent l'étape ; la ligne rouge, c'est l'heure.</div>
+      <div class="muted small" data-en="Tap a car to open its job. Colors follow the step; the red line is the current time.">Touche une auto pour ouvrir sa job. Les couleurs suivent l'étape ; la ligne rouge, c'est l'heure.</div>
     </section>
     <section id="sMaint" hidden>
       <h2>En ce moment</h2>
       <div id="lMaint" class="liste"></div>
     </section>
     <section>
-      <h2 id="hAutres" hidden>Les autres de la journée</h2>
+      <h2 id="hAutres" hidden data-en="The rest of the day">Les autres de la journée</h2>
       <div id="lRdv" class="liste"></div>
       <div id="mRdv" class="msg" hidden></div>
     </section>
@@ -301,11 +295,11 @@ td:first-child{color:var(--muted);width:38%}
 
   <!-- Fiche d'un véhicule -->
   <section id="vFiche" hidden>
-    <button type="button" id="retour" style="justify-self:start;min-width:140px">‹ Retour</button>
+    <button type="button" id="retour" style="justify-self:start;min-width:140px" data-en="‹ Back">‹ Retour</button>
     <div class="fiche-h"><div class="t" id="fTitre"></div><div class="muted" id="fSous"></div></div>
     <form id="fFiche" style="display:grid;gap:12px" novalidate>
-      <button type="button" id="bScan" class="primary scanbtn"><span class="ico">▮▯▮▯▮</span> Scanner le NIV</button>
-      <label>NIV (VIN)
+      <button type="button" id="bScan" class="primary scanbtn"><span class="ico">▮▯▮▯▮</span> <span data-en="Scan the VIN">Scanner le NIV</span></button>
+      <label data-en="VIN">NIV (VIN)
         <div class="niv"><input id="fNiv" class="mono" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 caractères"></div>
         <span class="ctl" id="fCtl"></span>
       </label>
@@ -315,16 +309,16 @@ td:first-child{color:var(--muted);width:38%}
         <label>Modèle<input id="fModele" autocomplete="off"></label>
       </div>
       <div class="two">
-        <label>Km<input id="fKm" inputmode="numeric" autocomplete="off"></label>
-        <label>Plaque<input id="fPlaque" class="mono" maxlength="12" autocomplete="off" autocapitalize="characters"></label>
+        <label data-en="Mileage (km)">Km<input id="fKm" inputmode="numeric" autocomplete="off"></label>
+        <label data-en="Plate">Plaque<input id="fPlaque" class="mono" maxlength="12" autocomplete="off" autocapitalize="characters"></label>
       </div>
       <div class="two">
-        <label>Pneus<input id="fPneus" class="mono" placeholder="225/65R17" autocomplete="off" autocapitalize="characters"></label>
-        <label>Pneus d'hiver<input id="fPneusH" class="mono" placeholder="optionnel" autocomplete="off" autocapitalize="characters"></label>
+        <label data-en="Tires">Pneus<input id="fPneus" class="mono" placeholder="225/65R17" autocomplete="off" autocapitalize="characters"></label>
+        <label data-en="Winter tires">Pneus d'hiver<input id="fPneusH" class="mono" placeholder="optionnel" autocomplete="off" autocapitalize="characters"></label>
       </div>
       <div id="mFiche" class="msg" hidden></div>
-      <button type="button" id="bConfirmer" class="big" hidden>Oui, envoyer quand même</button>
-      <button class="primary big" id="bEnvoyer">Envoyer à GEM-CAR</button>
+      <button type="button" id="bConfirmer" class="big" hidden data-en="Yes, send anyway">Oui, envoyer quand même</button>
+      <button class="primary big" id="bEnvoyer" data-en="Send to GEM-CAR">Envoyer à GEM-CAR</button>
     </form>
     <button type="button" id="bAutreVeh" class="big" hidden>+ Autre véhicule pour ce client</button>
   </section>
@@ -332,7 +326,7 @@ td:first-child{color:var(--muted);width:38%}
   <!-- Résultat -->
   <!-- Dossier de la job (agenda intelligent) -->
   <section id="vDossier" hidden class="dos">
-    <button type="button" id="dRetour" style="justify-self:start;min-width:140px">‹ Retour</button>
+    <button type="button" id="dRetour" style="justify-self:start;min-width:140px" data-en="‹ Back">‹ Retour</button>
     <div class="fiche-h"><div class="t" id="dTitre"></div><div class="muted" id="dSous"></div></div>
     <div class="langue"><button type="button" id="lgFr">Français</button><button type="button" id="lgEn">English</button></div>
     <div id="dCockpit" class="seulAgenda" style="display:grid;gap:12px"></div>
@@ -352,7 +346,7 @@ td:first-child{color:var(--muted);width:38%}
     <form id="fNote" style="display:grid;gap:8px" novalidate>
       <textarea id="nTexte" rows="3" maxlength="1500" placeholder="Ce qui a marché, une vis grippée, le vrai temps, une pièce à commander d'avance…"></textarea>
       <div id="mNote" class="msg" hidden></div>
-      <button class="primary" id="bNote">Garder la note</button>
+      <button class="primary" id="bNote" data-en="Save the note">Garder la note</button>
     </form>
     <button type="button" id="dFiche" class="big seulFiche">Mettre à jour la fiche du véhicule (NIV, km, pneus)</button>
   </section>
@@ -433,8 +427,8 @@ $("sortir").onclick = () => { delete S.code; garder(); $("eCode").value = ""; vu
 /* ===== Liste du jour ===== */
 function jourTxt(iso) {
   const d = new Date(iso + "T12:00:00"), auj = isoLocal(new Date());
-  const t = d.toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" });
-  return iso === auj ? "Aujourd'hui · " + t : t.charAt(0).toUpperCase() + t.slice(1);
+  const t = d.toLocaleDateString(LOC(), { weekday: "long", day: "numeric", month: "long" });
+  return iso === auj ? T("Aujourd'hui · ", "Today · ") + t : t.charAt(0).toUpperCase() + t.slice(1);
 }
 function bougeJour(n) {
   const d = new Date(JOUR + "T12:00:00");
@@ -452,9 +446,9 @@ function dessinerSemaine() {
   const box = $("jSem"); box.replaceChildren();
   for (let i = 0; i < 5; i++) {
     const iso = isoLocal(d), b = el("button"); b.type = "button";
-    b.append(el("small", "", d.toLocaleDateString("fr-CA", { weekday: "short" }).replace(".", "")), document.createTextNode(String(d.getDate())));
+    b.append(el("small", "", d.toLocaleDateString(LOC(), { weekday: "short" }).replace(".", "")), document.createTextNode(String(d.getDate())));
     const nb = RDVJ && RDVJ.semaine ? RDVJ.semaine[iso] : undefined;
-    if (nb !== undefined) b.append(el("span", "nb", nb ? nb + (nb > 1 ? " autos" : " auto") : "libre"));
+    if (nb !== undefined) b.append(el("span", "nb", nb ? nb + (nb > 1 ? T(" autos", " cars") : T(" auto", " car")) : T("libre", "free")));
     if (iso === JOUR) b.classList.add("on"); if (iso === auj) b.classList.add("auj");
     b.onclick = () => { JOUR = iso; chargerJour(); };
     box.append(b); d.setDate(d.getDate() + 1);
@@ -504,11 +498,11 @@ function dessinerJour() {
       etiquette = proch.length ? "proch" : "dernier";
     }
   } else { haut = [r.rdv[0]]; etiquette = "premier"; }
-  $("sMaint").querySelector("h2").textContent = auj ? (etiquette === "encours" ? "En ce moment" : etiquette === "proch" ? "Prochain rendez-vous" : "Dernier rendez-vous du jour") : "Premier rendez-vous du jour";
+  $("sMaint").querySelector("h2").textContent = auj ? (etiquette === "encours" ? T("En ce moment", "Right now") : etiquette === "proch" ? T("Prochain rendez-vous", "Next appointment") : T("Dernier rendez-vous du jour", "Last appointment of the day")) : T("Premier rendez-vous du jour", "First appointment of the day");
   haut.forEach(x => {
     const c = carteRdv(x);
-    if (etiquette === "encours") { c.classList.add("encours"); etiq(c, "EN COURS · jusqu'à " + (x.fin || "?"), ""); }
-    else if (etiquette === "proch") etiq(c, "PROCHAIN · dans " + dans(minutes(x.heure) - hm), "proch");
+    if (etiquette === "encours") { c.classList.add("encours"); etiq(c, T("EN COURS · jusqu'à ", "IN PROGRESS · until ") + (x.fin || "?"), ""); }
+    else if (etiquette === "proch") etiq(c, T("PROCHAIN · dans ", "NEXT · in ") + dans(minutes(x.heure) - hm), "proch");
     mb.append(c);
   });
   const autres = r.rdv.filter(x => haut.indexOf(x) < 0);
@@ -521,10 +515,10 @@ function dessinerJour() {
 function dans(m) { return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : ""); }
 function carteRdv(x) {
   const b = x.bon || {}, np = (b.pieces || []).length;
-  const resume = AGENDA && b.travaux && b.travaux.length ? b.travaux.map(t => t.nom).filter(Boolean).slice(0, 3).join(" · ") + (np ? " · 🔧 " + np + " pièce" + (np > 1 ? "s" : "") : "") : x.travaux;
+  const resume = AGENDA && b.travaux && b.travaux.length ? b.travaux.map(t => t.nom).filter(Boolean).slice(0, 3).join(" · ") + (np ? " · 🔧 " + np + T(" pièce", " part") + (np > 1 ? "s" : "") : "") : x.travaux;
   const c = carteAuto(x.vehicule, x.heure + (AGENDA && x.fin ? "–" + x.fin : ""), resume, () => AGENDA ? ouvrirDossier(x) : ouvrir(x.vehicule));
-  if (AGENDA && x.dossier) etiq(c, "📘 DOSSIER PRÊT", "proch");
-  if (AGENDA) { const s = suiviDe(x); if (s.etape) etiq(c, ETAPES[s.etape][2] + " " + nomEt(s.etape).toUpperCase() + (s.debut ? " · ⏱" : ""), "proch"); }
+  if (AGENDA && x.dossier) etiq(c, T("📘 DOSSIER PRÊT", "📘 FILE READY"), "proch");
+  if (AGENDA) { const s = suiviDe(x); if (s.etape) etiq(c, ETAPES[s.etape][2] + " " + nomEt(s.etape).toUpperCase(), "proch"); }
   return c;
 }
 function etiq(carte, txt, cls) { carte.querySelector(".t").prepend(el("span", "etiq " + cls, txt), document.createElement("br")); }
@@ -552,9 +546,9 @@ function dessinerAtelier() {
   const tot = r.rdv.reduce((t, x) => t + hPrevues(x), 0), sv = r.rdv.map(suiviDe);
   const enc = sv.filter(s => s.etape >= 1 && s.etape <= 4).length, prets = sv.filter(s => s.etape === 5).length, man = r.rdv.reduce((t, x) => t + manquantes(x).length, 0);
   const pill = (txt, n, cls) => { const s = el("span", cls || ""); s.append(el("b", "", n), document.createTextNode(" " + txt)); k.append(s); };
-  pill(r.rdv.length > 1 ? "autos" : "auto", r.rdv.length); pill("h prévues", String(Math.round(tot * 10) / 10).replace(".", ","));
-  if (enc) pill("à l'atelier", enc); if (prets) pill(prets > 1 ? "prêtes" : "prête", prets, "okk");
-  if (man) pill(man > 1 ? "pièces pas en main" : "pièce pas en main", man, "al");
+  pill(r.rdv.length > 1 ? T("autos", "cars") : T("auto", "car"), r.rdv.length); pill(T("h prévues", "h planned"), String(Math.round(tot * 10) / 10).replace(".", T(",", ".")));
+  if (enc) pill(T("à l'atelier", "in the shop"), enc); if (prets) pill(T(prets > 1 ? "prêtes" : "prête", "ready"), prets, "okk");
+  if (man) pill(T(man > 1 ? "pièces pas en main" : "pièce pas en main", man > 1 ? "parts not in stock" : "part not in stock"), man, "al");
   /* Ligne du temps : une rangée par porte, de 7 h à 18 h */
   const D = 7 * 60, F = 18 * 60, pos = m => Math.max(0, Math.min(100, (m - D) / (F - D) * 100));
   const debut = Math.min.apply(null, r.rdv.map(x => minutes(x.heure)));
@@ -568,7 +562,7 @@ function dessinerAtelier() {
   const auj = JOUR === isoLocal(new Date()), now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
   noms.forEach(nom => {
     const lane = el("div", "lane"), tr = el("div", "tr");
-    lane.append(el("div", "nm", nom.replace(/^PORTE\s*/i, "Porte ")), tr);
+    lane.append(el("div", "nm", nom === "Sans porte" ? T("Sans porte", "No bay") : nom.replace(/^PORTE\s*/i, T("Porte ", "Bay "))), tr);
     for (let h = 8; h < 18; h++) { const g = el("i", "grille"); g.style.left = pos(h * 60) + "%"; tr.append(g); }
     const di = el("i", "diner"); di.style.left = pos(720) + "%"; di.style.width = (pos(780) - pos(720)) + "%"; tr.append(di);
     /* Chevauchements : sous-rangées */
@@ -582,10 +576,10 @@ function dessinerAtelier() {
       const s = suiviDe(x), bl = el("button", "blk e" + s.etape + (b - a <= 75 ? " etroit" : "")); bl.type = "button";
       bl.style.left = "calc(" + pos(a) + "% + 3px)"; bl.style.width = "calc(" + (pos(b) - pos(a)) + "% - 6px)";
       bl.style.top = "calc(" + (i / rangs.length * 100) + "% + 6px)"; bl.style.height = "calc(" + (100 / rangs.length) + "% - 12px)";
-      const et = el("span", "et", ETAPES[s.etape][2] + " " + nomEt(s.etape).toUpperCase()); if (s.debut) et.append(el("span", "vit"));
+      const et = el("span", "et", ETAPES[s.etape][2] + " " + nomEt(s.etape).toUpperCase());
       bl.append(et, el("b", "", x.vehicule.titre), el("i", "", x.heure + "–" + (x.fin || "") + " · " + (x.vehicule.client || "")));
       const tv = ((x.bon || {}).travaux || []).map(t => t.nom).filter(Boolean)[0] || x.travaux; if (tv) bl.append(el("i", "", tv));
-      if (manquantes(x).length) bl.append(el("i", "", "⚠ " + manquantes(x).length + " pièce(s) pas en main"));
+      if (manquantes(x).length) bl.append(el("i", "", "⚠ " + manquantes(x).length + T(" pièce(s) pas en main", " part(s) not in stock")));
       const pr = el("span", "pr"); pr.style.width = Math.round(avance(x) * 100) + "%"; bl.append(pr);
       bl.onclick = () => ouvrirDossier(x);
       tr.append(bl);
@@ -621,21 +615,9 @@ function dessinerCockpit() {
     st.append(b);
   });
   box.append(st);
-  /* Chrono */
-  const prev = hPrevues(x), ms = ecoule(s), ratio = prev ? ms / (prev * 3600e3) : 0;
-  const ch = el("div", "chrono"), R = 62, C = 2 * Math.PI * R;
-  const coul = ratio > 1 ? "#f2786c" : ratio > .85 ? "#f2b45c" : "#d8b660";
-  const svg = '<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="' + R + '" fill="none" stroke="#2a241b" stroke-width="12"/>' +
-    '<circle id="ckRond" cx="75" cy="75" r="' + R + '" fill="none" stroke="' + coul + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - Math.min(1, ratio))) + '" transform="rotate(-90 75 75)"/>' +
-    '<text id="ckTemps" class="tps" x="75" y="80" text-anchor="middle">' + duree(ms) + '</text><text class="sur" x="75" y="102" text-anchor="middle">' + (prev ? (en ? "of " : "sur ") + String(Math.round(prev * 100) / 100).replace(".", ",") + " h" : "") + '</text></svg>';
-  const ronde = el("div"); ronde.innerHTML = svg; ch.append(ronde);
-  const inf = el("div", "info"), go = el("button", "go " + (s.debut ? "pause" : "primary"), s.debut ? (en ? "⏸ Pause" : "⏸ Arrêter le chrono") : (en ? "▶ Start" : "▶ Partir le chrono"));
-  go.type = "button"; go.onclick = () => majSuivi(x, { chrono: s.debut ? "pause" : "go" });
-  inf.append(go);
-  const pc = Math.round(avance(x) * 100), pg = el("div", "prog"), pi = el("i"); pi.style.width = pc + "%"; pg.append(pi);
-  inf.append(el("div", "muted small", (en ? "Work order checked: " : "Bon coché : ") + pc + " %"), pg);
-  if (prev && ratio > 1) inf.append(el("div", "msg warn", (en ? "Over the planned time by " : "Dépasse le temps prévu de ") + duree(ms - prev * 3600e3)));
-  ch.append(inf); box.append(ch);
+  /* Avancement du bon */
+  const pc = Math.round(avance(x) * 100), pw = el("div", "form"), pg = el("div", "prog"), pi = el("i"); pi.style.width = pc + "%"; pg.append(pi);
+  pw.append(el("div", "muted small", (en ? "Work order checked: " : "Bon coché : ") + pc + " %"), pg); box.append(pw);
   /* Historique et journal */
   if ((x.historique || []).length) {
     const h = el("div"); x.historique.forEach(vi => { const d = el("div", "visite"); d.append(el("small", "", vi.date + (vi.facture ? " · #" + vi.facture : ""))); (vi.travaux || []).forEach(t => d.append(el("div", "", t))); if ((vi.pieces || []).length) d.append(el("div", "muted small", "🔧 " + vi.pieces.join(", "))); h.append(d); });
@@ -687,23 +669,23 @@ function dessinerOutils(x) {
   const box = $("dOutils"); if (!AGENDA || !box) return;
   box.replaceChildren(); box.classList.add("outils", "dos");
   const v = x.vehicule || {}, k = cleDe(x), st = OUT[k] || (OUT[k] = { odo: "", inter: "", autre: "", mode: "", texte: "", etat: "r", voit: true, imgs: [] });
-  const bF = el("button", "big", "🪪 Fiche du véhicule : scanner le NIV, km, plaque, pneus"); bF.type = "button"; bF.onclick = () => ouvrir(v);
+  const bF = el("button", "big", T("🪪 Fiche du véhicule : scanner le NIV, km, plaque, pneus", "🪪 Vehicle file: scan VIN, mileage, plate, tires")); bF.type = "button"; bF.onclick = () => ouvrir(v);
   box.append(bF);
   /* Collant d'huile */
   const col = el("div", "form"), ligne = el("div", "rang");
-  const odo = el("input"); odo.type = "text"; odo.inputMode = "numeric"; odo.placeholder = "Odomètre actuel" + (v.km ? " (dernier : " + nf.format(v.km) + ")" : ""); odo.value = st.odo; odo.setAttribute("aria-label", "Odomètre actuel");
-  const autre = el("input"); autre.type = "text"; autre.inputMode = "numeric"; autre.placeholder = "Autre intervalle (km)"; autre.value = st.autre; autre.hidden = st.inter !== "autre";
-  const bts = [["5000", "5 000 km"], ["8000", "8 000 km"], ["10000", "10 000 km (européenne)"], ["autre", "Autre"]].map(([val, t]) => {
+  const odo = el("input"); odo.type = "text"; odo.inputMode = "numeric"; odo.placeholder = T("Odomètre actuel", "Current odometer (km)") + (v.km ? T(" (dernier : ", " (last: ") + nf.format(v.km) + ")" : ""); odo.value = st.odo; odo.setAttribute("aria-label", "Odomètre actuel");
+  const autre = el("input"); autre.type = "text"; autre.inputMode = "numeric"; autre.placeholder = T("Autre intervalle (km)", "Other interval (km)"); autre.value = st.autre; autre.hidden = st.inter !== "autre";
+  const bts = [["5000", "5 000 km"], ["8000", "8 000 km"], ["10000", T("10 000 km (européenne)", "10 000 km (European)")], ["autre", T("Autre", "Other")]].map(([val, t]) => {
     const b = el("button", st.inter === val ? "on" : "", t); b.type = "button"; b.setAttribute("aria-pressed", st.inter === val);
     b.onclick = () => { st.inter = val; bts.forEach(y => { y.classList.toggle("on", y === b); y.setAttribute("aria-pressed", y === b); }); autre.hidden = val !== "autre"; if (val === "autre") autre.focus(); maj(); }; return b; });
   bts.forEach(b => ligne.append(b));
   const cv = el("canvas"); cv.setAttribute("role", "img");
-  const mC = el("div", "msg"), bI = el("button", "primary big", "🖨 Confirmer le km et imprimer le collant"); bI.type = "button";
+  const mC = el("div", "msg"), bI = el("button", "primary big", T("🖨 Confirmer le km et imprimer le collant", "🖨 Confirm mileage and print the sticker")); bI.type = "button";
   const kmN = () => Math.round(Number(String(odo.value).replace(/\D/g, ""))) || 0;
   const prochain = () => { const a = kmN(), b = st.inter === "autre" ? Number(String(autre.value).replace(/\D/g, "")) : Number(st.inter); return a > 0 && b > 0 ? a + b : 0; };
-  const quoi = () => !kmN() ? "Entre l'odomètre actuel." : !st.inter ? "Choisis l'intervalle : 5 000, 8 000, 10 000 km ou autre." : "Écris l'autre intervalle en km.";
+  const quoi = () => !kmN() ? T("Entre l'odomètre actuel.", "Enter the current odometer.") : !st.inter ? T("Choisis l'intervalle : 5 000, 8 000, 10 000 km ou autre.", "Pick the interval: 5 000, 8 000, 10 000 km or other.") : T("Écris l'autre intervalle en km.", "Type the other interval in km.");
   const maj = () => { const p = prochain(); cv.setAttribute("aria-label", "Aperçu du collant : prochain changement à " + (p || "?") + " km"); dessinerCollant(cv, p).catch(() => {});
-    msg(mC, p ? "Prochain changement à " + nf.format(p) + " km." + (v.km && kmN() < v.km ? " ⚠ L'odomètre est plus bas que le dernier km connu (" + nf.format(v.km) + ") : vérifie." : "") : quoi(), p ? "" : "warn"); };
+    msg(mC, p ? T("Prochain changement à ", "Next change at ") + nf.format(p) + " km." + (v.km && kmN() < v.km ? T(" ⚠ L'odomètre est plus bas que le dernier km connu (", " ⚠ Odometer is lower than the last known mileage (") + nf.format(v.km) + T(") : vérifie.", "): check it.") : "") : quoi(), p ? "" : "warn"); };
   odo.oninput = () => { st.odo = odo.value; maj(); }; autre.oninput = () => { st.autre = autre.value; maj(); };
   let conf = {};
   bI.onclick = async () => {
@@ -711,9 +693,9 @@ function dessinerOutils(x) {
     bI.disabled = true;
     try {
       if (kmN() !== +v.km) {
-        msg(mC, "Km envoyé à GEM-CAR…");
+        msg(mC, T("Km envoyé à GEM-CAR…", "Sending mileage to GEM-CAR…"));
         try { await serveur("fiche_envoyer", { f: Object.assign({ par: S.par, vehicule_id: v.id, km: kmN() }, conf) }); v.km = kmN(); conf = {}; }
-        catch (e) { const m = erreur(e), c = m.match(/^CONFIRMER:(\w+):([\s\S]*)$/); if (c) { conf[c[1]] = true; bI.disabled = false; bI.textContent = "Oui, c'est le bon km : imprimer"; return msg(mC, c[2], "warn"); } throw e; }
+        catch (e) { const m = erreur(e), c = m.match(/^CONFIRMER:(\w+):([\s\S]*)$/); if (c) { conf[c[1]] = true; bI.disabled = false; bI.textContent = T("Oui, c'est le bon km : imprimer", "Yes, mileage is right: print"); return msg(mC, c[2], "warn"); } throw e; }
       }
       await dessinerCollant(cv, p);
       const b64 = cv.toDataURL("image/jpeg", 0.95).split(",")[1], bin = atob(b64), jpg = new Uint8Array(bin.length);
@@ -722,51 +704,51 @@ function dessinerOutils(x) {
       let partage = false;
       if (navigator.canShare && navigator.canShare({ files: [fic] })) { try { await navigator.share({ files: [fic], title: "Collant d'huile" }); partage = true; } catch (e) { if (e && e.name === "AbortError") partage = true; } }
       if (!partage) { const a = el("a"); a.href = URL.createObjectURL(fic); a.download = nom; document.body.append(a); a.click(); a.remove(); }
-      msg(mC, "✓ Km " + nf.format(kmN()) + " dans GEM-CAR. Collant prêt : choisis l'app Zebra pour l'imprimer (58 × 60, portrait).", "ok");
-    } catch (e) { msg(mC, "Pas terminé : " + erreur(e).replace(/^CODE:/, ""), "err"); }
-    bI.disabled = false; bI.textContent = "🖨 Confirmer le km et imprimer le collant";
+      msg(mC, T("✓ Km ", "✓ Mileage ") + nf.format(kmN()) + T(" dans GEM-CAR. Collant prêt : choisis l'app Zebra pour l'imprimer (58 × 60, portrait).", " saved in GEM-CAR. Sticker ready: pick the Zebra app to print it (58 × 60, portrait)."), "ok");
+    } catch (e) { msg(mC, T("Pas terminé : ", "Not done: ") + erreur(e).replace(/^CODE:/, ""), "err"); }
+    bI.disabled = false; bI.textContent = T("🖨 Confirmer le km et imprimer le collant", "🖨 Confirm mileage and print the sticker");
   };
   const duo = el("div", "duo"), gauche = el("div", "form"); gauche.append(odo, ligne, autre, mC); duo.append(cv, gauche);
   col.append(duo, bI);
-  const dC = el("details"); dC.open = estHuile(x); dC.append(el("summary", "", "🛢 Collant d'huile"), col); box.append(dC);
+  const dC = el("details"); dC.open = estHuile(x); dC.append(el("summary", "", T("🛢 Collant d'huile", "🛢 Oil change sticker")), col); box.append(dC);
   setTimeout(maj, 0);
   /* Photo pour le client / demande d'estimé à Tony */
   const dem = el("div", "form"), modes = el("div", "rang");
-  const bE = el("button", "", "🧾 Demander un estimé"), bP = el("button", "", "📷 Photo pour le client"); bE.type = bP.type = "button"; modes.append(bE, bP);
+  const bE = el("button", "", T("🧾 Demander un estimé", "🧾 Ask for an estimate")), bP = el("button", "", T("📷 Photo pour le client", "📷 Photo for the customer")); bE.type = bP.type = "button"; modes.append(bE, bP);
   const f = el("form", "form"); f.noValidate = true;
   const tx = el("textarea"); tx.rows = 3; tx.maxLength = 600; tx.value = st.texte; tx.oninput = () => st.texte = tx.value;
   const etat = el("select"); etat.setAttribute("aria-label", "État");
-  [["r", "🔴 À réparer maintenant"], ["j", "🟡 À prévoir bientôt"], ["ok", "🟢 En bon état"], ["info", "ℹ️ Pour information"]].forEach(([val, t]) => { const o = el("option", "", t); o.value = val; etat.append(o); });
+  [["r", T("🔴 À réparer maintenant", "🔴 Repair now")], ["j", T("🟡 À prévoir bientôt", "🟡 Plan soon")], ["ok", T("🟢 En bon état", "🟢 Good condition")], ["info", T("ℹ️ Pour information", "ℹ️ For information")]].forEach(([val, t]) => { const o = el("option", "", t); o.value = val; etat.append(o); });
   etat.value = st.etat; etat.onchange = () => st.etat = etat.value;
-  const lv = el("label", "coche2"), vu = el("input"); vu.type = "checkbox"; vu.checked = st.voit; vu.onchange = () => st.voit = vu.checked; lv.append(vu, document.createTextNode("Le client peut la voir (rapport et estimé)"));
+  const lv = el("label", "coche2"), vu = el("input"); vu.type = "checkbox"; vu.checked = st.voit; vu.onchange = () => st.voit = vu.checked; lv.append(vu, document.createTextNode(T("Le client peut la voir (rapport et estimé)", "Customer can see it (report and estimate)")));
   const fi = el("input"); fi.type = "file"; fi.accept = "image/*"; fi.multiple = true; fi.hidden = true;
-  const bPh = el("button", "", "📷 Prendre / ajouter une photo"); bPh.type = "button"; bPh.onclick = () => fi.click();
+  const bPh = el("button", "", T("📷 Prendre / ajouter une photo", "📷 Take / add a photo")); bPh.type = "button"; bPh.onclick = () => fi.click();
   const vign = el("div", "vign"), mD = el("div", "msg"); mD.hidden = true;
-  const bEnv = el("button", "primary big", "Envoyer");
+  const bEnv = el("button", "primary big", T("Envoyer", "Send"));
   const peindre = () => { vign.replaceChildren(); st.imgs.forEach((b, i) => { const fg = el("figure"), im = el("img"); im.src = "data:image/jpeg;base64," + b; im.alt = "Photo " + (i + 1);
     const xx = el("button", "", "×"); xx.type = "button"; xx.setAttribute("aria-label", "Retirer la photo " + (i + 1)); xx.onclick = () => { st.imgs.splice(i, 1); peindre(); }; fg.append(im, xx); vign.append(fg); }); };
-  fi.onchange = async () => { const fs = [...(fi.files || [])]; fi.value = ""; for (const y of fs) { if (st.imgs.length >= 6) { msg(mD, "6 photos au maximum.", "warn"); break; } try { st.imgs.push(await reduire(y)); } catch (e) { msg(mD, "Une photo n'a pas pu être lue.", "err"); } } peindre(); };
+  fi.onchange = async () => { const fs = [...(fi.files || [])]; fi.value = ""; for (const y of fs) { if (st.imgs.length >= 6) { msg(mD, T("6 photos au maximum.", "6 photos max."), "warn"); break; } try { st.imgs.push(await reduire(y)); } catch (e) { msg(mD, T("Une photo n'a pas pu être lue.", "A photo could not be read."), "err"); } } peindre(); };
   const ouvreMode = m => { st.mode = st.mode === m ? "" : m; f.hidden = !st.mode; bE.classList.toggle("on", st.mode === "estime"); bP.classList.toggle("on", st.mode === "photo");
     const est = st.mode === "estime"; etat.hidden = lv.hidden = est;
-    tx.placeholder = est ? "Ce qu'il faut estimer (ex. tie rod avant gauche lousse, code P0420, fuite d'huile au carter)" : "Ce qu'on voit sur la photo (ex. plaquettes avant 3 mm, code P0300 : raté cylindre 3)";
-    bEnv.textContent = est ? "Envoyer la demande d'estimé à Tony" : "Envoyer la photo au dossier"; };
+    tx.placeholder = est ? T("Ce qu'il faut estimer (ex. tie rod avant gauche lousse, code P0420, fuite d'huile au carter)", "What needs an estimate (e.g. loose front left tie rod, code P0420, oil pan leak)") : T("Ce qu'on voit sur la photo (ex. plaquettes avant 3 mm, code P0300 : raté cylindre 3)", "What the photo shows (e.g. front pads 3 mm, code P0300: cylinder 3 misfire)");
+    bEnv.textContent = est ? T("Envoyer la demande d'estimé à Tony", "Send the estimate request to Tony") : T("Envoyer la photo au dossier", "Save the photo to the file"); };
   bE.onclick = () => { ouvreMode("estime"); if (st.mode) tx.focus(); }; bP.onclick = () => { ouvreMode("photo"); if (st.mode === "photo" && !st.imgs.length) fi.click(); };
   f.onsubmit = async ev => {
     ev.preventDefault(); const t = tx.value.trim();
-    if (!t) return msg(mD, st.mode === "estime" ? "Écris ce qu'il faut estimer." : "Écris ce qu'on voit sur la photo.", "err");
-    if (st.mode === "photo" && !st.imgs.length) return msg(mD, "Ajoute au moins une photo.", "err");
-    bEnv.disabled = true; msg(mD, "Envoi" + (st.imgs.length ? " de " + st.imgs.length + " photo" + (st.imgs.length > 1 ? "s" : "") : "") + "…");
+    if (!t) return msg(mD, st.mode === "estime" ? T("Écris ce qu'il faut estimer.", "Type what needs an estimate.") : T("Écris ce qu'on voit sur la photo.", "Type what the photo shows."), "err");
+    if (st.mode === "photo" && !st.imgs.length) return msg(mD, T("Ajoute au moins une photo.", "Add at least one photo."), "err");
+    bEnv.disabled = true; msg(mD, T("Envoi", "Sending") + (st.imgs.length ? " " + st.imgs.length + " photo" + (st.imgs.length > 1 ? "s" : "") : "") + "…");
     try {
       await serveur("fiche_demande", { cle: k, type: st.mode, texte: t, etat: st.etat, client_voit: st.voit, images: st.imgs, vehicule_id: v.id, client: v.client, niv: v.niv,
         vehicule: [v.titre, v.moteur, v.plaque && "plaque " + v.plaque].filter(Boolean).join(" · "), ventes: (x.bon && x.bon.ventes) || [] });
-      const ok = st.mode === "estime" ? "✓ Envoyé à Tony. David verra la demande ; l'estimé sera monté avec son OK." : "✓ Photo gardée au dossier. Elle ira au client seulement si David l'approuve.";
+      const ok = st.mode === "estime" ? T("✓ Envoyé à Tony. David verra la demande ; l'estimé sera monté avec son OK.", "✓ Sent to Tony. David will see it; the estimate is built only with his OK.") : T("✓ Photo gardée au dossier. Elle ira au client seulement si David l'approuve.", "✓ Photo saved to the file. It goes to the customer only if David approves.");
       st.imgs = []; st.texte = ""; tx.value = ""; peindre(); msg(mD, ok, "ok");
-    } catch (e) { msg(mD, "Pas envoyé : " + erreur(e).replace(/^CODE:/, ""), "err"); }
+    } catch (e) { msg(mD, T("Pas envoyé : ", "Not sent: ") + erreur(e).replace(/^CODE:/, ""), "err"); }
     bEnv.disabled = false;
   };
   f.append(tx, etat, lv, bPh, fi, vign, bEnv); f.hidden = true;
   dem.append(modes, f, mD);
-  const dD = el("details"); dD.open = true; dD.append(el("summary", "", "📷 Photo pour le client · 🧾 Estimé"), dem); box.append(dD);
+  const dD = el("details"); dD.open = true; dD.append(el("summary", "", T("📷 Photo pour le client · 🧾 Estimé", "📷 Customer photo · 🧾 Estimate")), dem); box.append(dD);
   peindre(); if (st.mode) { const m = st.mode; st.mode = ""; ouvreMode(m); }
 }
 /* Chrono vivant : chaque seconde, sans redessiner la fiche */
@@ -898,9 +880,27 @@ function ouvrirDossier(x0) {
     DOS = d; msg($("dMsg"), ""); dessinerDossier(); majDirect();
   }).catch(e => msg($("dMsg"), erreur(e).replace(/^CODE:/, ""), "err"));
 }
+const T = (fr, en) => LANGUE === "en" ? en : fr;
+const LOC = () => LANGUE === "en" ? "en-CA" : "fr-CA";
+function majStatique() {
+  const en = LANGUE === "en";
+  document.querySelectorAll("[data-en]").forEach(e => {
+    const n = e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild : null;
+    if (e.dataset.fr == null) e.dataset.fr = n ? n.nodeValue : e.textContent;
+    const t = en ? e.dataset.en : e.dataset.fr;
+    if (n) n.nodeValue = t; else e.textContent = t;
+  });
+  if ($("lgHaut")) $("lgHaut").textContent = en ? "FR" : "EN";
+}
+function changerLangue(l) {
+  LANGUE = l; S.langue = l; garder(); majLangue(); majStatique();
+  if (!$("vListe").hidden && RDVJ) { $("jTxt").textContent = jourTxt(JOUR); dessinerSemaine(); dessinerJour(); }
+  if (DOSX && !$("vDossier").hidden) { dessinerCockpit(); dessinerBon(DOSX); dessinerOutils(DOSX); dessinerDossier(); majDirect(); }
+}
 function majLangue() { document.documentElement.lang = LANGUE === "en" ? "en" : "fr-CA"; $("dOuvrir").textContent = LANGUE === "en" ? "Show all" : "Tout afficher"; $("dMasquer").textContent = LANGUE === "en" ? "Hide all" : "Tout masquer"; $("hChat").textContent = LANGUE === "en" ? "💬 Ask Claude" : "💬 Demander à Claude"; $("lgFr").classList.toggle("on", LANGUE === "fr"); $("lgEn").classList.toggle("on", LANGUE === "en"); $("hNote").textContent = LANGUE === "en" ? "Note for next time" : "Note pour la prochaine fois"; }
-$("lgFr").onclick = () => { LANGUE = "fr"; S.langue = "fr"; garder(); majLangue(); if (DOSX) { dessinerCockpit(); dessinerBon(DOSX); } dessinerDossier(); majDirect(); };
-$("lgEn").onclick = () => { LANGUE = "en"; S.langue = "en"; garder(); majLangue(); if (DOSX) { dessinerCockpit(); dessinerBon(DOSX); } dessinerDossier(); majDirect(); };
+$("lgFr").onclick = () => changerLangue("fr");
+$("lgEn").onclick = () => changerLangue("en");
+$("lgHaut").onclick = () => changerLangue(LANGUE === "en" ? "fr" : "en");
 $("dRetour").onclick = () => { vue("vListe"); if (AGENDA) dessinerJour(); };
 $("dOuvrir").onclick = () => toutes(true); $("dMasquer").onclick = () => toutes(false);
 $("dFiche").onclick = () => { if (DOSX) ouvrir(DOSX.vehicule); };
@@ -1080,12 +1080,12 @@ async function envoyer() {
 $("fFiche").onsubmit = ev => { ev.preventDefault(); CONF = {}; envoyer(); };
 $("bConfirmer").onclick = () => envoyer();
 function montrerFait(r) {
-  $("rTitre").textContent = r.cree ? "✓ Véhicule créé dans GEM-CAR" : r.changements.length ? "✓ Fiche mise à jour" : "Rien n'a changé";
+  $("rTitre").textContent = r.cree ? T("✓ Véhicule créé dans GEM-CAR", "✓ Vehicle created in GEM-CAR") : r.changements.length ? T("✓ Fiche mise à jour", "✓ File updated") : T("Rien n'a changé", "Nothing changed");
   $("rSous").textContent = r.vehicule.titre + (r.vehicule.client ? " · " + r.vehicule.client : "");
   const t = $("rTable"); t.replaceChildren();
   r.changements.forEach(x => { const tr = el("tr"); tr.append(el("td", null, x.champ), el("td", null, (x.avant ? x.avant + " → " : "") + x.apres + (x.ok ? "" : " ⚠"))); t.append(tr); });
   msg($("rMsg"), r.refuses && r.refuses.length ? "GEM-CAR n'a pas gardé : " + r.refuses.join(", ") + ". Le bureau est averti." : r.changements.length ? "" : "Les valeurs étaient déjà dans la fiche.", r.refuses && r.refuses.length ? "warn" : "");
-  if (AGENDA && DOSX) $("bAutre").textContent = "‹ Retour à la job";
+  if (AGENDA && DOSX) $("bAutre").textContent = T("‹ Retour à la job", "‹ Back to the job");
   vue("vFait");
 }
 $("bAutre").onclick = () => { if (AGENDA && DOSX) { vue("vDossier"); return; } vue("vListe"); chargerJour(); };
@@ -1174,48 +1174,10 @@ async function envoyerPhoto(f, niv_lu, raison) {
 }
 
 
-/* ===== Punch in / out (Agenda) : même site que l'app de punch, donc on lit le punch déjà relié sur CE téléphone.
- * Aucun lien d'employé n'est dans la page : le jeton reste dans le téléphone de l'employé (clé « punch-jeton »). ===== */
-const PUNCH_API = "https://script.google.com/macros/s/AKfycbzlDYArvi1ZTjL5MZGDaq4_Rt2A-mYacA59NU5XA6Ts-_OtvRav26vrG-McYFUFCykY/exec", PUNCH_APP = "https://garagelegeneral-180.github.io/punch/";
-let PUNCH = null;
-const jetonPunch = () => { try { return localStorage.getItem("punch-jeton") || ""; } catch (e) { return ""; } };
-const apiPunch = (fn, args) => fetch(PUNCH_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn, args }), redirect: "follow" })
-  .then(r => r.json(), () => { throw new Error("Pas de connexion."); }).then(j => { if (!j || !j.ok) throw new Error((j && j.erreur) || "Réponse invalide."); return j.valeur; });
-const hMin = m => Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0");
-function dessinerPunch() {
-  const sec = $("sPunch"); if (!AGENDA || !sec) return;
-  sec.hidden = false; const j = jetonPunch(), b = $("bPunch"), et = $("pEtat"), aide = $("pAide"); et.replaceChildren(); b.className = "big"; aide.hidden = true; sec.classList.remove("oublie");
-  if (!j) {
-    et.append(el("b", "", "⏱ Punch"), el("span", "", "Pas relié sur cet appareil"));
-    b.textContent = "Ouvrir le punch"; b.onclick = () => { location.href = PUNCH_APP; };
-    aide.hidden = false; aide.textContent = "Pour puncher ici en une touche : ouvre une fois ton lien personnel de punch dans ce navigateur, puis reviens. Pas sur la tablette partagée de l'atelier.";
-    return;
-  }
-  if (!PUNCH) { et.append(el("b", "", "⏱ Punch"), el("span", "", "Chargement…")); b.textContent = "…"; b.disabled = true; return; }
-  if (PUNCH.erreur) { et.append(el("b", "", "⏱ Punch"), el("span", "", PUNCH.erreur)); b.disabled = false; b.textContent = "Ouvrir le punch"; b.onclick = () => { location.href = PUNCH_APP; }; return; }
-  const e = PUNCH, autre = S.par && e.nom && feNorm(e.nom).split(" ")[0] !== feNorm(S.par).split(" ")[0];
-  et.append(el("b", "", e.en_poste ? "🟢 En poste depuis " + e.depuis : "⚪ Pas en poste"),
-    el("span", "", (e.nom || "") + " · aujourd'hui " + hMin(e.minutes_jour || 0) + " · semaine " + hMin(e.minutes_semaine || 0)));
-  if (e.oublie) { sec.classList.add("oublie"); et.append(el("span", "manque", "⚠ Punch ouvert depuis longtemps : oubli de sortie?")); }
-  if (autre) { aide.hidden = false; aide.textContent = "⚠ Ce punch est celui de " + e.nom + ", pas de " + S.par + "."; }
-  b.disabled = false; b.classList.add(e.en_poste ? "out" : "in"); b.textContent = e.en_poste ? "⏱ PUNCH OUT" : "⏱ PUNCH IN";
-  b.onclick = async () => {
-    const action = e.en_poste ? "sortie" : "entree"; b.disabled = true; b.textContent = "…";
-    try { const r = await apiPunch("punch", [j, action]); PUNCH = r; if (navigator.vibrate) navigator.vibrate(action === "entree" ? 70 : [50, 60, 50]); }
-    catch (x) { PUNCH = Object.assign({}, e); aide.hidden = false; aide.textContent = "Punch pas enregistré : " + erreur(x); }
-    dessinerPunch();
-  };
-}
-const feNorm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
-async function chargerPunch() {
-  if (!AGENDA) return; const j = jetonPunch(); PUNCH = null; dessinerPunch(); if (!j) return;
-  try { PUNCH = await apiPunch("etatEmploye", [j]); } catch (e) { PUNCH = { erreur: erreur(e) }; }
-  dessinerPunch();
-}
-setInterval(() => { if (AGENDA && !document.hidden && !$("vListe").hidden && PUNCH && !PUNCH.erreur) dessinerPunch(); }, 60000);
-document.addEventListener("visibilitychange", () => { if (AGENDA && !document.hidden && S.code) chargerPunch(); });
+/* ===== Punch in / out (Agenda) : un simple lien vers l'horodateur (l'app de punch) ===== */
+function chargerPunch() { if (AGENDA) $("sPunch").hidden = false; }
 /* ===== Départ ===== */
-function demarrer() { $("quiNom").textContent = S.par || ""; vue("vListe"); chargerJour(); chargerPunch(); }
+function demarrer() { $("quiNom").textContent = S.par || ""; majLangue(); majStatique(); vue("vListe"); chargerJour(); chargerPunch(); }
 if (S.code) demarrer(); else vue("vEntrer");
 }
 </script>
