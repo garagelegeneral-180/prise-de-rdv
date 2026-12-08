@@ -44,6 +44,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html[data-app=agenda] .seulFiche,html:not([data-app=agenda]) .seulAgenda{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(900px 400px at 50% -160px,#2a2214,transparent 70%),var(--bg);color:var(--ink);font:16px/1.45 var(--f-body);
   padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
@@ -73,11 +74,55 @@ button:disabled{opacity:.55}
 .jours{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
 .jours b{text-align:center;font:600 1.15rem var(--f-display);color:var(--gold-hi)}
 .jours button{min-width:64px;min-height:58px;font-size:1.6rem}
+.semaine{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.semaine button{min-height:54px;padding:4px 2px;font-size:.95rem;display:grid;gap:0;line-height:1.1}
+.semaine button small{font-weight:600;color:var(--muted);font-size:.75rem;text-transform:uppercase}
+.semaine button.on{background:var(--or);color:#1d1a14;border-color:var(--gold-lo)}.semaine button.on small{color:#1d1a14}
+.semaine button.auj{border-color:var(--gold)}
+#jAuj{min-height:44px;font-size:.95rem}
 .liste{display:grid;gap:8px}
 .auto{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;text-align:left;padding:16px 14px;min-height:78px;border-radius:14px;border:1px solid var(--line);background:#141210;width:100%}
 .auto .h{grid-row:1/3;font:500 .95rem var(--f-mono);color:var(--gold);align-self:center}
 .auto .t{font-weight:700;font-size:1.15rem}
 .auto .s{color:var(--muted);font-size:.92rem;font-weight:400}
+.dos h3{font:700 1.15rem/1.2 var(--f-display);color:var(--gold-hi);margin:18px 0 8px;letter-spacing:.02em}
+.dos p{margin:0 0 8px;line-height:1.5}
+.dos details{border:1px solid var(--line);border-radius:12px;background:#15130f;margin:0 0 12px;padding:0 14px}
+.dos details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;font:700 1.2rem/1.2 var(--f-display);color:var(--gold-hi);letter-spacing:.02em}
+.dos details>summary::-webkit-details-marker{display:none}
+.dos details>summary::after{content:"Masquer ▴";margin-left:auto;font:600 .8rem var(--f-body);color:var(--muted);letter-spacing:0}
+.dos details:not([open])>summary::after{content:"Afficher ▾"}
+html[lang=en] .dos details>summary::after{content:"Hide ▴"}html[lang=en] .dos details:not([open])>summary::after{content:"Show ▾"}
+.dos details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.dos details>:last-child{margin-bottom:14px}
+.dos details.alerte{border-color:#8a5a1a;background:#1d160c}
+.dos ol li,.dos ul li{font-size:1.02rem}
+.toutes{display:flex;gap:8px;justify-content:flex-end}.toutes button{min-height:40px;font-size:.9rem;padding:6px 12px}
+.dos ol,.dos ul{margin:0;padding-left:1.3em;display:grid;gap:8px;line-height:1.4}
+.dos ol li b{display:block}
+.dos li b+span{display:block;margin-top:2px}
+.dos table td{font-size:.95rem}
+.dos table td:first-child{width:42%}
+.dos .val{font:600 1rem var(--f-mono);color:var(--gold-hi)}
+.dos .src{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.chat{display:grid;gap:10px}
+.bulle{padding:10px 12px;border-radius:14px;border:1px solid var(--line);line-height:1.45;white-space:pre-wrap;max-width:92%}
+.bulle small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:4px;white-space:normal}
+.bulle.meca{justify-self:end;background:#2a2316;border-color:var(--gold-lo)}
+.bulle.claude{justify-self:start;background:#16181c}
+.bulle.attente{justify-self:start;color:var(--muted);font-style:italic;background:transparent;border-style:dashed}
+.bulle a{color:var(--gold-hi);display:block;margin-top:6px;white-space:normal}
+#qTexte,#nTexte{font:inherit;font-size:1rem;padding:12px;border-radius:12px;background:#141210;color:inherit;border:1px solid var(--line);width:100%}
+.ouvrirClaude{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;background:var(--soft)}
+@media (min-width:860px){.wrap{max-width:960px}body{font-size:17px}.dos #dCorps{columns:2;column-gap:28px}.dos #dCorps>*{break-inside:avoid}}
+.langue{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.langue button{min-height:48px}
+.langue button.on{background:var(--gold);color:#141210;border-color:var(--gold)}
+.liens a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg,#f1e9d8);text-decoration:none;background:#141210}
+.liens a .ty{display:inline-block;font:700 .7rem var(--f-mono);padding:2px 6px;border-radius:6px;border:1px solid var(--gold);color:var(--gold);margin-right:8px}
+.liens a .ty.mitchell{background:var(--gold);color:#141210}
+.note{border-left:3px solid var(--gold);padding:6px 10px;background:var(--soft);border-radius:6px}
+.note small{color:var(--muted);display:block}
 .auto.encours{border:2px solid var(--gold);background:#1f1a10}
 .auto.encours .h{color:var(--gold-hi)}
 .etiq{display:inline-block;font:700 .72rem var(--f-mono);letter-spacing:.06em;padding:2px 7px;border-radius:6px;background:var(--gold);color:#141210;margin-right:6px}
@@ -109,7 +154,7 @@ td:first-child{color:var(--muted);width:38%}
 <div class="wrap">
   <header>
     <img src="icone-192.png" alt="">
-    <div><h1>Fiche Éclair</h1><div class="muted small">Garage Le Général</div></div>
+    <div><h1 id="hApp">Fiche Éclair</h1><div class="muted small">Garage Le Général</div></div>
     <div class="qui" id="quiBox" hidden><span id="quiNom"></span><br><button type="button" id="sortir">Changer</button></div>
   </header>
 
@@ -133,11 +178,14 @@ td:first-child{color:var(--muted);width:38%}
       <div id="lMaint" class="liste"></div>
     </section>
     <section>
-      <div class="jours"><button type="button" id="jPrec" aria-label="Jour précédent">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Jour suivant">›</button></div>
+      <div class="jours"><button type="button" id="jPrec" aria-label="Semaine précédente">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Semaine suivante">›</button></div>
+      <div id="jSem" class="semaine"></div>
+      <button type="button" id="jAuj" hidden>↩ Revenir à aujourd'hui</button>
+      <h2 id="hAutres" hidden>Les autres de la journée</h2>
       <div id="lRdv" class="liste"></div>
       <div id="mRdv" class="msg" hidden></div>
     </section>
-    <section>
+    <section class="seulFiche">
       <h2>Chercher un client</h2>
       <form id="fTel" class="row" novalidate>
         <input id="tTel" type="search" enterkeyhint="search" placeholder="Nom ou téléphone du client" autocomplete="off" autocapitalize="words" style="flex:1 1 180px">
@@ -188,6 +236,32 @@ td:first-child{color:var(--muted);width:38%}
   </section>
 
   <!-- Résultat -->
+  <!-- Dossier de la job (agenda intelligent) -->
+  <section id="vDossier" hidden class="dos">
+    <button type="button" id="dRetour" style="justify-self:start;min-width:140px">‹ Retour</button>
+    <div class="fiche-h"><div class="t" id="dTitre"></div><div class="muted" id="dSous"></div></div>
+    <div class="langue"><button type="button" id="lgFr">Français</button><button type="button" id="lgEn">English</button></div>
+    <div id="dMsg" class="msg" hidden></div>
+    <div class="toutes"><button type="button" id="dOuvrir">Tout afficher</button><button type="button" id="dMasquer">Tout masquer</button></div>
+    <div id="dCorps"></div>
+    <h3 id="hChat">💬 Demander à Claude</h3>
+    <div id="qFil" class="chat"></div>
+    <form id="fQuestion" style="display:grid;gap:8px" novalidate>
+      <textarea id="qTexte" rows="3" maxlength="1500" placeholder="Ex. : couple des boulons d'étrier arrière? Faut-il recalibrer quelque chose après?"></textarea>
+      <div id="mQuestion" class="msg" hidden></div>
+      <button class="primary" id="bQuestion">Envoyer la question</button>
+      <div class="muted small" id="qAide">Claude répond ici, d'habitude en moins de 30 minutes pendant les heures d'ouverture, et la réponse reste dans le dossier.</div>
+      <a id="qDirect" class="ouvrirClaude" target="_blank" rel="noopener noreferrer" href="https://claude.ai/new">⚡ Réponse tout de suite dans l'app Claude</a>
+    </form>
+    <h3 id="hNote">Note pour la prochaine fois</h3>
+    <form id="fNote" style="display:grid;gap:8px" novalidate>
+      <textarea id="nTexte" rows="3" maxlength="1500" placeholder="Ce qui a marché, une vis grippée, le vrai temps, une pièce à commander d'avance…"></textarea>
+      <div id="mNote" class="msg" hidden></div>
+      <button class="primary" id="bNote">Garder la note</button>
+    </form>
+    <button type="button" id="dFiche" class="big seulFiche">Mettre à jour la fiche du véhicule (NIV, km, pneus)</button>
+  </section>
+
   <section id="vFait" hidden>
     <h2 id="rTitre">✓ Dans GEM-CAR</h2>
     <div id="rSous" class="muted"></div>
@@ -202,7 +276,14 @@ td:first-child{color:var(--muted);width:38%}
   <div style="position:relative;overflow:hidden"><video id="sVid" playsinline muted></video><div class="cadre"></div><div class="laser"></div></div>
   <div class="bas">
     <p id="sTxt">Vise le code-barres du NIV (portière côté conducteur ou bas du pare-brise).</p>
-    <div class="row"><button type="button" id="sPhoto">Prendre une photo</button><button type="button" id="sFermer">Fermer</button></div>
+    <div id="sPhotoBox" hidden style="display:grid;gap:8px">
+      <img id="sApercu" alt="Photo prise" style="max-height:28vh;max-width:100%;border-radius:10px;justify-self:center;object-fit:contain">
+      <div id="sRes" class="msg"></div>
+      <button type="button" id="sUtiliser" class="primary big" hidden>✓ Utiliser ce NIV</button>
+      <button type="button" id="sEnvoyer" class="big">📧 Envoyer la photo au bureau</button>
+      <button type="button" id="sReprendre">Reprendre la photo</button>
+    </div>
+    <div class="row"><button type="button" id="sPhoto">📷 Prendre une photo</button><button type="button" id="sFermer">Fermer</button></div>
     <input type="file" id="sFichier" accept="image/*" capture="environment" hidden>
   </div>
 </div>
@@ -210,6 +291,8 @@ td:first-child{color:var(--muted);width:38%}
 <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
 {
+const AGENDA = document.documentElement.dataset.app === "agenda";   // même code : Fiche Éclair (/fiche/) et Agenda intelligent (/agenda/)
+if (AGENDA) document.getElementById("hApp").textContent = "Agenda intelligent";
 const API = "https://script.google.com/macros/s/AKfycbxFp3OZiZPGePBxwsTuoEXEIblfnzKI1sZw_Ff3opRW5dSa8CZoIWzm6a9C2zwHJp4r/exec";
 const $ = id => document.getElementById(id);
 const CLE = "fiche-eclair";
@@ -235,7 +318,7 @@ function serveur(api, extra) {
       return j.data;
     });
 }
-function vue(id) { ["vEntrer", "vListe", "vFiche", "vFait"].forEach(x => $(x).hidden = x !== id); $("quiBox").hidden = id === "vEntrer"; window.scrollTo(0, 0); }
+function vue(id) { ["vEntrer", "vListe", "vFiche", "vFait", "vDossier"].forEach(x => $(x).hidden = x !== id); $("quiBox").hidden = id === "vEntrer"; window.scrollTo(0, 0); }
 
 /* ===== Entrer ===== */
 $("eNom").value = S.par || "";
@@ -263,7 +346,24 @@ function bougeJour(n) {
   do { d.setDate(d.getDate() + n); } while (d.getDay() === 0 || d.getDay() === 6);
   JOUR = isoLocal(d); chargerJour();
 }
-$("jPrec").onclick = () => bougeJour(-1); $("jSuiv").onclick = () => bougeJour(1);
+/* Navigation dans la semaine : 5 jours (lun.-ven.) ; ‹ › changent de semaine */
+function bougeSemaine(n) { const d = new Date(JOUR + "T12:00:00"); d.setDate(d.getDate() + 7 * n); JOUR = isoLocal(d); chargerJour(); }
+$("jPrec").onclick = () => bougeSemaine(-1); $("jSuiv").onclick = () => bougeSemaine(1);
+$("jAuj").onclick = () => { JOUR = isoLocal(new Date()); const d = new Date(JOUR + "T12:00:00"); if (d.getDay() === 0 || d.getDay() === 6) { JOUR = ""; } if (!JOUR) { bougeJourDe(isoLocal(new Date()), 1); return; } chargerJour(); };
+function bougeJourDe(iso, n) { JOUR = iso; bougeJour(n); }
+function dessinerSemaine() {
+  const d = new Date(JOUR + "T12:00:00"), auj = isoLocal(new Date());
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));   // lundi
+  const box = $("jSem"); box.replaceChildren();
+  for (let i = 0; i < 5; i++) {
+    const iso = isoLocal(d), b = el("button"); b.type = "button";
+    b.append(el("small", "", d.toLocaleDateString("fr-CA", { weekday: "short" }).replace(".", "")), document.createTextNode(String(d.getDate())));
+    if (iso === JOUR) b.classList.add("on"); if (iso === auj) b.classList.add("auj");
+    b.onclick = () => { JOUR = iso; chargerJour(); };
+    box.append(b); d.setDate(d.getDate() + 1);
+  }
+  $("jAuj").hidden = JOUR === auj;
+}
 function carteAuto(v, haut, bas, onclick) {
   const b = el("button", "auto"); b.type = "button";
   b.append(el("span", "h", haut || "▸"));
@@ -277,7 +377,8 @@ function carteAuto(v, haut, bas, onclick) {
   b.append(s); b.onclick = onclick; return b;
 }
 async function chargerJour() {
-  $("jTxt").textContent = jourTxt(JOUR);
+  { const d = new Date(JOUR + "T12:00:00"); if (d.getDay() === 0 || d.getDay() === 6) { bougeJour(1); return; } }
+  $("jTxt").textContent = jourTxt(JOUR); dessinerSemaine();
   const box = $("lRdv"); box.replaceChildren(); msg($("mRdv"), "Chargement…");
   try {
     const r = await serveur("fiche_jour", { jour: JOUR });
@@ -287,22 +388,41 @@ async function chargerJour() {
   } catch (e) { msg($("mRdv"), erreur(e).replace(/^CODE:/, ""), "err"); }
 }
 function hhmm() { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
-/* « En ce moment » : les autos dont le bloc couvre l'heure actuelle, puis le prochain RDV (aujourd'hui seulement) */
+/* En haut, toujours le RDV le plus proche de l'heure : ceux en cours, sinon le prochain, sinon le dernier de la journée.
+ * Un autre jour de la semaine : le premier RDV de ce jour-là. Dessous : les autres de la journée. */
+const minutes = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : 0; };
 function dessinerJour() {
   const r = RDVJ, box = $("lRdv"), mb = $("lMaint"); box.replaceChildren(); mb.replaceChildren();
-  if (!r || r.jour !== JOUR) { $("sMaint").hidden = true; return; }
-  const auj = JOUR === isoLocal(new Date()), h = hhmm();
+  if (!r || r.jour !== JOUR || !r.rdv.length) { $("sMaint").hidden = true; $("hAutres").hidden = true; return; }
+  const auj = JOUR === isoLocal(new Date()), h = hhmm(), hm = minutes(h);
   const enCours = x => auj && x.heure <= h && h < (x.fin || x.heure);
-  r.rdv.forEach(x => {
-    const c = carteAuto(x.vehicule, x.heure, x.travaux, () => ouvrir(x.vehicule));
-    if (enCours(x)) c.classList.add("encours");
-    box.append(c);
+  let haut = [], etiquette = "";
+  if (auj) {
+    haut = r.rdv.filter(enCours);
+    if (haut.length) etiquette = "encours";
+    else {
+      const proch = r.rdv.filter(x => x.heure > h);
+      haut = proch.length ? [proch[0]] : [r.rdv.slice().sort((a, b) => Math.abs(minutes(a.fin || a.heure) - hm) - Math.abs(minutes(b.fin || b.heure) - hm))[0]];
+      etiquette = proch.length ? "proch" : "dernier";
+    }
+  } else { haut = [r.rdv[0]]; etiquette = "premier"; }
+  $("sMaint").querySelector("h2").textContent = auj ? (etiquette === "encours" ? "En ce moment" : etiquette === "proch" ? "Prochain rendez-vous" : "Dernier rendez-vous du jour") : "Premier rendez-vous du jour";
+  haut.forEach(x => {
+    const c = carteRdv(x);
+    if (etiquette === "encours") { c.classList.add("encours"); etiq(c, "EN COURS · jusqu'à " + (x.fin || "?"), ""); }
+    else if (etiquette === "proch") etiq(c, "PROCHAIN · dans " + dans(minutes(x.heure) - hm), "proch");
+    mb.append(c);
   });
-  if (!auj) { $("sMaint").hidden = true; return; }
-  const maint = r.rdv.filter(enCours), proch = r.rdv.filter(x => x.heure > h).slice(0, maint.length ? 1 : 2);
-  maint.forEach(x => { const c = carteAuto(x.vehicule, x.heure, x.travaux, () => ouvrir(x.vehicule)); c.classList.add("encours"); etiq(c, "EN COURS · jusqu'à " + (x.fin || "?"), ""); mb.append(c); });
-  proch.forEach(x => { const c = carteAuto(x.vehicule, x.heure, x.travaux, () => ouvrir(x.vehicule)); etiq(c, "PROCHAIN", "proch"); mb.append(c); });
-  $("sMaint").hidden = !mb.children.length;
+  const autres = r.rdv.filter(x => haut.indexOf(x) < 0);
+  autres.forEach(x => box.append(carteRdv(x)));
+  $("sMaint").hidden = false;
+  $("hAutres").hidden = !autres.length;
+}
+function dans(m) { return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : ""); }
+function carteRdv(x) {
+  const c = carteAuto(x.vehicule, x.heure, x.travaux, () => AGENDA ? ouvrirDossier(x) : ouvrir(x.vehicule));
+  if (AGENDA && x.dossier) etiq(c, "📘 DOSSIER PRÊT", "proch");
+  return c;
 }
 function etiq(carte, txt, cls) { carte.querySelector(".t").prepend(el("span", "etiq " + cls, txt), document.createElement("br")); }
 setInterval(() => { if (!$("vListe").hidden) dessinerJour(); }, 60000);
@@ -367,6 +487,158 @@ $("fNouv").onsubmit = async ev => {
     ouvrir(null, r.client);
   } catch (e) { msg($("mNouv"), erreur(e).replace(/^CODE:/, ""), "err"); }
   $("bNouv").disabled = false;
+};
+
+/* ===== Dossier de la job : recherche faite d'avance (procédure, couples, liquides, problèmes connus, liens) ===== */
+let DOS = null, DOSX = null, LANGUE = (S.langue === "en" ? "en" : "fr");
+const TXT = {
+  fr: { resume: "Résumé", travaux: "Travaux prévus", procedure: "Procédure suggérée", couples: "Couples de serrage", liquides: "Huile, liquides et capacités",
+    huile: "Au garage, la dernière fois", pieces_outils: "Pièces et outils", attention: "Attention", problemes_connus: "Problèmes connus sur ce modèle",
+    entretien_du: "Entretien préventif à proposer", historique: "Historique du véhicule chez nous", memoire: "Mémoire du garage (même modèle)",
+    notes: "Notes des mécanos", liens: "Vidéos, forums et sources", fiab: "Valeurs tirées du web : vérifie avant de serrer.", vide: "La recherche n'est pas encore faite pour cette job. Tu peux quand même poser une question à Claude plus bas.",
+    charge: "Chargement du dossier…", genere: "Recherche faite le " },
+  en: { resume: "Summary", travaux: "Scheduled work", procedure: "Suggested procedure", couples: "Torque specs", liquides: "Oil, fluids and capacities",
+    huile: "Last time at our shop", pieces_outils: "Parts and tools", attention: "Watch out", problemes_connus: "Known issues on this model",
+    entretien_du: "Preventive maintenance to suggest", historique: "Vehicle history with us", memoire: "Shop memory (same model)",
+    notes: "Technician notes", liens: "Videos, forums and sources", fiab: "Values found online: double-check before torquing.", vide: "Research not done yet for this job. You can still ask Claude below.",
+    charge: "Loading…", genere: "Researched on " }
+};
+function ouvrirDossier(x0) {
+  const x = Object.assign({}, x0, { dossier: x0.dossier || ("v" + x0.vehicule.id + "_" + JOUR) });   // sans recherche : on peut quand même discuter
+  DOSX = x; DOS = null; vue("vDossier");
+  $("dTitre").textContent = x.vehicule.titre; $("dSous").textContent = [x.vehicule.client, x.heure + (x.fin ? "–" + x.fin : "")].filter(Boolean).join(" · ");
+  $("dCorps").replaceChildren(); $("qFil").replaceChildren(); msg($("mNote"), ""); msg($("mQuestion"), ""); $("nTexte").value = ""; $("qTexte").value = ""; majLangue(); majDirect();
+  msg($("dMsg"), TXT[LANGUE].charge);
+  serveur("fiche_dossier", { cle_dossier: x.dossier }).then(d => {
+    if (DOSX !== x) return;
+    if (!d || !d.trouve) { DOS = { discussion: [], vehicule: {} }; dessinerFil(); return msg($("dMsg"), TXT[LANGUE].vide, "warn"); }
+    DOS = d; msg($("dMsg"), ""); dessinerDossier(); majDirect();
+  }).catch(e => msg($("dMsg"), erreur(e).replace(/^CODE:/, ""), "err"));
+}
+function majLangue() { document.documentElement.lang = LANGUE === "en" ? "en" : "fr-CA"; $("dOuvrir").textContent = LANGUE === "en" ? "Show all" : "Tout afficher"; $("dMasquer").textContent = LANGUE === "en" ? "Hide all" : "Tout masquer"; $("hChat").textContent = LANGUE === "en" ? "💬 Ask Claude" : "💬 Demander à Claude"; $("lgFr").classList.toggle("on", LANGUE === "fr"); $("lgEn").classList.toggle("on", LANGUE === "en"); $("hNote").textContent = LANGUE === "en" ? "Note for next time" : "Note pour la prochaine fois"; }
+$("lgFr").onclick = () => { LANGUE = "fr"; S.langue = "fr"; garder(); majLangue(); dessinerDossier(); majDirect(); };
+$("lgEn").onclick = () => { LANGUE = "en"; S.langue = "en"; garder(); majLangue(); dessinerDossier(); majDirect(); };
+$("dRetour").onclick = () => vue("vListe");
+$("dOuvrir").onclick = () => toutes(true); $("dMasquer").onclick = () => toutes(false);
+$("dFiche").onclick = () => { if (DOSX) ouvrir(DOSX.vehicule); };
+const txt = v => String(v == null ? "" : v);
+/* Chaque recommandation est une boîte qu'on peut masquer ; on se souvient de ce que le mécano a masqué */
+function sect(box, titre, enfant, cle) {
+  if (!enfant) return;
+  const L = TXT[LANGUE]; cle = cle || Object.keys(L).find(k => L[k] === titre) || titre;
+  const d = el("details", cle === "attention" ? "alerte" : ""); d.dataset.cle = cle;
+  d.open = !(S.masques || {})[cle];
+  const sm = el("summary", "", titre); d.append(sm, enfant);
+  d.addEventListener("toggle", () => { S.masques = S.masques || {}; if (d.open) delete S.masques[cle]; else S.masques[cle] = 1; garder(); });
+  box.append(d);
+}
+function toutes(ouvrir) { document.querySelectorAll("#dCorps details").forEach(d => d.open = ouvrir); }
+function liste(items, ordonnee, rendu) {
+  if (!Array.isArray(items) || !items.length) return null;
+  const l = el(ordonnee ? "ol" : "ul");
+  items.forEach(i => { const li = el("li"); rendu ? rendu(li, i) : li.textContent = txt(i); l.append(li); });
+  return l;
+}
+function tableau(rows) {
+  if (!rows.length) return null;
+  const t = el("table"); rows.forEach(r => { const tr = el("tr"); r.forEach(c => { const td = el("td"); if (c instanceof Node) td.append(c); else td.textContent = txt(c); tr.append(td); }); t.append(tr); }); return t;
+}
+function dessinerDossier() {
+  const d = DOS, box = $("dCorps"); box.replaceChildren();
+  if (!d) return;
+  const L = TXT[LANGUE], c = d[LANGUE] || d.fr || {};
+  if (d.genere_le) box.append(el("div", "muted small", L.genere + txt(d.genere_le).replace("T", " ").slice(0, 16)));
+  if (c.resume) sect(box, L.resume, el("p", "", c.resume));
+  sect(box, L.attention, liste(c.attention));
+  sect(box, L.travaux, liste(d.travaux, false, (li, t) => { li.append(el("b", "", txt(t.nom))); if (t.heures) li.append(document.createTextNode(" · " + t.heures + " h")); }));
+  sect(box, L.procedure, liste(c.procedure, true, (li, p) => { if (typeof p === "string") li.textContent = p; else { li.append(el("b", "", txt(p.titre))); if (p.detail) li.append(el("span", "", txt(p.detail))); } }));
+  const cpl = (c.couples || []).map(x => { const v = el("div"); v.append(el("span", "val", txt(x.valeur))); if (x.note) v.append(el("span", "src", txt(x.note))); if (x.source) v.append(el("span", "src", "↳ " + txt(x.source))); return [txt(x.piece), v]; });
+  if (cpl.length) { const w = el("div"); w.append(tableau(cpl), el("div", "muted small", "⚠ " + L.fiab)); sect(box, L.couples, w); }
+  const hg = d.huile_garage;
+  const liq = (c.liquides || []).map(x => { const v = el("div"); v.append(el("span", "val", [x.spec, x.quantite].filter(Boolean).map(txt).join(" · "))); if (x.note) v.append(el("span", "src", txt(x.note))); return [txt(x.quoi), v]; });
+  if (hg && hg.huile) liq.unshift([L.huile + " (" + txt(hg.date) + ")", txt(hg.huile.nom) + " · " + txt(hg.huile.litres) + " L" + (hg.filtre ? " · " + txt(hg.filtre.code) : "")]);
+  sect(box, L.liquides, tableau(liq));
+  sect(box, L.pieces_outils, liste(c.pieces_outils));
+  sect(box, L.problemes_connus, liste(c.problemes_connus, false, (li, p) => { if (typeof p === "string") li.textContent = p; else { li.append(el("b", "", txt(p.titre))); if (p.detail) li.append(el("span", "", txt(p.detail))); } }));
+  sect(box, L.entretien_du, liste(c.entretien_du));
+  sect(box, L.historique, liste(d.historique, false, (li, h) => { li.append(el("b", "", txt(h.date) + (h.facture ? " · #" + h.facture : ""))); li.append(el("span", "", (h.travaux || []).map(txt).join(" · "))); }));
+  const mem = (d.memoire_garage || []).concat([]);
+  sect(box, L.memoire, liste(mem, false, (li, m) => { li.className = "note"; li.append(el("small", "", [m.date, m.par, [m.annee, m.marque, m.modele].filter(Boolean).join(" ")].filter(Boolean).join(" · ")), el("span", "", txt(m.texte))); }));
+  sect(box, L.notes, liste(d.notes, false, (li, m) => { li.className = "note"; li.append(el("small", "", txt(m.date) + " · " + txt(m.par)), el("span", "", txt(m.texte))); }));
+  const lk = (d.liens || []).filter(l => /^https:\/\//.test(txt(l.url)));
+  const ordre = { mitchell: 0, oem: 1, tsb: 2, youtube: 3, forum: 4 };
+  lk.sort((a, b) => (ordre[a.type] ?? 9) - (ordre[b.type] ?? 9));
+  if (lk.length) {
+    const w = el("div", "liens liste");
+    lk.forEach(l => { const a = el("a"); a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.append(el("span", "ty " + (l.type === "mitchell" ? "mitchell" : ""), { mitchell: "MITCHELL", oem: "FABRICANT", tsb: "TSB", youtube: "YOUTUBE", forum: "FORUM" }[l.type] || "LIEN"));
+      a.append(document.createTextNode(txt(l.titre) + (l.langue ? " (" + txt(l.langue).toUpperCase() + ")" : ""))); w.append(a); });
+    sect(box, L.liens, w);
+  }
+  if (d.sources_note) box.append(el("p", "muted small", txt(d.sources_note)));
+  dessinerFil();
+}
+/* ===== Discussion avec Claude ===== */
+function dessinerFil() {
+  const f = $("qFil"); f.replaceChildren();
+  const disc = (DOS && DOS.discussion) || [];
+  const rep = new Set(disc.filter(m => m.de === "claude").map(m => m.repond_a));
+  disc.forEach(m => {
+    const b = el("div", "bulle " + (m.de === "claude" ? "claude" : "meca"));
+    b.append(el("small", "", (m.de === "claude" ? "Claude" : txt(m.par)) + " · " + txt(m.date)));
+    b.append(document.createTextNode(m.de === "claude" && LANGUE === "en" && m.texte_en ? txt(m.texte_en) : txt(m.texte)));
+    (m.liens || []).filter(l => /^https:\/\//.test(txt(l.url))).forEach(l => { const a = el("a", "", "↗ " + txt(l.titre)); a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer"; b.append(a); });
+    f.append(b);
+    if (m.de !== "claude" && !rep.has(m.id)) f.append(el("div", "bulle attente", LANGUE === "en" ? "Claude is researching… the answer will show up here." : "Claude cherche… la réponse va s'afficher ici."));
+  });
+  planifierRafraichir();
+}
+let QMINU = null;
+function planifierRafraichir() {
+  clearTimeout(QMINU);
+  const disc = (DOS && DOS.discussion) || [], rep = new Set(disc.filter(m => m.de === "claude").map(m => m.repond_a));
+  if (!disc.some(m => m.de !== "claude" && !rep.has(m.id))) return;
+  const x = DOSX;
+  QMINU = setTimeout(() => {
+    if ($("vDossier").hidden || DOSX !== x) return;
+    serveur("fiche_dossier", { cle_dossier: x.dossier }).then(d => { if (DOSX === x && d && d.trouve) { DOS = d; dessinerDossier(); } else planifierRafraichir(); }).catch(planifierRafraichir);
+  }, 60000);
+}
+function majDirect() {
+  const v = (DOS && DOS.vehicule) || {}, q = $("qTexte").value.trim();
+  const veh = [v.annee, v.marque, v.modele].filter(Boolean).join(" ") || (DOSX && DOSX.vehicule && DOSX.vehicule.titre) || "";
+  const trav = ((DOS && DOS.travaux) || []).map(t => txt(t.nom || t)).filter(Boolean).slice(0, 6).join(" ; ");
+  const en = LANGUE === "en";
+  const ctx = (en ? "I'm an experienced auto technician. Vehicle: " : "Je suis mécanicien d'expérience. Véhicule : ") + veh +
+    (v.moteur ? (en ? ", engine " : ", moteur ") + v.moteur : "") + (v.niv ? ", NIV/VIN " + v.niv : "") + (v.km ? ", " + v.km + " km" : "") + "." +
+    (trav ? (en ? " Job: " : " Travaux : ") + trav + "." : "") +
+    (en ? " Give exact torque specs, fluids and capacities, procedure and pitfalls, with your sources. Question: " : " Donne les couples de serrage exacts, liquides et capacités, la procédure et les pièges, avec tes sources. Question : ") + (q || "");
+  $("qDirect").href = "https://claude.ai/new?q=" + encodeURIComponent(ctx.slice(0, 1800));
+  $("qDirect").textContent = en ? "⚡ Instant answer in the Claude app" : "⚡ Réponse tout de suite dans l'app Claude";
+}
+$("qTexte").oninput = majDirect;
+$("fQuestion").onsubmit = async ev => {
+  ev.preventDefault();
+  const t = $("qTexte").value.trim();
+  if (t.length < 3 || !DOSX) return msg($("mQuestion"), LANGUE === "en" ? "Type your question." : "Écris ta question.", "err");
+  $("bQuestion").disabled = true; msg($("mQuestion"), "Envoi…");
+  try {
+    const r = await serveur("fiche_question", { cle_dossier: DOSX.dossier, texte: t, langue: LANGUE, vehicule: DOSX.vehicule && DOSX.vehicule.titre });
+    if (DOS) DOS.discussion = r.discussion; $("qTexte").value = ""; majDirect();
+    msg($("mQuestion"), LANGUE === "en" ? "✓ Sent. Claude will answer here." : "✓ Question envoyée. Claude va répondre ici.", "ok"); dessinerFil();
+  } catch (e) { msg($("mQuestion"), erreur(e).replace(/^CODE:/, ""), "err"); }
+  $("bQuestion").disabled = false;
+};
+$("fNote").onsubmit = async ev => {
+  ev.preventDefault();
+  const t = $("nTexte").value.trim();
+  if (t.length < 3 || !DOSX) return msg($("mNote"), "Écris ta note.", "err");
+  $("bNote").disabled = true; msg($("mNote"), "Envoi…");
+  try {
+    const r = await serveur("fiche_note", { cle_dossier: DOSX.dossier, texte: t });
+    if (DOS) DOS.notes = r.notes; $("nTexte").value = ""; msg($("mNote"), "✓ Note gardée. Elle servira pour ce modèle la prochaine fois.", "ok"); dessinerDossier();
+  } catch (e) { msg($("mNote"), erreur(e).replace(/^CODE:/, ""), "err"); }
+  $("bNote").disabled = false;
 };
 
 /* ===== Fiche ===== */
@@ -445,7 +717,7 @@ function trouve(txt) {
   if (v.length !== 17) return false;
   $("fNiv").value = v; majCtl(); fermerScan(); if (navigator.vibrate) navigator.vibrate(80); return true;
 }
-function fermerScan() { $("scan").hidden = true; try { LECTEUR && LECTEUR.reset(); } catch (e) {} }
+function fermerScan() { $("scan").hidden = true; $("sPhotoBox").hidden = true; $("sPhoto").hidden = false; PHOTO = null; try { LECTEUR && LECTEUR.reset(); } catch (e) {} }
 $("bScan").onclick = async () => {
   const r = lecteur();
   if (!r) return msg($("mFiche"), "Le lecteur ne s'est pas chargé. Tape le NIV à la main.", "err");
@@ -458,14 +730,60 @@ $("bScan").onclick = async () => {
 };
 $("sFermer").onclick = fermerScan;
 $("sPhoto").onclick = () => $("sFichier").click();
+let PHOTO = null;
+function nivDe(txt) {
+  const brut = String(txt || "").toUpperCase(), m = brut.replace(/[^A-Z0-9]/g, " ").match(/[A-Z0-9]{17,18}/g) || [];
+  return m.map(nettoieNiv).find(x => x.length === 17) || "";
+}
 $("sFichier").onchange = async () => {
-  const f = $("sFichier").files[0]; if (!f) return;
-  $("sTxt").textContent = "Lecture de la photo…";
+  const f = $("sFichier").files[0]; $("sFichier").value = ""; if (!f) return;
+  try { LECTEUR && LECTEUR.reset(); } catch (e) {}
   const url = URL.createObjectURL(f);
-  try { const res = await lecteur().decodeFromImageUrl(url); if (!trouve(res.getText())) $("sTxt").textContent = "Ce code n'est pas un NIV. Essaie l'autre code-barres."; }
-  catch (e) { $("sTxt").textContent = "Aucun code-barres trouvé sur la photo. Approche-toi, évite le reflet, ou tape le NIV."; }
-  finally { URL.revokeObjectURL(url); $("sFichier").value = ""; }
+  PHOTO = { f, niv: "", erreur: "" };
+  $("sPhotoBox").hidden = false; $("sPhoto").hidden = true; $("sApercu").src = url; $("sUtiliser").hidden = true; $("sEnvoyer").disabled = false;
+  $("sEnvoyer").textContent = "📧 Envoyer la photo au bureau"; msg($("sRes"), "Décodage de la photo…");
+  $("sTxt").textContent = "Photo prise.";
+  let lu = "";
+  try { lu = (await lecteur().decodeFromImageUrl(url)).getText(); }
+  catch (e) { PHOTO.erreur = /NotFound|No MultiFormat|not found/i.test(String(e && (e.name + " " + e.message)) + String(e)) ? "Erreur de décodage : aucun code-barres trouvé sur la photo (trop loin, flou, reflet ou mauvais angle). Reprends la photo plus près, ou envoie-la au bureau." : "Erreur de décodage : " + String((e && (e.message || e.name)) || e).slice(0, 120); }
+  if (lu) {
+    const v = nivDe(lu);
+    if (!v) PHOTO.erreur = "Code lu (« " + lu.slice(0, 30) + " »), mais ce n'est pas un NIV. Essaie l'autre code-barres.";
+    else if (/[IOQ]/.test(v)) PHOTO.erreur = "Lu « " + v + " », mais un NIV n'a pas de I, O ni Q.";
+    else { PHOTO.niv = v; if (!vinOk(v)) PHOTO.erreur = "Lu « " + v + " », mais le chiffre de contrôle est faux : vérifie avant de l'utiliser."; }
+  }
+  if (PHOTO.niv && !PHOTO.erreur) { msg($("sRes"), "✓ NIV lu : " + PHOTO.niv, "ok"); $("sUtiliser").hidden = false; $("sEnvoyer").textContent = "📧 Envoyer aussi la photo au bureau"; }
+  else { msg($("sRes"), "✗ " + PHOTO.erreur, "err"); $("sUtiliser").hidden = !PHOTO.niv; }
 };
+$("sUtiliser").onclick = () => { if (PHOTO && PHOTO.niv) { $("fNiv").value = PHOTO.niv; majCtl(); if (navigator.vibrate) navigator.vibrate(80); fermerScan(); } };
+$("sReprendre").onclick = () => $("sFichier").click();
+$("sEnvoyer").onclick = async () => {
+  if (!PHOTO) return;
+  $("sEnvoyer").disabled = true; msg($("sRes"), "Envoi de la photo au bureau…");
+  try { await envoyerPhoto(PHOTO.f, PHOTO.niv, PHOTO.erreur); msg($("sRes"), "📧 Photo envoyée au bureau" + (PHOTO.niv ? " (avec le NIV lu)." : ".") + " Tu peux fermer.", "ok"); $("sEnvoyer").textContent = "✓ Envoyée"; }
+  catch (e) { msg($("sRes"), "Photo non envoyée : " + erreur(e).replace(/^CODE:/, ""), "err"); $("sEnvoyer").disabled = false; }
+};
+/* Photo réduite (1600 px max, JPEG) pour limiter l'espace dans la boîte courriel */
+function reduire(f) {
+  return new Promise((ok, non) => {
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      let q = 0.72, d = c.toDataURL("image/jpeg", q);
+      while (d.length > 420000 && q > 0.35) { q -= 0.1; d = c.toDataURL("image/jpeg", q); }
+      ok(d.split(",")[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); non(new Error("photo illisible")); };
+    img.src = u;
+  });
+}
+async function envoyerPhoto(f, niv_lu, raison) {
+  const image = await reduire(f), v = CHOIX && CHOIX.v, c = CHOIX && CHOIX.client;
+  return serveur("fiche_photo", { image, niv_lu: niv_lu || "", raison: raison || "", vehicule_id: v ? v.id : 0,
+    vehicule: v ? v.titre + (v.client ? " · " + v.client : "") + (v.plaque ? " · plaque " + v.plaque : "") : "Nouveau véhicule" + (c ? " pour " + c.nom : "") });
+}
 
 /* ===== Départ ===== */
 function demarrer() { $("quiNom").textContent = S.par || ""; vue("vListe"); chargerJour(); }
