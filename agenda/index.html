@@ -528,7 +528,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && S.
 const ETAPES = [["Prévu", "Planned", "🗓"], ["Arrivé", "Arrived", "🚗"], ["Diagnostic", "Diagnosis", "🔍"], ["En cours", "In progress", "🔧"], ["Essai routier", "Road test", "🛣"], ["Prêt", "Ready", "✅"]];
 let DECAL = 0;   // écart d'horloge avec le serveur (le chrono est le même sur toutes les tablettes)
 const cleDe = x => x.cle || ("v" + x.vehicule.id + "_" + (RDVJ ? RDVJ.jour : JOUR));
-const suiviDe = x => { const s = (RDVJ && RDVJ.suivi || {})[cleDe(x)] || {}; return { etape: +s.etape || 0, cumul: +s.cumul || 0, debut: +s.debut || 0, coches: s.coches || {}, journal: s.journal || [] }; };
+const suiviDe = x => { const s = (RDVJ && RDVJ.suivi || {})[cleDe(x)] || {}; return { etape: +s.etape || 0, cumul: +s.cumul || 0, debut: +s.debut || 0, coches: s.coches || {}, journal: s.journal || [], km: +s.km || 0, ferme: s.ferme || null }; };
 const ecoule = s => s.cumul + (s.debut ? Math.max(0, Date.now() + DECAL - s.debut) : 0);
 const hPrevues = x => { const h = ((x.bon || {}).travaux || []).reduce((t, l) => t + (+l.heures || 0), 0); return h || Math.max(0, (minutes(x.fin) - minutes(x.heure)) / 60); };
 const idsBon = x => { const b = x.bon || {}; return (b.travaux || []).map((t, i) => "t" + i).concat((b.pieces || []).map((p, i) => "p" + i + "_" + (p.code || ""))); };
@@ -611,7 +611,7 @@ function dessinerCockpit() {
   ETAPES.forEach((e, i) => {
     const b = el("button", i === s.etape ? "on" : i < s.etape ? "fait" : ""); b.type = "button";
     b.append(el("em", "", i < s.etape ? "✓" : e[2]), document.createTextNode(e[en ? 1 : 0]));
-    b.onclick = () => majSuivi(x, { etape: i });
+    b.onclick = () => i === ETAPES.length - 1 && s.etape !== i ? ouvrirFermer() : majSuivi(x, { etape: i });
     st.append(b);
   });
   box.append(st);
@@ -670,7 +670,40 @@ function dessinerOutils(x) {
   box.replaceChildren(); box.classList.add("outils", "dos");
   const v = x.vehicule || {}, k = cleDe(x), st = OUT[k] || (OUT[k] = { odo: "", inter: "", autre: "", mode: "", texte: "", etat: "r", voit: true, imgs: [] });
   const bF = el("button", "big", T("🪪 Fiche du véhicule : scanner le NIV, km, plaque, pneus", "🪪 Vehicle file: scan VIN, mileage, plate, tires")); bF.type = "button"; bF.onclick = () => ouvrir(v);
-  box.append(bF);
+  /* Fermer la job : km obligatoire ; le bon à jour part par courriel au bureau */
+  const sv = suiviDe(x), fer = el("details"); fer.id = "dFermer"; fer.open = !!st.fermer || sv.etape === 5;
+  fer.append(el("summary", "", T("✅ Fermer la job", "✅ Close the job")));
+  const ff = el("div", "form"), mF = el("div", "msg"); mF.hidden = true;
+  if (sv.etape === 5 && sv.ferme) {
+    ff.append(el("div", "msg ok", T("✅ Job fermée par ", "✅ Job closed by ") + (sv.ferme.qui || "") + " · " + new Date(sv.ferme.t).toLocaleTimeString(LOC(), { hour: "2-digit", minute: "2-digit" }) + " · km " + nf.format(sv.km || 0) + T(". Le bon à jour est parti au bureau.", ". The updated work order was sent to the office.")));
+  } else {
+    const kF = el("input"); kF.type = "text"; kF.inputMode = "numeric"; kF.id = "kmFermer"; kF.value = st.kmF || st.odo || "";
+    kF.placeholder = T("Km au tableau de bord (obligatoire)", "Dashboard mileage (required)") + (v.km ? T(" · dernier : ", " · last: ") + nf.format(v.km) : "");
+    kF.setAttribute("aria-label", T("Km au tableau de bord", "Dashboard mileage")); kF.oninput = () => st.kmF = kF.value;
+    const nF = el("textarea"); nF.rows = 2; nF.maxLength = 1500; nF.value = st.noteF || ""; nF.oninput = () => st.noteF = nF.value;
+    nF.placeholder = T("Note de fin (optionnel) : ce qui reste, une pièce à commander, un conseil au client…", "Closing note (optional): what's left, a part to order, advice for the customer…");
+    const bFer = el("button", "primary big", T("✅ Confirmer le km et fermer la job", "✅ Confirm mileage and close the job")); bFer.type = "button";
+    let confF = {};
+    bFer.onclick = async () => {
+      const km = Math.round(Number(String(kF.value).replace(/\D/g, ""))) || 0;
+      if (!km) { msg(mF, T("Entre le km au tableau de bord pour fermer la job.", "Enter the dashboard mileage to close the job."), "err"); kF.focus(); return; }
+      bFer.disabled = true; msg(mF, T("Fermeture… km envoyé à GEM-CAR, bon envoyé au bureau.", "Closing… mileage to GEM-CAR, work order to the office."));
+      try {
+        const r = await serveur("fiche_fermer", Object.assign({ cle: k, km, note: nF.value.trim() }, confF));
+        RDVJ.suivi = RDVJ.suivi || {}; RDVJ.suivi[k] = r.suivi; v.km = km; st.fermer = false; st.kmF = ""; st.noteF = "";
+        dessinerCockpit(); dessinerOutils(x); if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+      } catch (e) {
+        const m = erreur(e), c = m.match(/^CONFIRMER:(\w+):([\s\S]*)$/);
+        if (c) { confF[c[1]] = true; msg(mF, c[2], "warn"); bFer.textContent = T("Oui, ce km est bon : fermer la job", "Yes, mileage is right: close the job"); }
+        else msg(mF, T("Pas fermée : ", "Not closed: ") + m.replace(/^CODE:/, ""), "err");
+        bFer.disabled = false;
+      }
+    };
+    ff.append(kF, nF, bFer, mF);
+  }
+  fer.append(ff);
+  fer.addEventListener("toggle", () => { st.fermer = fer.open; });
+  box.append(bF, fer);
   /* Collant d'huile */
   const col = el("div", "form"), ligne = el("div", "rang");
   const odo = el("input"); odo.type = "text"; odo.inputMode = "numeric"; odo.placeholder = T("Odomètre actuel", "Current odometer (km)") + (v.km ? T(" (dernier : ", " (last: ") + nf.format(v.km) + ")" : ""); odo.value = st.odo; odo.setAttribute("aria-label", "Odomètre actuel");
@@ -750,6 +783,10 @@ function dessinerOutils(x) {
   dem.append(modes, f, mD);
   const dD = el("details"); dD.open = true; dD.append(el("summary", "", T("📷 Photo pour le client · 🧾 Estimé", "📷 Customer photo · 🧾 Estimate")), dem); box.append(dD);
   peindre(); if (st.mode) { const m = st.mode; st.mode = ""; ouvreMode(m); }
+}
+function ouvrirFermer() {
+  const d = $("dFermer"); if (!d) return; d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" });
+  const k = $("kmFermer"); if (k) setTimeout(() => k.focus(), 350);
 }
 /* Chrono vivant : chaque seconde, sans redessiner la fiche */
 setInterval(() => {
