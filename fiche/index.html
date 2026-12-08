@@ -64,6 +64,12 @@ button:disabled{opacity:.55}
 .auto .h{grid-row:1/3;font:500 .95rem var(--f-mono);color:var(--gold);align-self:center}
 .auto .t{font-weight:700;font-size:1.15rem}
 .auto .s{color:var(--muted);font-size:.92rem;font-weight:400}
+.auto.encours{border:2px solid var(--gold);background:#1f1a10}
+.auto.encours .h{color:var(--gold-hi)}
+.etiq{display:inline-block;font:700 .72rem var(--f-mono);letter-spacing:.06em;padding:2px 7px;border-radius:6px;background:var(--gold);color:#141210;margin-right:6px}
+.etiq.proch{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.sms{display:flex;align-items:center;gap:10px;font-size:1rem}
+.sms input{width:28px;height:28px;min-height:0;accent-color:var(--gold)}
 .manque{color:var(--warn);font-weight:600}
 .msg{border-radius:10px;padding:10px 12px;font-size:.95rem;background:var(--soft);border:1px solid var(--line)}
 .msg.err{border-color:var(--err);color:var(--err);background:transparent}
@@ -108,6 +114,10 @@ td:first-child{color:var(--muted);width:38%}
 
   <!-- Liste : RDV du jour + recherche par cellulaire -->
   <div id="vListe" hidden style="display:grid;gap:14px">
+    <section id="sMaint" hidden>
+      <h2>En ce moment</h2>
+      <div id="lMaint" class="liste"></div>
+    </section>
     <section>
       <div class="jours"><button type="button" id="jPrec" aria-label="Jour précédent">‹</button><b id="jTxt"></b><button type="button" id="jSuiv" aria-label="Jour suivant">›</button></div>
       <div id="lRdv" class="liste"></div>
@@ -121,6 +131,15 @@ td:first-child{color:var(--muted);width:38%}
       </form>
       <div id="lTel" class="liste"></div>
       <div id="mTel" class="msg" hidden></div>
+      <button type="button" id="bNouvCli" class="big">+ Nouveau client</button>
+      <form id="fNouv" style="display:grid;gap:10px" hidden novalidate>
+        <h2>Nouveau client</h2>
+        <label>Nom complet<input id="nNom" autocomplete="off" autocapitalize="words" placeholder="Prénom Nom"></label>
+        <label>Cellulaire<input id="nTel" type="tel" inputmode="tel" autocomplete="off" placeholder="819 555-1234"></label>
+        <label class="sms"><input id="nSms" type="checkbox" checked> Textos (SMS) : oui</label>
+        <div id="mNouv" class="msg" hidden></div>
+        <button class="primary big" id="bNouv">Créer le client et ajouter son véhicule</button>
+      </form>
     </section>
   </div>
 
@@ -151,6 +170,7 @@ td:first-child{color:var(--muted);width:38%}
       <button type="button" id="bConfirmer" class="big" hidden>Oui, envoyer quand même</button>
       <button class="primary big" id="bEnvoyer">Envoyer à GEM-CAR</button>
     </form>
+    <button type="button" id="bAutreVeh" class="big" hidden>+ Autre véhicule pour ce client</button>
   </section>
 
   <!-- Résultat -->
@@ -181,7 +201,7 @@ const $ = id => document.getElementById(id);
 const CLE = "fiche-eclair";
 let S = {}; try { S = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) {}
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} };
-let JOUR = isoLocal(new Date()), CHOIX = null, DERNIER = null, CONF = {};
+let JOUR = isoLocal(new Date()), CHOIX = null, DERNIER = null, CONF = {}, RDVJ = null;
 
 function isoLocal(d) { const z = new Date(d); z.setMinutes(z.getMinutes() - z.getTimezoneOffset()); return z.toISOString().slice(0, 10); }
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -249,9 +269,30 @@ async function chargerJour() {
     const r = await serveur("fiche_jour", { jour: JOUR });
     if (r.jour !== JOUR) return;
     msg($("mRdv"), r.rdv.length ? "" : "Aucun rendez-vous ce jour-là.");
-    r.rdv.forEach(x => box.append(carteAuto(x.vehicule, x.heure, x.travaux, () => ouvrir(x.vehicule))));
+    RDVJ = r; dessinerJour();
   } catch (e) { msg($("mRdv"), erreur(e).replace(/^CODE:/, ""), "err"); }
 }
+function hhmm() { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+/* « En ce moment » : les autos dont le bloc couvre l'heure actuelle, puis le prochain RDV (aujourd'hui seulement) */
+function dessinerJour() {
+  const r = RDVJ, box = $("lRdv"), mb = $("lMaint"); box.replaceChildren(); mb.replaceChildren();
+  if (!r || r.jour !== JOUR) { $("sMaint").hidden = true; return; }
+  const auj = JOUR === isoLocal(new Date()), h = hhmm();
+  const enCours = x => auj && x.heure <= h && h < (x.fin || x.heure);
+  r.rdv.forEach(x => {
+    const c = carteAuto(x.vehicule, x.heure, x.travaux, () => ouvrir(x.vehicule));
+    if (enCours(x)) c.classList.add("encours");
+    box.append(c);
+  });
+  if (!auj) { $("sMaint").hidden = true; return; }
+  const maint = r.rdv.filter(enCours), proch = r.rdv.filter(x => x.heure > h).slice(0, maint.length ? 1 : 2);
+  maint.forEach(x => { const c = carteAuto(x.vehicule, x.heure, x.travaux, () => ouvrir(x.vehicule)); c.classList.add("encours"); etiq(c, "EN COURS · jusqu'à " + (x.fin || "?"), ""); mb.append(c); });
+  proch.forEach(x => { const c = carteAuto(x.vehicule, x.heure, x.travaux, () => ouvrir(x.vehicule)); etiq(c, "PROCHAIN", "proch"); mb.append(c); });
+  $("sMaint").hidden = !mb.children.length;
+}
+function etiq(carte, txt, cls) { carte.querySelector(".t").prepend(el("span", "etiq " + cls, txt), document.createElement("br")); }
+setInterval(() => { if (!$("vListe").hidden) dessinerJour(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.code && !$("vListe").hidden && JOUR === isoLocal(new Date())) chargerJour(); });
 
 /* ===== Recherche par cellulaire ===== */
 $("fTel").onsubmit = async ev => {
@@ -261,7 +302,7 @@ $("fTel").onsubmit = async ev => {
   $("bTel").disabled = true; msg($("mTel"), "Recherche…");
   try {
     const r = await serveur("fiche_client", { tel });
-    if (!r.trouve) msg($("mTel"), "Aucun client avec ce cellulaire. Le bureau doit d'abord créer le client.", "warn");
+    if (!r.trouve) { msg($("mTel"), "Aucun client avec ce cellulaire. Crée-le ci-dessous.", "warn"); montrerNouv(tel); }
     else {
       msg($("mTel"), r.client.nom + " : " + (r.vehicules.length ? "choisis le véhicule." : "aucun véhicule au dossier."));
       r.vehicules.forEach(v => box.append(carteAuto(v, "", "", () => ouvrir(v))));
@@ -269,6 +310,29 @@ $("fTel").onsubmit = async ev => {
     }
   } catch (e) { msg($("mTel"), erreur(e).replace(/^CODE:/, ""), "err"); }
   $("bTel").disabled = false;
+};
+
+/* ===== Nouveau client : nom + cellulaire, textos à oui ===== */
+function telAff(t) { t = String(t || "").replace(/\D/g, "").slice(-10); return t.length === 10 ? t.slice(0, 3) + " " + t.slice(3, 6) + "-" + t.slice(6) : t; }
+function montrerNouv(tel) {
+  $("fNouv").hidden = false; $("bNouvCli").hidden = true; msg($("mNouv"), "");
+  if (tel) $("nTel").value = telAff(tel);
+  $("nNom").focus(); $("fNouv").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("bNouvCli").onclick = () => montrerNouv($("tTel").value);
+$("fNouv").onsubmit = async ev => {
+  ev.preventDefault();
+  const nom = $("nNom").value.trim().replace(/\s+/g, " "), tel = $("nTel").value.replace(/\D/g, "").slice(-10);
+  if (nom.split(" ").length < 2) return msg($("mNouv"), "Écris le prénom et le nom du client.", "err");
+  if (tel.length !== 10) return msg($("mNouv"), "Le cellulaire doit avoir 10 chiffres.", "err");
+  $("bNouv").disabled = true; msg($("mNouv"), "Création dans GEM-CAR…");
+  try {
+    const r = await serveur("fiche_client_creer", { nom, tel, sms: $("nSms").checked ? 1 : 0, par: S.par });
+    $("nNom").value = $("nTel").value = ""; $("fNouv").hidden = true; $("bNouvCli").hidden = false; msg($("mNouv"), "");
+    msg($("mTel"), r.existait ? "Ce cellulaire existait déjà : " + r.client.nom + ". Ajoute son véhicule." : "✓ Client créé : " + r.client.nom + ". Ajoute son véhicule.", "ok");
+    ouvrir(null, r.client);
+  } catch (e) { msg($("mNouv"), erreur(e).replace(/^CODE:/, ""), "err"); }
+  $("bNouv").disabled = false;
 };
 
 /* ===== Fiche ===== */
@@ -296,10 +360,12 @@ function ouvrir(v, client) {
   $("fPneus").value = v ? v.pneus : ""; $("fPneusH").value = v ? v.pneus_hiver : "";
   $("fAn").value = $("fMarque").value = $("fModele").value = "";
   $("nouveauVeh").hidden = !!v;
+  $("bAutreVeh").hidden = !(v && v.client_id);
   $("fKm").placeholder = v && v.km ? "avant : " + nf.format(v.km) : "";
   msg($("mFiche"), ""); $("bConfirmer").hidden = true; majCtl(); vue("vFiche");
 }
 $("retour").onclick = () => vue("vListe");
+$("bAutreVeh").onclick = () => { const v = CHOIX && CHOIX.v; if (v && v.client_id) ouvrir(null, { id: v.client_id, nom: v.client }); };
 async function envoyer() {
   const niv = nettoieNiv($("fNiv").value);
   if (niv && niv.length !== 17) return msg($("mFiche"), "Le NIV doit avoir 17 caractères, ou laisse-le vide.", "err");
