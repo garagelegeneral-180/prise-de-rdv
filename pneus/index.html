@@ -691,6 +691,7 @@ async function dessinerRes(msg) {
    <label class="champ"><span>Note (optionnel)</span><textarea id="rNote" rows="2" placeholder="Ex. pneus sur jantes, capteurs de pression, entreposage…"></textarea></label>
    <input class="piege" id="rSite" tabindex="-1" autocomplete="off" aria-hidden="true">
    ${msg ? `<div class="msg">${esc(msg)}</div>` : ""}
+   <p class="aide" style="border-left:3px solid var(--gold-lo);padding-left:8px"><b>Annulation :</b> avisez-nous au moins 24 h à l'avance au 819 239-7671. Sinon, des frais de retour de 15 % du prix des pneus s'appliquent, car ils sont commandés pour vous.</p>
    <button class="btnor" id="rGo" type="button">Confirmer ma réservation · ${argent(c.total)}</button>
    <p class="aide">Rien à payer en ligne : vous payez au garage, ${ram ? "en ramassant vos pneus" : "après la pose"}. Le prix affiché est réservé pour vous.</p>`);
   $("rLiv").onclick = e => { const b = e.target.closest("button"); if (!b) return; garder(); R.liv = b.dataset.v; R.t = null; dessinerRes(); };
@@ -732,10 +733,10 @@ async function envoyer() {
     const r = j.data;
     if (r.ramassage) return ouvrir(`<div class="okbox"><div class="rond">✓</div><h2>Vos pneus sont réservés !</h2>
       <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br>À ramasser à partir du <b>${esc(jourLong(R.jour))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
-      <p class="aide">Nous commandons vos pneus${m.courriel ? " et vous envoyons la confirmation par courriel" : ""}. Livraison, changement ou annulation : ${TEL}.</p>${R.qte === 4 ? boiteRemise(R.p, R.jour) : ""}</div>`);
+      <p class="aide">Nous commandons vos pneus${m.courriel ? " et vous envoyons la confirmation par courriel" : ""}. Livraison ou changement : ${TEL}.</p><p class="aide" style="border-left:3px solid var(--gold-lo);padding-left:8px"><b>Annulation :</b> avisez-nous au moins 24 h à l'avance au ${TEL}. Sinon, des frais de retour de 15 % du prix des pneus s'appliquent, car ils sont commandés pour vous.</p>${R.qte === 4 ? boiteRemise(R.p, R.jour) : ""}</div>`);
     ouvrir(`<div class="okbox"><div class="rond">✓</div><h2>C'est réservé !</h2>
       <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br><b>${esc(jourLong(r.day))} à ${esc(hFr(r.t))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
-      <p class="aide">Nous commandons vos pneus. Vous recevrez la confirmation par texto${m.courriel ? " et par courriel" : ""}. Pour changer ou annuler : ${TEL}.</p>${R.qte === 4 ? boiteRemise(R.p, r.day) : ""}
+      <p class="aide">Nous commandons vos pneus. Vous recevrez la confirmation par texto${m.courriel ? " et par courriel" : ""}. Pour changer : ${TEL}.</p><p class="aide" style="border-left:3px solid var(--gold-lo);padding-left:8px"><b>Annulation :</b> avisez-nous au moins 24 h à l'avance au ${TEL}. Sinon, des frais de retour de 15 % du prix des pneus s'appliquent, car ils sont commandés pour vous.</p>${R.qte === 4 ? boiteRemise(R.p, r.day) : ""}
       <a class="btn2" style="justify-self:center" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: "Pose de pneus – Garage Le Général", dates: r.day.replace(/-/g, "") + "T" + hh(r.t).replace(":", "") + "00/" + r.day.replace(/-/g, "") + "T" + hh(r.t + (r.duree || 30)).replace(":", "") + "00", ctz: "America/Toronto", location: "180 rue Galt Ouest, Sherbrooke, QC" })}">Ajouter à mon calendrier</a></div>`);
   } catch (e) {
     const t = String(e.message || e).replace(/^.*PRIS:/, "");
