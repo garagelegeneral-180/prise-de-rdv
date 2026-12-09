@@ -21,10 +21,18 @@
   }
  },
  "Atturo|AW730 ICE": {
+  "fait": 1,
   "img": "img/atturo-aw730-ice.jpg",
+  "plus": "Offert en version pouvant recevoir des clous (16 à 22 pouces) selon la grandeur. Lamelles profilées et gomme à la silice qui reste souple par grand froid.",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://quattrotires.com/tires/aw730-ice-studdable",
+   "https://simpletire.com/brands/atturo-tires/aw730-ice",
+   "https://www.prioritytire.com/blog/atturo-aw730-ice-review"
+  ]
  },
  "Atturo|AZ810": {
   "img": "img/atturo-az810.jpg"
@@ -58,7 +66,21 @@
   ]
  },
  "BF Goodrich|ADVANTAGE CONTROL HT": {
-  "img": "img/bf-goodrich-advantage-control-ht.jpg"
+  "fait": 1,
+  "garantie": "70 000 milles (≈ 112 000 km)",
+  "img": "img/bf-goodrich-advantage-control-ht.jpg",
+  "lien": "https://www.bfgoodrichtires.com/auto/tires/bfgoodrich-advantage-control-ht",
+  "plus": "Larges canaux longitudinaux pour réduire l’aquaplanage, gomme enrichie de silice. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "740 (selon la grandeur)",
+   "utqg_adh": "B",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://simpletire.com/brands/bfgoodrich-tires/advantage-control-ht",
+   "https://www.1010tires.com/Tires/BFGoodrich/Advantage+Control+HT",
+   "https://www.bfgoodrichtires.com/auto/tires/bfgoodrich-advantage-control-ht"
+  ]
  },
  "BF Goodrich|ADVANTAGE T/A SPORT LT": {
   "img": "img/bf-goodrich-advantage-t-a-sport-lt.jpg"
@@ -81,13 +103,31 @@
   }
  },
  "BF Goodrich|G-FORCE COMP-2 A/S PLUS": {
+  "fait": 1,
+  "garantie": "45 000 milles (≈ 72 000 km); 22 500 milles à l’arrière en montage décalé",
   "img": "img/bf-goodrich-g-force-comp-2-a-s-plus.jpg",
+  "lien": "https://www.bfgoodrich.ca/en/auto/tires/g-force-comp-2-a-s-plus",
+  "plus": "Pneu quatre saisons ultra haute performance pour voitures sport et berlines performantes. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
   "sp": {
-   "dessin": "Directionnelle"
-  }
+   "dessin": "Directionnelle",
+   "tw": "400",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.pepboys.com/bfgoodrich-g-force-comp-2-a-s-plus/tires",
+   "https://www.tyrereviews.com/Tyre/BFGoodrich/g-Force-COMP-2-A~s~S-Plus.htm"
+  ]
  },
  "BF Goodrich|HD PRO T/A": {
-  "img": "img/bf-goodrich-hd-pro-t-a.jpg"
+  "fait": 1,
+  "img": "img/bf-goodrich-hd-pro-t-a.jpg",
+  "lien": "https://www.bfgoodrichtires.com/auto/tires/hd-pro-t-a",
+  "plus": "Pneu commercial pour flottes, fourgonnettes et camionnettes lourdes, surtout pour la route. Empreinte optimisée pour allonger la durée de vie. Pneu LT : pas de cote UTQG (non exigée). Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "src": [
+   "https://www.bfgoodrichtires.com/auto/tires/hd-pro-t-a",
+   "https://www.discounttire.com/buy-tires/bfgoodrich-hd-pro-t-a"
+  ]
  },
  "BF Goodrich|HD-TERRAIN T/A KT": {
   "img": "img/bf-goodrich-hd-terrain-t-a-kt.jpg"
@@ -129,7 +169,19 @@
   "img": "img/bridgestone-alenza-a-s-02.jpg"
  },
  "Bridgestone|ALENZA AS ULTRA": {
-  "img": "img/bridgestone-alenza-as-ultra.jpg"
+  "fait": 1,
+  "img": "img/bridgestone-alenza-as-ultra.jpg",
+  "plus": "Technologie QuietTrack pour réduire le bruit et gomme riche en silice. Larges rainures longitudinales pour chasser l’eau. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "800",
+   "utqg_adh": "A",
+   "utqg_temp": "A ou B (selon la grandeur)"
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/bridgestone-alenza-as-ultra",
+   "https://www.firestonecompleteautocare.com/tires/brands/bridgestone/alenzaasultra/4892"
+  ]
  },
  "Bridgestone|ALENZA PRESTIGE": {
   "fait": 1,
@@ -150,10 +202,18 @@
   "img": "img/bridgestone-alenza-sport-a-s.jpg"
  },
  "Bridgestone|BLIZZAK 6": {
+  "fait": 1,
   "img": "img/bridgestone-blizzak-6.jpg",
+  "lien": "https://tires.bridgestone.com/en-ca/tires/automotive/blizzak/6",
+  "plus": "Remplace la gamme Blizzak LM; Bridgestone annonce environ 32 % plus de durée de vie. Premier pneu d’hiver Bridgestone avec la technologie ENLITEN. Indices de vitesse V ou W selon la grandeur, de 17 à 22 pouces.",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://moderntiredealer.com/retail/article/55264196/bridgestone-launches-blizzak-6-winter-tire",
+   "https://tires.bridgestone.com/en-ca/tires/automotive/blizzak/6"
+  ]
  },
  "Bridgestone|BLIZZAK DM-V2": {
   "img": "img/bridgestone-blizzak-dm-v2.jpg",
@@ -181,10 +241,17 @@
   }
  },
  "Bridgestone|BLIZZAK LM-001 RFT": {
+  "fait": 1,
   "img": "img/bridgestone-blizzak-lm-001-rft.jpg",
+  "plus": "Pneu à roulage à plat (RFT) : permet de continuer à rouler sur une courte distance après une crevaison. Homologué montagne-flocon (3PMSF). Lamelles 3D imbriquées et rainures à largeur variable pour chasser la gadoue. Indicateurs d’usure hivernale moulés dans les rainures.",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://simpletire.com/brands/bridgestone-tires/blizzak-lm001-rft/p/190402",
+   "https://www.tirerack.com/tires/bridgestone-blizzak-lm001-rft"
+  ]
  },
  "Bridgestone|BLIZZAK LM-32": {
   "img": "img/bridgestone-blizzak-lm-32.jpg",
@@ -219,10 +286,17 @@
   }
  },
  "Bridgestone|BLIZZAK LT": {
+  "fait": 1,
   "img": "img/bridgestone-blizzak-lt.jpg",
+  "lien": "https://www.bridgestoneamericas.com/en/newsroom/press-releases/2018/bridgestone-launches-winter-tire-for-heavy-duty-pickup-trucks-an",
+  "plus": "Conçu pour les camionnettes lourdes et les VUS. 30 % plus d’arêtes de mordant que l’ancien Blizzak W965 et plus de canaux pour évacuer l’eau et la gadoue.",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://www.bridgestoneamericas.com/en/newsroom/press-releases/2018/bridgestone-launches-winter-tire-for-heavy-duty-pickup-trucks-an",
+   "https://www.discounttire.com/buy-tires/bridgestone-blizzak-lt"
+  ]
  },
  "Bridgestone|BLIZZAK W965": {
   "img": "img/bridgestone-blizzak-w965.jpg",
@@ -276,13 +350,36 @@
   "img": "img/bridgestone-dueler-h-l-alenza.jpg"
  },
  "Bridgestone|DUELER H/P SPORT AS": {
-  "img": "img/bridgestone-dueler-h-p-sport-as.jpg"
+  "fait": 1,
+  "garantie": "40 000 milles (≈ 64 000 km); 20 000 milles à l’arrière en montage décalé; sauf roulage à plat",
+  "img": "img/bridgestone-dueler-h-p-sport-as.jpg",
+  "plus": "Dessin symétrique, permutable à toutes les positions. Épaulements fermés et larges rainures pour la pluie. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "300 à 500 (selon la grandeur)",
+   "utqg_adh": "A",
+   "utqg_temp": "A ou B (selon la grandeur)"
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/bridgestone-dueler-h-p-sport-as",
+   "https://www.tyrereviews.com/Tyre/Bridgestone/Dueler-H~s~P-Sport-AS.htm"
+  ]
  },
  "Bridgestone|DUELER H/T 684 II": {
   "img": "img/bridgestone-dueler-h-t-684-ii.jpg"
  },
  "Bridgestone|DUELER H/T 685": {
-  "img": "img/bridgestone-dueler-h-t-685.jpg"
+  "fait": 1,
+  "img": "img/bridgestone-dueler-h-t-685.jpg",
+  "lien": "https://tires.bridgestone.com/en-ca/tires/automotive/dueler/ht-685",
+  "plus": "Dessin symétrique facile à permuter, quatre larges rainures contre l’aquaplanage, deux ceintures d’acier renforcées. Pneu LT : pas de cote UTQG (non exigée). Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique"
+  },
+  "src": [
+   "https://tires.bridgestone.com/en-ca/tires/automotive/dueler/ht-685",
+   "https://www.tirerack.com/tires/bridgestone-dueler-h-t-685"
+  ]
  },
  "Bridgestone|DURAVIS M700 HD": {
   "img": "img/bridgestone-duravis-m700-hd.jpg"
@@ -345,7 +442,13 @@
   ]
  },
  "Bridgestone|TURANZA EL400-02": {
-  "img": "img/bridgestone-turanza-el400-02.jpg"
+  "fait": 1,
+  "img": "img/bridgestone-turanza-el400-02.jpg",
+  "plus": "Technologie Long Link Carbon pour résister à l’usure et à l’arrachement; certaines grandeurs ont la technologie UNI-T pour la traction sur le mouillé. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "src": [
+   "https://kwik-fit.com/tyres/search/tread/bridgestone/bridgestone-el400-02",
+   "https://www.tirerack.com/tires/bridgestone-turanza-el400-02"
+  ]
  },
  "Bridgestone|TURANZA EL440": {
   "img": "img/bridgestone-turanza-el440.jpg"
@@ -369,10 +472,36 @@
   "img": "img/bridgestone-turanza-ls100.jpg"
  },
  "Bridgestone|TURANZA PRESTIGE": {
-  "img": "img/bridgestone-turanza-prestige.jpg"
+  "fait": 1,
+  "garantie": "110 000 km (70 000 milles)",
+  "img": "img/bridgestone-turanza-prestige.jpg",
+  "plus": "Lancé en 2025, il remplace le Turanza QuietTrack; Bridgestone annonce 44 % plus de kilométrage que ce dernier. Lamelles 3D pleine profondeur et rainures en zigzag pour la pluie. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "700",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://spec.tireweb.com/tires/396542",
+   "https://www.bridgestoneamericas.com/en/newsroom/press-releases/2025/bridgestone-debuts-turanza-prestige-touring-tire"
+  ]
  },
  "Bridgestone|TURANZA QUIET TRACK": {
-  "img": "img/bridgestone-turanza-quiet-track.jpg"
+  "fait": 1,
+  "garantie": "80 000 milles (≈ 128 000 km)",
+  "img": "img/bridgestone-turanza-quiet-track.jpg",
+  "plus": "Système QuietTrack (pistes dans les rainures, fentes d’épaulement et séquence de pas variable) pour réduire le bruit. Sculpture pleine profondeur qui garde son efficacité avec l’usure. Remplacé en 2025 par le Turanza Prestige. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "800",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.bridgestoneamericas.com/en/newsroom/press-releases/2025/bridgestone-debuts-turanza-prestige-touring-tire",
+   "https://www.firestonecompleteautocare.com/tires/brands/bridgestone/turanzaquiettrack/90/",
+   "https://www.tirerack.com/tires/bridgestone-turanza-quiettrack"
+  ]
  },
  "Bridgestone|ULTRAWEATHER": {
   "fait": 1,
@@ -385,7 +514,20 @@
   ]
  },
  "Bridgestone|WEATHERPEAK": {
-  "img": "img/bridgestone-weatherpeak.jpg"
+  "fait": 1,
+  "img": "img/bridgestone-weatherpeak.jpg",
+  "plus": "Pneu toutes conditions homologué montagne-flocon (3PMSF), donc permis l’hiver au Québec. Lamelles et larges rainures longitudinales pour la pluie et la neige.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "640 ou 700 (selon la grandeur)",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.canadiantire.ca/en/pdp/bridgestone-weatherpeak-all-weather-tire-for-passenger-cuv-5081209p.5084720.html",
+   "https://www.firestonecompleteautocare.com/tires/brands/bridgestone/weatherpeak/9663",
+   "https://www.walmart.com/ip/1933322007"
+  ]
  },
  "Continental|4X4 CONTACT": {
   "img": "img/continental-4x4-contact.jpg",
@@ -533,7 +675,21 @@
   ]
  },
  "Continental|TERRAINCONTACT H/T": {
-  "img": "img/continental-terraincontact-h-t.jpg"
+  "fait": 1,
+  "garantie": "70 000 milles (≈ 112 000 km) en grandeurs P-métriques; 60 000 milles (≈ 96 000 km) en grandeurs LT",
+  "img": "img/continental-terraincontact-h-t.jpg",
+  "lien": "https://www.continental-tires.com/ca/en/products/car/tires/terraincontact-ht/",
+  "plus": "Lamelles imbriquées pleine profondeur (technologie TractionPlus) qui gardent leur efficacité jusqu’à l’usure. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "720 à 800 (selon la grandeur)",
+   "utqg_adh": "A",
+   "utqg_temp": "A ou B (selon la grandeur)"
+  },
+  "src": [
+   "https://www.continental-tires.com/content/dam/conti-tires-cms/continental/market-content/ca/download-pdfs/brochures/terraincontact-ht-brochure-download-2018.pdf.coredownload.pdf",
+   "https://www.discounttire.com/buy-tires/continental-terrain-contact-h-t",
+   "https://www.tyrereviews.com/Tyre/Continental/TerrainContact-H~s~T.htm"
+  ]
  },
  "Continental|TRUECONTACT TOUR 54": {
   "fait": 1,
@@ -589,7 +745,17 @@
   "img": "img/cooper-cs5-grand-touring.jpg"
  },
  "Cooper|DISCOVERER HT3": {
-  "img": "img/cooper-discoverer-ht3.jpg"
+  "fait": 1,
+  "img": "img/cooper-discoverer-ht3.jpg",
+  "plus": "Quatre larges rainures contre l’aquaplanage et nervures d’épaulement continues contre l’usure inégale. Deux ceintures d’acier avec ceinture de nylon. Pneu LT : pas de cote UTQG (non exigée). Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique"
+  },
+  "src": [
+   "https://www.coopertire.co.uk/tires/discoverer-ht3",
+   "https://www.tirerack.com/tires/cooper-discoverer-ht3",
+   "https://www.tyrereviews.com/Tyre/Cooper/Discoverer-HT3.htm"
+  ]
  },
  "Cooper|DISCOVERER ROAD+TRAIL AT": {
   "fait": 1,
@@ -607,22 +773,57 @@
   ]
  },
  "Cooper|DISCOVERER RUGGED TREK": {
-  "img": "img/cooper-discoverer-rugged-trek.jpg"
+  "fait": 1,
+  "img": "img/cooper-discoverer-rugged-trek.jpg",
+  "lien": "https://www.coopertire.ca/en_CA/tires/discoverer-rugged-trek/24497.html",
+  "plus": "Semelle profonde à grands vides avec blocs d’épaulement Earth Diggers pour le hors-route. Le symbole montagne-flocon (3PMSF) n’est moulé que sur certaines grandeurs : vérifier le flanc.",
+  "sp": {
+   "tw": "600",
+   "utqg_adh": "A",
+   "utqg_temp": "B"
+  },
+  "src": [
+   "https://www.offroadxtreme.com/?p=425357",
+   "https://www.tirerack.com/tires/cooper-discoverer-rugged-trek",
+   "https://www.tyrereviews.com/Tyre/Cooper/Discoverer-Rugged-Trek.htm"
+  ]
  },
  "Cooper|DISCOVERER S/T MAXX": {
-  "img": "img/cooper-discoverer-s-t-maxx.jpg"
+  "fait": 1,
+  "img": "img/cooper-discoverer-s-t-maxx.jpg",
+  "plus": "Dessin hybride de 4 à 5 nervures conçu pour résister à l’usure inégale et limiter le bruit. Pneu LT : pas de cote UTQG publiée. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "src": [
+   "https://simpletire.com:443/brands/cooper-tires/discoverer-s-t-maxx",
+   "https://www.discounttire.com/buy-tires/cooper-discoverer-st-maxx"
+  ]
  },
  "Cooper|DISCOVERER SNOW CLAW LT": {
+  "fait": 1,
   "img": "img/cooper-discoverer-snow-claw-lt.jpg",
+  "lien": "https://www.coopertire.ca/en_CA/tires/discoverer-snow-claw/24491.html",
+  "plus": "Homologué montagne-flocon (3PMSF). Rainures Snow-Groove qui retiennent la neige pour mieux mordre dans la neige, lamelles denses pour la glace et gomme qui reste souple par grand froid.",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://tirerack.com/tires/cooper-discoverer-snow-claw",
+   "https://www.coopertire.ca/en_CA/tires/discoverer-snow-claw/24491.html",
+   "https://www.moderntiredealer.com/industry-news/consumer-tires/article/11533505/coopers-discoverer-snow-claw-is-made-for-trucks-and-suvs-2020-03-03"
+  ]
  },
  "Cooper|DISCOVERER SNOW CLAW SUV": {
+  "fait": 1,
   "img": "img/cooper-discoverer-snow-claw-suv.jpg",
+  "lien": "https://www.coopertire.ca/en_CA/tires/discoverer-snow-claw/24491.html",
+  "plus": "Homologué montagne-flocon (3PMSF). Rainures Snow-Groove qui retiennent la neige pour mieux mordre dans la neige, lamelles denses pour la glace et gomme qui reste souple par grand froid.",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://tirerack.com/tires/cooper-discoverer-snow-claw",
+   "https://www.coopertire.ca/en_CA/tires/discoverer-snow-claw/24491.html",
+   "https://www.moderntiredealer.com/industry-news/consumer-tires/article/11533505/coopers-discoverer-snow-claw-is-made-for-trucks-and-suvs-2020-03-03"
+  ]
  },
  "Cooper|DISCOVERER STRONGHOLD AT": {
   "fait": 1,
@@ -635,7 +836,14 @@
   ]
  },
  "Cooper|DISCOVERER STT PRO": {
-  "img": "img/cooper-discoverer-stt-pro.jpg"
+  "fait": 1,
+  "img": "img/cooper-discoverer-stt-pro.jpg",
+  "plus": "Pneu de boue pensé pour environ 80 % hors route. Carcasse Armor-Tek3 à trois plis contre les crevaisons, crampons latéraux Side-Biter et blocs anti-pierres. Pneu LT : pas de cote UTQG publiée. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "src": [
+   "https://tirerack.com/tires/cooper-discoverer-stt-pro",
+   "https://www.moderntiredealer.com/articles/18432-cooper-unveils-premium-off-road-lt-tire",
+   "https://www.tiretechnologyinternational.com/features/profile-cooper-discoverer-stt-pro-and-zeon-cs8.html"
+  ]
  },
  "Cooper|DISCOVERER TRUE NORTH": {
   "img": "img/cooper-discoverer-true-north.jpg",
@@ -738,7 +946,20 @@
   }
  },
  "Dunlop|SP SPORT 5000": {
-  "img": "img/dunlop-sp-sport-5000.jpg"
+  "fait": 1,
+  "img": "img/dunlop-sp-sport-5000.jpg",
+  "plus": "Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "340",
+   "utqg_adh": "A ou B (selon la grandeur)",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.pepboys.com/dunlop-sp-sport-5000/tires",
+   "https://www.tires-easy.com/225-55-17/dunlop-tires/sp-sport-5000/tirecode/265037643"
+  ],
+  "t": "Pneu quatre saisons sport touring. Dessin asymétrique avec larges blocs d’épaulement et blocs intérieurs indépendants pour la tenue de route sur le sec, et rainures ouvertes pour évacuer l’eau. Ceinture sans joint (Jointless Band) qui aide le pneu à garder sa forme sous charge."
  },
  "Dunlop|SP SPORT 7000 A/S": {
   "img": "img/dunlop-sp-sport-7000-a-s.jpg"
@@ -760,7 +981,21 @@
   "img": "img/falken-aklimate.jpg"
  },
  "Falken|AZENIS FK460 A/S": {
-  "img": "img/falken-azenis-fk460-a-s.jpg"
+  "fait": 1,
+  "garantie": "50 000 milles (≈ 80 000 km)",
+  "img": "img/falken-azenis-fk460-a-s.jpg",
+  "lien": "https://falkentire.com/azenis/fk460as",
+  "plus": "Rainures Canyon Groove pour mieux freiner dans la neige légère, lamelles imbriquées pour la pluie. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "500",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://falkentire.com/azenis/fk460as",
+   "https://simpletire.com/brands/falken-tires/azenis-fk460-a-s"
+  ]
  },
  "Falken|ESPIA EPZ2": {
   "img": "img/falken-espia-epz2.jpg",
@@ -870,7 +1105,20 @@
   ]
  },
  "Firestone|DESTINATION LE2": {
-  "img": "img/firestone-destination-le2.jpg"
+  "fait": 1,
+  "garantie": "60 000 milles (≈ 96 000 km)",
+  "img": "img/firestone-destination-le2.jpg",
+  "plus": "Épaulements fermés continus pour la stabilité et une usure égale, gomme à la silice à faible résistance au roulement. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "520",
+   "utqg_adh": "A",
+   "utqg_temp": "B"
+  },
+  "src": [
+   "https://simpletire.com/brands/firestone-tires/destination-le2",
+   "https://www.firestonecompleteautocare.com/tires/brands/firestone/destinationle2/224"
+  ]
  },
  "Firestone|DESTINATION LE3": {
   "fait": 1,
@@ -931,13 +1179,32 @@
   "img": "img/firestone-fr740.jpg"
  },
  "Firestone|FT140": {
-  "img": "img/firestone-ft140.jpg"
+  "fait": 1,
+  "garantie": "40 000 à 50 000 milles (≈ 64 000 à 80 000 km) selon la grandeur",
+  "img": "img/firestone-ft140.jpg",
+  "plus": "Semelle à nervures et lamelles conçue pour une usure régulière. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "560",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://simpletire.com/brands/firestone-tires/ft140",
+   "https://spec.tireweb.com/tires/263028",
+   "https://www.discounttire.com/buy-tires/firestone-ft140"
+  ]
  },
  "Firestone|HLT (TAKE-OFF)": {
   "img": "img/firestone-hlt-take-off.jpg"
  },
  "Firestone|TRANSFORCE AT2": {
-  "img": "img/firestone-transforce-at2.jpg"
+  "fait": 1,
+  "img": "img/firestone-transforce-at2.jpg",
+  "plus": "Gomme résistante aux coupures et à l’arrachement, épaulements ouverts et éjecteurs de pierres. Pneu LT : pas de cote UTQG (non exigée) ni de garantie de kilométrage. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "src": [
+   "https://www.discounttire.com/buy-tires/firestone-transforce-at2",
+   "https://www.firestonecompleteautocare.com/tires/brands/firestone/transforceat2/185"
+  ]
  },
  "Firestone|TRANSFORCE CV": {
   "img": "img/firestone-transforce-cv.jpg"
@@ -949,7 +1216,16 @@
   "img": "img/firestone-transforce-ht.jpg"
  },
  "Firestone|TRANSFORCE HT3": {
-  "img": "img/firestone-transforce-ht3.jpg"
+  "fait": 1,
+  "img": "img/firestone-transforce-ht3.jpg",
+  "plus": "Dessin symétrique, facile à permuter. Pneu de camionnette LT : pas de cote UTQG (non exigée pour ce type de pneu). Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique"
+  },
+  "src": [
+   "https://www.americastire.com/buy-tires/firestone-transforce-ht3",
+   "https://www.firestonecompleteautocare.com/tires/brands/firestone/transforceht3/"
+  ]
  },
  "Firestone|WEATHERGRIP": {
   "fait": 1,
@@ -992,11 +1268,17 @@
   "img": "img/firestone-winterforce-2-uv-a-clous.jpg"
  },
  "Firestone|WINTERFORCE LT": {
+  "fait": 1,
   "img": "img/firestone-winterforce-lt.jpg",
+  "plus": "Peut recevoir des clous (trous prévus). Gomme d’hiver spéciale, blocs lamellés et deux ceintures d’acier. Répond aux exigences pour neige sévère.",
   "sp": {
    "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://trailtire.com/blog/firestone-winterforce-lt-review/",
+   "https://www.tirerack.com/tires/firestone-winterforce-lt"
+  ]
  },
  "GT Radial|ADVENTURO HT": {
   "fait": 1,
@@ -1031,7 +1313,18 @@
   ]
  },
  "GT Radial|CHAMPIRO UHP AS": {
-  "img": "img/gt-radial-champiro-uhp-as.jpg"
+  "fait": 1,
+  "garantie": "45 000 milles (≈ 72 000 km)",
+  "img": "img/gt-radial-champiro-uhp-as.jpg",
+  "plus": "Quatre rainures longitudinales contre l’aquaplanage et pas de crampons variable pour réduire le bruit. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "500",
+   "utqg_adh": "A"
+  },
+  "src": [
+   "https://simpletire.com/brands/gt-radial-tires/champiro-uhp-a-s",
+   "https://www.discounttire.com/buy-tires/gt-radial-champiro-uhp-as"
+  ]
  },
  "GT Radial|CLIMATEACTIVE": {
   "img": "img/gt-radial-climateactive.jpg"
@@ -1078,7 +1371,19 @@
   "img": "img/gt-radial-maxtour-all-season.jpg"
  },
  "GT Radial|MAXTOUR LX": {
-  "img": "img/gt-radial-maxtour-lx.jpg"
+  "fait": 1,
+  "img": "img/gt-radial-maxtour-lx.jpg",
+  "plus": "Dessin asymétrique avec rainure d’épaulement et canaux supplémentaires pour évacuer l’eau. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "600",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/gt-radial-maxtour-lx",
+   "https://www.prioritytire.com/by-brand/gt-radial-tires/maxtour-lx"
+  ]
  },
  "GT Radial|SAVERO HT-S": {
   "img": "img/gt-radial-savero-ht-s.jpg"
@@ -1211,10 +1516,17 @@
   ]
  },
  "General|GRABBER ARCTIC X": {
+  "fait": 1,
   "img": "img/general-grabber-arctic-x.jpg",
+  "plus": "Peut recevoir des clous (trous prévus). Homologué montagne-flocon (3PMSF). Technologie Duragen pour une carcasse plus résistante aux coupures.",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/general-grabber-arctic-x",
+   "https://www.tirereview.com/general-tire-arctic-x-winter-tires/"
+  ]
  },
  "General|GRABBER AT3": {
   "img": "img/general-grabber-at3.jpg"
@@ -1259,7 +1571,18 @@
   ]
  },
  "GoodYear|ASSURANCE ALL-SEASON": {
-  "img": "img/goodyear-assurance-all-season.jpg"
+  "fait": 1,
+  "img": "img/goodyear-assurance-all-season.jpg",
+  "plus": "Larges rainures pour chasser l’eau et la gadoue, gros blocs d’épaulement pour la tenue de route. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "600",
+   "utqg_adh": "A",
+   "utqg_temp": "B"
+  },
+  "src": [
+   "https://www.farmandfleet.com/products/1094359-goodyear-assurance-all-season.html",
+   "https://www.goodyear.ca/en_CA/tires/assurance-all-season/5492-set-40778137400000-40716537400000.html"
+  ]
  },
  "GoodYear|ASSURANCE COMFORTDRIVE": {
   "fait": 1,
@@ -1283,10 +1606,34 @@
   "img": "img/goodyear-assurance-finesse.jpg"
  },
  "GoodYear|ASSURANCE FUEL MAX": {
-  "img": "img/goodyear-assurance-fuel-max.jpg"
+  "fait": 1,
+  "img": "img/goodyear-assurance-fuel-max.jpg",
+  "lien": "https://www.goodyear.ca/en-CA/tires/assurance-fuel-max",
+  "plus": "Gomme à faible résistance au roulement pour économiser l’essence. Zones distinctes pour le sec et canaux centraux pour l’eau. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "580",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://tirerack.com/tires/goodyear-assurance-fuel-max",
+   "https://www.goodyear.ca/en-CA/tires/assurance-fuel-max"
+  ]
  },
  "GoodYear|ASSURANCE MAXLIFE": {
-  "img": "img/goodyear-assurance-maxlife.jpg"
+  "fait": 1,
+  "img": "img/goodyear-assurance-maxlife.jpg",
+  "plus": "Dessin symétrique avec nervure centrale continue pour un contact constant avec la route. Cote d’usure UTQG parmi les plus hautes du marché. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "820",
+   "utqg_adh": "A",
+   "utqg_temp": "B"
+  },
+  "src": [
+   "https://www.tirerack.com/tires/goodyear-assurance-maxlife2",
+   "https://www.tyrereviews.com/Tyre/Goodyear/Assurance-MaxLife.htm"
+  ]
  },
  "GoodYear|ASSURANCE MAXLIFE 2": {
   "fait": 1,
@@ -1359,13 +1706,34 @@
   }
  },
  "GoodYear|EAGLE LS2": {
-  "img": "img/goodyear-eagle-ls2.jpg"
+  "fait": 1,
+  "img": "img/goodyear-eagle-ls2.jpg",
+  "plus": "Séquence de blocs étudiée pour réduire le bruit de roulement. Pas de garantie de kilométrage du fabricant. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "360 à 400 (selon la grandeur)",
+   "utqg_adh": "A",
+   "utqg_temp": "A ou B (selon la grandeur)"
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/goodyear-eagle-ls2/p/14030",
+   "https://www.tyrereviews.com/Tyre/Goodyear/Eagle-LS2.htm"
+  ]
  },
  "GoodYear|EAGLE RS-A": {
+  "fait": 1,
   "img": "img/goodyear-eagle-rs-a.jpg",
+  "lien": "https://www.goodyear.ca/en-CA/tires/eagle-rs-a",
+  "plus": "Blocs d’épaulement costauds et larges rainures latérales pour la tenue de route. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
   "sp": {
-   "dessin": "Asymétrique"
-  }
+   "dessin": "Asymétrique",
+   "tw": "260",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.goodyear.ca/en-CA/tires/eagle-rs-a",
+   "https://www.tirerack.com/tires/goodyear-eagle-rs-a"
+  ]
  },
  "GoodYear|EAGLE RS-A POLICE": {
   "img": "img/goodyear-eagle-rs-a-police.jpg",
@@ -1404,7 +1772,21 @@
   "img": "img/goodyear-ecoready.jpg"
  },
  "GoodYear|ELECTRICDRIVE 2": {
-  "img": "img/goodyear-electricdrive-2.jpg"
+  "fait": 1,
+  "garantie": "75 000 km (45 000 milles)",
+  "img": "img/goodyear-electricdrive-2.jpg",
+  "lien": "https://www.goodyear.ca/en_CA/tires/electricdrive-2/24947.html",
+  "plus": "Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "700",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/goodyear-electricdrive-2",
+   "https://www.goodyear.ca/en_CA/tires/electricdrive-2/24947.html"
+  ]
  },
  "GoodYear|ELECTRICDRIVE GT": {
   "img": "img/goodyear-electricdrive-gt.jpg",
@@ -1437,11 +1819,19 @@
   }
  },
  "GoodYear|ULTRA GRIP PERFORMANCE +": {
+  "fait": 1,
   "img": "img/goodyear-ultra-grip-performance.jpg",
+  "lien": "https://goodyear.eu/en_gb/consumer/tires/ultragrip_performance_.UGPERF.html",
+  "plus": "Homologué montagne-flocon (3PMSF). Rainures longitudinales en dents de scie et lamelles pour mieux freiner sur neige tassée et glace. Larges rainures qui évacuent l’eau, la gadoue et la neige fondante.",
   "sp": {
    "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://news.goodyear.eu/goodyear-winter-press-pack-2021---choosing-the-right-tire/",
+   "https://simpletire.com/brands/goodyear-tires/ultra-grip-performance-plus",
+   "https://www.goodyear.com/en-US/tires/family/ultra-grip"
+  ]
  },
  "GoodYear|ULTRA GRIP PERFORMANCE 3": {
   "img": "img/goodyear-ultra-grip-performance-3.jpg",
@@ -1459,10 +1849,17 @@
   "img": "img/goodyear-vector-4seasons-cargo.jpg"
  },
  "GoodYear|WINTERCOMMAND": {
+  "fait": 1,
   "img": "img/goodyear-wintercommand.jpg",
+  "plus": "Peut recevoir des clous (trous prévus pour clous TSMI #12, là où la loi le permet). Homologué montagne-flocon (3PMSF). Rainures profondes et fentes d’épaulement ouvertes pour évacuer la gadoue.",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://simpletire.com/learn/tire-buying-guides/goodyear-wintercommand-tires",
+   "https://www.tirerack.com/tires/goodyear-wintercommand"
+  ]
  },
  "GoodYear|WINTERCOMMAND (P)": {
   "img": "img/goodyear-wintercommand-p.jpg",
@@ -1633,7 +2030,18 @@
   ]
  },
  "Hankook|DYNAPRO AT2 XTREME RF12": {
-  "img": "img/hankook-dynapro-at2-xtreme-rf12.jpg"
+  "fait": 1,
+  "img": "img/hankook-dynapro-at2-xtreme-rf12.jpg",
+  "plus": "Homologué montagne-flocon (3PMSF) selon les détaillants; vérifier le symbole sur le flanc pour la grandeur choisie.",
+  "sp": {
+   "tw": "660",
+   "utqg_adh": "A",
+   "utqg_temp": "B"
+  },
+  "src": [
+   "https://tires-easy.com/tires/hankook-tires/s/dynapro-at2-xtreme-rf12",
+   "https://www.farmandfleet.com/products/1534334-hankook-dynapro-at2-xtreme-rf12.html"
+  ]
  },
  "Hankook|DYNAPRO HP2": {
   "img": "img/hankook-dynapro-hp2.jpg",
@@ -1656,10 +2064,21 @@
   ]
  },
  "Hankook|DYNAPRO HT RH12": {
+  "fait": 1,
+  "garantie": "113 000 km en grandeurs P-métriques; 65 000 km en grandeurs LT",
   "img": "img/hankook-dynapro-ht-rh12.jpg",
+  "lien": "https://www.hankooktire.com/ca/en/tire/dynapro/ht-rh12.html",
+  "plus": "Dessin symétrique conçu par ordinateur pour résister à l’usure irrégulière, avec une empreinte au sol environ 3,5 % plus grande. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
   "sp": {
-   "dessin": "Directionnelle"
-  }
+   "dessin": "Symétrique",
+   "tw": "380 à 700 (selon la grandeur)",
+   "utqg_adh": "A ou B (selon la grandeur)",
+   "utqg_temp": "A ou B (selon la grandeur)"
+  },
+  "src": [
+   "https://www.hankooktire.com/ca/en/tire/dynapro/ht-rh12.html",
+   "https://www.hankooktire.com/us/en/tire/dynapro/ht-rh12.html"
+  ]
  },
  "Hankook|DYNAPRO HT2": {
   "fait": 1,
@@ -1698,10 +2117,36 @@
   }
  },
  "Hankook|KINERGY GT": {
-  "img": "img/hankook-kinergy-gt.jpg"
+  "fait": 1,
+  "garantie": "70 000 milles (≈ 112 000 km)",
+  "img": "img/hankook-kinergy-gt.jpg",
+  "lien": "https://www.hankooktire.com/ca/fr/tire/kinergy/gt-h436.html",
+  "plus": "Même pneu que le Kinergy GT H436 : quatre larges rainures longitudinales et nervure centrale rigide. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "500 à 540 (selon la grandeur)",
+   "utqg_adh": "A ou B (selon la grandeur)"
+  },
+  "src": [
+   "https://simpletire.com/brands/hankook-tires/kinergy-gt-h436",
+   "https://www.hankooktire.com/us/en/tire/kinergy/gt-h436.html"
+  ]
  },
  "Hankook|KINERGY GT H436": {
-  "img": "img/hankook-kinergy-gt-h436.jpg"
+  "fait": 1,
+  "garantie": "70 000 milles (≈ 112 000 km)",
+  "img": "img/hankook-kinergy-gt-h436.jpg",
+  "lien": "https://www.hankooktire.com/ca/fr/tire/kinergy/gt-h436.html",
+  "plus": "Quatre larges rainures longitudinales et nervure centrale rigide pour une bonne stabilité. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "500 à 540 (selon la grandeur)",
+   "utqg_adh": "A ou B (selon la grandeur)"
+  },
+  "src": [
+   "https://simpletire.com/brands/hankook-tires/kinergy-gt-h436",
+   "https://www.hankooktire.com/us/en/tire/kinergy/gt-h436.html"
+  ]
  },
  "Hankook|KINERGY PT": {
   "fait": 1,
@@ -1852,10 +2297,18 @@
   ]
  },
  "Hankook|WINTER IPIKE RS2 A CLOUS": {
+  "fait": 1,
   "img": "img/hankook-winter-ipike-rs2-a-clous.jpg",
+  "lien": "https://www.hankooktire.com/ca/en/tire/winteripike/rs2-w429.html",
+  "plus": "Homologué montagne-flocon (3PMSF). Disposition des clous optimisée pour en loger le plus possible, fentes anti-glace et arêtes en griffe pour la neige profonde. Ceinture d’acier haute résistance.",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://performanceplustire.com/Tires/Hankook_WI-Pike_RS2_W429_Studdable",
+   "https://simpletire.com/learn/tire-buying-guides/hankook-winter-i-pike-tires",
+   "https://www.hankooktire.com/us/en/tire/winteripike/rs2-w429.html"
+  ]
  },
  "Hankook|WINTER IPIKE RW11": {
   "img": "img/hankook-winter-ipike-rw11.jpg",
@@ -1894,7 +2347,16 @@
   ]
  },
  "HiFly|ALL-TURI 221": {
-  "img": "img/hifly-all-turi-221.jpg"
+  "fait": 1,
+  "img": "img/hifly-all-turi-221.jpg",
+  "plus": "Homologué montagne-flocon (3PMSF) dans toutes les grandeurs. Dessin asymétrique conçu pour une usure régulière.",
+  "sp": {
+   "dessin": "Asymétrique"
+  },
+  "src": [
+   "https://quattrotires.com/tires/all-turi221",
+   "https://www.tyrereviews.com/Tyre/Hifly/All-Turi-221-Allseason.htm"
+  ]
  },
  "HiFly|EHF-501": {
   "img": "img/hifly-ehf-501.jpg"
@@ -1912,7 +2374,21 @@
   "img": "img/hifly-vigorous-at606.jpg"
  },
  "HiFly|VIGOROUS HT601": {
-  "img": "img/hifly-vigorous-ht601.jpg"
+  "fait": 1,
+  "garantie": "100 000 km",
+  "img": "img/hifly-vigorous-ht601.jpg",
+  "plus": "Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "440 (selon la grandeur)",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://pmctire.com/brands/tire/hifly/vigorous-ht601",
+   "https://quattrotires.com/tires/vigorous-ht601/49549",
+   "https://simpletire.com/brands/hifly-tires/vigorous-ht601"
+  ],
+  "t": "Pneu quatre saisons économique de type route (H/T) pour camionnettes et VUS. Semelle à cinq nervures avec rainures longitudinales pour évacuer l’eau et épaulements à fentes pour la traction. Fabrication asiatique, bon rapport qualité-prix pour un usage surtout routier."
  },
  "HiFly|VIGOROUS W601": {
   "img": "img/hifly-vigorous-w601.jpg",
@@ -2029,7 +2505,21 @@
   "img": "img/kumho-crugen-hp71.jpg"
  },
  "Kumho|CRUGEN HT51": {
-  "img": "img/kumho-crugen-ht51.jpg"
+  "fait": 1,
+  "garantie": "70 000 milles (≈ 112 000 km) en grandeurs P-métriques; 45 000 milles (≈ 72 000 km) en grandeurs LT",
+  "img": "img/kumho-crugen-ht51.jpg",
+  "plus": "Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "tw": "720 (grandeurs P-métriques)",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://kumhotireusa.com/download/pdf/2026-kumho-warranty-brochure.pdf",
+   "https://www.tyrereviews.com/Tyre/Kumho/Crugen-HT51.htm",
+   "https://www.usautoforce.com/wp-content/uploads/2025/03/Kumho_PCLT_Data_Guide.pdf.pdf"
+  ],
+  "t": "Pneu quatre saisons de type route (H/T) pour camionnettes et VUS, offert en grandeurs P-métriques et LT. Pensé pour une conduite surtout sur l’autoroute et une longue durée de vie. Profondeur de semelle neuve de 9,4 à 11,5 mm selon la grandeur."
  },
  "Kumho|CRUGEN HT51 LT": {
   "img": "img/kumho-crugen-ht51-lt.jpg"
@@ -2134,11 +2624,17 @@
   ]
  },
  "Laufenn|I FIT ICE LW71 A CLOUS": {
+  "fait": 1,
   "img": "img/laufenn-i-fit-ice-lw71-a-clous.jpg",
+  "plus": "Homologué montagne-flocon (3PMSF). Clous répartis sur 16 rangées, arêtes 3D en forme de griffe au centre et petits trous qui absorbent l’eau en surface de la glace.",
   "sp": {
    "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://www.tires-easy.com/tires/laufenn-tires/s/i-fit-ice-lw71",
+   "https://www.tires-easy.com/tires/laufenn-tires/s/i-fit-ice-lw71-studded?page=4"
+  ]
  },
  "Laufenn|S FIT AS": {
   "img": "img/laufenn-s-fit-as.jpg",
@@ -2178,7 +2674,21 @@
   ]
  },
  "Laufenn|X FIT HP LA41": {
-  "img": "img/laufenn-x-fit-hp-la41.jpg"
+  "fait": 1,
+  "garantie": "60 000 milles (≈ 96 000 km)",
+  "img": "img/laufenn-x-fit-hp-la41.jpg",
+  "plus": "Dessin symétrique avec nervures centrales rigides et quatre larges rainures droites pour évacuer l’eau. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "640",
+   "utqg_adh": "B",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://spec.tireweb.com/tires/344403",
+   "https://www.performanceplustire.com/Tires/Laufenn_X_Fit_HP",
+   "https://www.tirebuyer.com/tires/laufenn/x-fit-hp-la41/p/TV00715459567621"
+  ]
  },
  "Laufenn|X FIT HT": {
   "img": "img/laufenn-x-fit-ht.jpg"
@@ -2202,7 +2712,15 @@
   "img": "img/michelin-agilis-cross-climate.jpg"
  },
  "Michelin|AGILIS CROSS CLIMATE 2": {
-  "img": "img/michelin-agilis-cross-climate-2.jpg"
+  "fait": 1,
+  "img": "img/michelin-agilis-cross-climate-2.jpg",
+  "lien": "https://www.michelin.ca/en/auto/tires/michelin-agilis-crossclimate-2",
+  "plus": "Pneu toutes conditions homologué montagne-flocon (3PMSF) pour fourgonnettes et flottes. Blocs renforcés StabiliBlok qui bougent moins sous charge lourde, et bandes CurbGard sur les flancs contre le frottement des bordures. Michelin annonce jusqu’à 40 % plus de kilométrage que la génération précédente.",
+  "src": [
+   "https://business.michelin.ca/en/tires/michelin-agilis-crossclimate-2",
+   "https://www.discounttire.com/buy-tires/michelin-agilis-crossclimate2/p/179543",
+   "https://www.tirerack.com/tires/michelin-agilis-crossclimate-2"
+  ]
  },
  "Michelin|CROSS CLIMATE 2": {
   "fait": 1,
@@ -2266,7 +2784,15 @@
   "img": "img/michelin-latitude-tour-hp-green-x.jpg"
  },
  "Michelin|LTX A/T 2": {
-  "img": "img/michelin-ltx-a-t-2.jpg"
+  "fait": 1,
+  "garantie": "60 000 milles (≈ 96 000 km) pour les indices R, S et T",
+  "img": "img/michelin-ltx-a-t-2.jpg",
+  "lien": "https://www.michelinman.com/auto/tires/michelin-ltx-a-t-2",
+  "plus": "Blocs crantés (Biting Edges) pour la traction sur chemins non pavés. Pneu surtout en grandeurs LT : pas de cote UTQG pour ces grandeurs. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "src": [
+   "https://expressoil.com/tires/make/michelin/ltx-a-t2",
+   "https://www.michelinman.com/auto/tires/michelin-ltx-a-t-2"
+  ]
  },
  "Michelin|PILOT ALPIN 5": {
   "img": "img/michelin-pilot-alpin-5.jpg",
@@ -2283,11 +2809,19 @@
   }
  },
  "Michelin|PILOT ALPIN PA4": {
+  "fait": 1,
   "img": "img/michelin-pilot-alpin-pa4.jpg",
+  "lien": "https://www.michelinman.com/auto/tires/michelin-pilot-alpin-pa4",
+  "plus": "Lamelles 3D Stabiligrip qui gardent les blocs rigides pour une conduite précise. Ne pas mélanger avec la version N-Spec (Porsche), qui a un dessin directionnel.",
   "sp": {
    "dessin": "Asymétrique",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://tirerack.com/tires/michelin-pilot-alpin-pa4",
+   "https://www.prioritytire.com/blog/michelin-pilot-alpin-pa4-review",
+   "https://www.tirerack.com/tires/michelin-pilot-alpin-pa4-n-spec"
+  ]
  },
  "Michelin|PILOT ALPIN PA5": {
   "img": "img/michelin-pilot-alpin-pa5.jpg",
@@ -2341,10 +2875,39 @@
   "img": "img/michelin-primacy-mxm4.jpg"
  },
  "Michelin|PRIMACY MXM4 GREEN X": {
-  "img": "img/michelin-primacy-mxm4-green-x.jpg"
+  "fait": 1,
+  "img": "img/michelin-primacy-mxm4-green-x.jpg",
+  "lien": "https://www.michelinman.com/auto/tires/michelin-primacy-mxm4",
+  "plus": "Rainures spécialisées et nombreuses arêtes de mordant pour l’adhérence en toute saison. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "400 à 500 (selon la grandeur)",
+   "utqg_adh": "A ou AA (selon la grandeur)",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/michelin-primacy-mxm4",
+   "https://www.tires-easy.com/245-45-19/michelin-tires/primacy-mxm4/tirecode/13612"
+  ]
  },
  "Michelin|PRIMACY TOUR A/S": {
-  "img": "img/michelin-primacy-tour-a-s.jpg"
+  "fait": 1,
+  "garantie": "55 000 milles (≈ 88 000 km) pour les indices H et V; 45 000 milles (≈ 72 000 km) pour l’indice W",
+  "img": "img/michelin-primacy-tour-a-s.jpg",
+  "lien": "https://www.michelin.ca/en/auto/tires/michelin-primacy-tour-a-s",
+  "plus": "Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "500 à 540 (selon la grandeur)",
+   "utqg_adh": "A ou B (selon la grandeur)",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://expressoil.com/tires/make/michelin/primacy-tour-a-s",
+   "https://www.discounttire.com/buy-tires/michelin-primacy-tour-a-s",
+   "https://www.michelin.ca/en/auto/tires/michelin-primacy-tour-a-s"
+  ],
+  "t": "Pneu quatre saisons grand tourisme haut de gamme. Dessin asymétrique fait d’un composé durable. Rainures latérales et lamelles en zigzag pour une usure plus régulière et une bonne adhérence sur chaussée mouillée et en neige légère. Conduite confortable et silencieuse."
  },
  "Michelin|PRIMACY TOUR A/S (SELF SEAL)": {
   "img": "img/michelin-primacy-tour-a-s-self-seal.jpg"
@@ -2507,10 +3070,17 @@
   ]
  },
  "Nexen|WINGUARD SPORT 2 SUV": {
+  "fait": 1,
   "img": "img/nexen-winguard-sport-2-suv.jpg",
+  "plus": "Homologué montagne-flocon (3PMSF). Réseau dense de lamelles 3D et larges rainures en zigzag qui chassent l’eau, la neige et la gadoue.",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://www.oponeo.co.uk/tyre-model/nexen-winguard-sport-2-suv",
+   "https://www.tires-easy.com/225-65-17/nexen-tires/winguard-sport-2/tirecode/15917NXK"
+  ]
  },
  "Nexen|WINGUARD WINSPIKE 3": {
   "fait": 1,
@@ -2526,10 +3096,17 @@
   ]
  },
  "Nexen|WINGUARD WINSPIKE 3 A CLOUS": {
+  "fait": 1,
   "img": "img/nexen-winguard-winspike-3-a-clous.jpg",
+  "plus": "Dessin en V avec larges rainures latérales et lamelles en zigzag. Gomme riche en silice qui reste souple au froid. Homologué montagne-flocon (3PMSF).",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://www.giga-tires.com/tires/nexen-tires/s/winguard-winspike-3?page=10",
+   "https://www.tires-easy.com/225-55-17/nexen-tires/winguard-winspike-3/tirecode/18420NXK"
+  ]
  },
  "Nitto|DURA GRAPPLER": {
   "img": "img/nitto-dura-grappler.jpg"
@@ -2573,7 +3150,21 @@
   }
  },
  "Nitto|RIDGE GRAPPLER": {
-  "img": "img/nitto-ridge-grappler.jpg"
+  "fait": 1,
+  "img": "img/nitto-ridge-grappler.jpg",
+  "plus": "Bon compromis entre l’allure agressive d’un pneu de boue et le confort d’un tout-terrain. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "500 (grandeurs métriques seulement)",
+   "utqg_adh": "A",
+   "utqg_temp": "B"
+  },
+  "src": [
+   "https://realtruck.com/p/nitto-ridge-grappler-tires",
+   "https://simpletire.com/brands/nitto-tires/ridge-grappler",
+   "https://www.tirerack.com/tires/nitto-ridge-grappler"
+  ],
+  "t": "Pneu hybride pour camionnettes et VUS, entre le tout-terrain et le pneu de boue. Blocs de semelle robustes et renforcés aux arêtes biseautées pour la traction hors route. Pas de crampons variable qui réduit le bruit sur l’autoroute. Épaulements décalés et effilés pour mordre dans la boue, le gravier et la roche."
  },
  "Nitto|SN3": {
   "fait": 1,
@@ -2646,34 +3237,71 @@
   }
  },
  "Nokian|HAKKAPELIITTA 10 SUV A CLOUS": {
+  "fait": 1,
   "img": "img/nokian-hakkapeliitta-10-suv-a-clous.jpg",
+  "lien": "https://nokiantires.com/winter-tires/nokian-hakkapeliitta-10-suv",
+  "plus": "Clous Eco Stud avec coussin de caoutchouc qui amortit l’impact : meilleure adhérence sur glace, moins de bruit et moins d’usure de la chaussée. Clous au centre pour le freinage et sur les épaulements pour les virages.",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://nokiantires.com/winter-tires/nokian-hakkapeliitta-10-suv",
+   "https://www.tirereview.com/nokian-tyres-introduces-new-hakkapeliitta-10-winter-tire/"
+  ]
  },
  "Nokian|HAKKAPELIITTA C4 A CLOUS": {
+  "fait": 1,
   "img": "img/nokian-hakkapeliitta-c4-a-clous.jpg",
+  "lien": "https://www.nokiantires.com/tires/van-tires/studded-tires/",
+  "plus": "Plus de clous que la génération précédente, conçus pour résister à la rouille. Disposition des clous pensée pour garder le bruit bas sur l’autoroute.",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://tyrepress.com/2022/01/nokian-launches-durable-hakkapeliitta-cr4-c4-winter-van-tyres",
+   "https://www.kaltire.com/en/tires/hakkapeliitta-c4-studded/10001020440055.html"
+  ]
  },
  "Nokian|HAKKAPELIITTA CR4": {
+  "fait": 1,
   "img": "img/nokian-hakkapeliitta-cr4.jpg",
+  "lien": "https://www.nokiantires.com/tires/van-tires/winter-tires/",
+  "plus": "Pneu d’hiver sans clous pour fourgonnettes et véhicules de livraison, offert de 15 à 17 pouces. Gomme conçue pour une large plage de températures et roulement efficace.",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://tyrepress.com/2022/01/nokian-launches-durable-hakkapeliitta-cr4-c4-winter-van-tyres",
+   "https://www.nokiantires.com/tires/van-tires/winter-tires/"
+  ]
  },
  "Nokian|HAKKAPELIITTA LT3": {
+  "fait": 1,
   "img": "img/nokian-hakkapeliitta-lt3.jpg",
+  "plus": "Rainures profondes en flèche qui se vident d’elles-mêmes dans la neige épaisse et la gadoue. Flancs renforcés à l’aramide. Homologué montagne-flocon (3PMSF).",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://www.moderntiredealer.com/articles/20337-nokian-designs-new-hakkapeliitta-lt3-for-heavy-duty-use",
+   "https://www.nokiantires.com/company/news-article/nokian-tyres-unveils-new-premium-winter-tire-for-light-trucks/"
+  ]
  },
  "Nokian|HAKKAPELIITTA LT3 A CLOUS": {
+  "fait": 1,
   "img": "img/nokian-hakkapeliitta-lt3-a-clous.jpg",
+  "plus": "Clous en acier inoxydable de 12,7 mm, 2 mm plus longs que les anciens Hakkapeliitta. Flancs renforcés à l’aramide pour résister aux coupures. Homologué montagne-flocon (3PMSF).",
   "sp": {
+   "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://www.moderntiredealer.com/articles/20337-nokian-designs-new-hakkapeliitta-lt3-for-heavy-duty-use",
+   "https://www.nokiantires.com/company/news-article/nokian-tyres-unveils-new-premium-winter-tire-for-light-trucks/",
+   "https://www.tires-easy.com/tires/nokian-tires/s/hakkapeliitta-lt3-studded"
+  ]
  },
  "Nokian|HAKKAPELIITTA R5": {
   "fait": 1,
@@ -2689,10 +3317,18 @@
   ]
  },
  "Nokian|HAKKAPELIITTA R5 EV": {
+  "fait": 1,
   "img": "img/nokian-hakkapeliitta-r5-ev.jpg",
+  "lien": "https://www.nokiantires.com/r5",
+  "plus": "Sans clous : cristaux Arctic Grip dans la gomme qui agissent comme de petits crampons. Mousse acoustique SilentDrive à l’intérieur pour réduire le bruit, et faible résistance au roulement pour préserver l’autonomie. Homologué montagne-flocon (3PMSF).",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://gearjunkie.com/motors/nokian-tyres-hakkapeliitta-r5-ev-review",
+   "https://simpletire.com/brands/nokian-tires/hakkapeliitta-r5-ev",
+   "https://www.nokiantires.com/r5"
+  ]
  },
  "Nokian|HAKKAPELIITTA R5 SUV": {
   "fait": 1,
@@ -2867,10 +3503,16 @@
   ]
  },
  "Pirelli|CINTURATO P7": {
+  "fait": 1,
+  "garantie": "70 000 milles (≈ 112 000 km) pour la version All Season",
   "img": "img/pirelli-cinturato-p7.jpg",
+  "plus": "Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
   "sp": {
    "dessin": "Asymétrique"
-  }
+  },
+  "src": [
+   "https://www.tirerack.com/images/pdf/warranty/PI0622.pdf"
+  ]
  },
  "Pirelli|CINTURATO P7 ALL SEASON": {
   "fait": 1,
@@ -2928,13 +3570,35 @@
   }
  },
  "Pirelli|P ZERO ALL SEASON": {
-  "img": "img/pirelli-p-zero-all-season.jpg"
+  "fait": 1,
+  "img": "img/pirelli-p-zero-all-season.jpg",
+  "plus": "Rainures longitudinales pleine largeur contre l’aquaplanage, lamelles sur les blocs intérieurs pour la neige légère et pas variable pour réduire le bruit. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "500",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://simpletire.com/brands/pirelli-tires/p-zero-all-season",
+   "https://www.giga-tires.com/tires/pirelli-tires/s/p-zero-all-season?page=6"
+  ]
  },
  "Pirelli|P ZERO AS PLUS 3": {
+  "fait": 1,
+  "garantie": "50 000 milles (≈ 80 000 km)",
   "img": "img/pirelli-p-zero-as-plus-3.jpg",
+  "plus": "Lamelles 3D imbriquées aux épaulements et rainures chanfreinées pour mieux freiner en neige légère. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
   "sp": {
-   "dessin": "Asymétrique"
-  }
+   "dessin": "Asymétrique",
+   "tw": "500 à 600 (selon la grandeur; 560 sur la plupart)",
+   "utqg_adh": "AA",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.pirelli.com/tires/en-us/car/catalog/product/pzero-as-plus-3/245_55-r18",
+   "https://www.pirelli.com/tires/en-us/car/catalog/product/pzero-as-plus-3/275_35-r20"
+  ]
  },
  "Pirelli|P ZERO AS PLUS 3 (ELECT-EV / NCS)": {
   "img": "img/pirelli-p-zero-as-plus-3-elect-ev-ncs.jpg",
@@ -3029,16 +3693,37 @@
   "img": "img/pirelli-scorpion-str.jpg"
  },
  "Pirelli|SCORPION VERDE ALL SEASON": {
+  "fait": 1,
+  "garantie": "65 000 milles (≈ 104 000 km)",
   "img": "img/pirelli-scorpion-verde-all-season.jpg",
+  "plus": "Lamelles longitudinales et forte densité de lamelles latérales pour la stabilité et la traction sur chaussée mouillée et en neige légère. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
   "sp": {
-   "dessin": "Asymétrique"
-  }
+   "dessin": "Asymétrique",
+   "tw": "600",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.pepboys.com/pirelli-scorpion-verde-all-season/tires",
+   "https://www.tirerack.com/images/pdf/warranty/PI0622.pdf"
+  ]
  },
  "Pirelli|SCORPION WEATHERACTIVE": {
+  "fait": 1,
+  "garantie": "60 000 milles (≈ 96 000 km)",
   "img": "img/pirelli-scorpion-weatheractive.jpg",
+  "lien": "https://www.pirelli.com/tires/en-us/car/catalog/product/scorpion-weatheractive",
+  "plus": "Homologué montagne-flocon (3PMSF), donc permis l’hiver au Québec. Lamelles réparties pour une rigidité uniforme et une usure régulière.",
   "sp": {
-   "dessin": "Directionnelle"
-  }
+   "dessin": "Directionnelle",
+   "tw": "700",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/pirelli-scorpion-weatheractive/1000",
+   "https://www.pirelli.com/tires/en-us/car/catalog/product/scorpion-weatheractive/225_55-r18"
+  ]
  },
  "Pirelli|SCORPION WINTER": {
   "fait": 1,
@@ -3068,11 +3753,18 @@
   }
  },
  "Pirelli|SCORPION WINTER 2": {
+  "fait": 1,
   "img": "img/pirelli-scorpion-winter-2.jpg",
+  "lien": "https://www.pirelli.com/tires/en-ca/car/catalog/product/scorpion-winter-2",
+  "plus": "Homologué montagne-flocon (3PMSF). Sculpture en V décalée avec arête continue d’un épaulement à l’autre et rainures de largeur variable. Ne se cloute pas : la version à clous de Pirelli pour VUS est le Scorpion Ice Zero 2.",
   "sp": {
    "dessin": "Directionnelle",
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://www.pirelli.com/tires/en-ca/car/catalog/product/scorpion-winter-2",
+   "https://www.pirelli.com/tyres/en-ww/car/catalogue/product/scorpion-winter-2"
+  ]
  },
  "Pirelli|SCORPION WINTER 2 (ELECT-EV)": {
   "img": "img/pirelli-scorpion-winter-2-elect-ev.jpg",
@@ -3085,7 +3777,19 @@
   "img": "img/pirelli-scorpion-xtm-at.jpg"
  },
  "Pirelli|SCORPION XTM AT (ELECT-EV)": {
-  "img": "img/pirelli-scorpion-xtm-at-elect-ev.jpg"
+  "fait": 1,
+  "garantie": "55 000 milles (≈ 88 000 km)",
+  "img": "img/pirelli-scorpion-xtm-at-elect-ev.jpg",
+  "lien": "https://www.pirelli.com/tires/en-ca/car/catalog/product/scorpion-xtm-at-elect",
+  "plus": "Version Elect pour véhicules électriques : faible résistance au roulement et bruit réduit. Le symbole montagne-flocon (3PMSF) ne figure pas sur toutes les grandeurs : vérifier le flanc.",
+  "sp": {
+   "tw": "650 (selon la grandeur)"
+  },
+  "src": [
+   "https://www.pirelli.com/tires/en-ca/car/catalog/product/scorpion-xtm-at-elect",
+   "https://www.pirelli.com/tires/en-us/car/catalog/product/scorpion-xtm-at/265_70-r17",
+   "https://www.pirelli.com/tires/en-us/car/catalog/product/scorpion-xtm-at/275_50-r22"
+  ]
  },
  "Pirelli|SCORPION ZERO AS PLUS 3 (ELECT-EV / NCS)": {
   "img": "img/pirelli-scorpion-zero-as-plus-3-elect-ev-ncs.jpg"
@@ -3203,10 +3907,17 @@
   }
  },
  "Sailun|ICE BLAZER WST2": {
+  "fait": 1,
   "img": "img/sailun-ice-blazer-wst2.jpg",
+  "plus": "Lamelles en zigzag pour mordre dans la neige et la glace, rainures en angle pour chasser la gadoue et l’eau. Peut recevoir des clous.",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://pmctire.com/brands/tire/sailun-tire/iceblazer-wst2",
+   "https://tyrepress.com/2012/09/sailun_winter_ice_blazer_available_in_europe",
+   "https://www.tirendo.ie/product/R-255689"
+  ]
  },
  "Sailun|ICE BLAZER WSTX": {
   "fait": 1,
@@ -3325,10 +4036,21 @@
   ]
  },
  "Toyo|EXTENSA HP II": {
+  "fait": 1,
   "img": "img/toyo-extensa-hp-ii.jpg",
+  "lien": "https://www.toyotires.ca/tires/extensa_hp_ii",
+  "plus": "Gros blocs extérieurs pour une bonne tenue de route sur chaussée sèche. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
   "sp": {
-   "dessin": "Directionnelle"
-  }
+   "dessin": "Directionnelle",
+   "tw": "500",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://spec.tireweb.com/tires/249032",
+   "https://toyotires.com/product/extensa-hp2",
+   "https://www.toyotires.ca/tires/extensa_hp_ii"
+  ]
  },
  "Toyo|M-55": {
   "img": "img/toyo-m-55.jpg"
@@ -3423,7 +4145,21 @@
   "img": "img/toyo-open-country-a-t-iii-3pms.jpg"
  },
  "Toyo|OPEN COUNTRY A/T III EV": {
-  "img": "img/toyo-open-country-a-t-iii-ev.jpg"
+  "fait": 1,
+  "garantie": "50 000 à 65 000 milles (≈ 80 000 à 104 000 km) selon la grandeur",
+  "img": "img/toyo-open-country-a-t-iii-ev.jpg",
+  "lien": "https://www.toyotires.com/open-country-at3-ev",
+  "sp": {
+   "tw": "600",
+   "utqg_adh": "A",
+   "utqg_temp": "A ou B (selon la grandeur)"
+  },
+  "src": [
+   "https://www.tirerack.com/tires/toyo-open-country-a-t-iii-ev",
+   "https://www.toyotires.com/open-country-at3-ev",
+   "https://www.tyrereviews.com/Tyre/Toyo/Open-Country-A~s~T-III-EV.htm"
+  ],
+  "t": "Pneu tout-terrain conçu pour les camionnettes et VUS électriques. Il tient compte du poids plus élevé de ces véhicules et vise à préserver l’autonomie. Flancs à crampons AeroWing qui réduisent la traînée aérodynamique. Homologué montagne-flocon (3PMSF) pour la neige sévère."
  },
  "Toyo|OPEN COUNTRY A20": {
   "img": "img/toyo-open-country-a20.jpg"
@@ -3435,7 +4171,14 @@
   "img": "img/toyo-open-country-a30.jpg"
  },
  "Toyo|OPEN COUNTRY C/T": {
-  "img": "img/toyo-open-country-c-t.jpg"
+  "fait": 1,
+  "img": "img/toyo-open-country-c-t.jpg",
+  "lien": "https://www.toyotires.ca/tires/open_country_c_t",
+  "plus": "Pneu de camionnette LT : pas de cote UTQG (non exigée pour ce type de pneu).",
+  "src": [
+   "https://www.tire-reviews.com/Tire/Toyo/Open-Country-C~s~T.htm",
+   "https://www.toyotires.ca/tires/open_country_c_t"
+  ]
  },
  "Toyo|OPEN COUNTRY H/T II": {
   "fait": 1,
@@ -3481,10 +4224,17 @@
   "img": "img/toyo-open-country-r-t-trail.jpg"
  },
  "Toyo|OPEN COUNTRY WLT1": {
+  "fait": 1,
   "img": "img/toyo-open-country-wlt1.jpg",
+  "lien": "https://www.toyotires.ca/tires/open_country_wlt1",
+  "plus": "Homologué montagne-flocon (3PMSF). Blocs très rigides qui gardent leur forme sous charge lourde, rainures larges et profondes et forte densité de lamelles pour la glace.",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
-  }
+  },
+  "src": [
+   "https://toyotires.com/product/open-country-wlt1",
+   "https://www.toyotires.ca/tires/open_country_wlt1"
+  ]
  },
  "Toyo|PROXES A20": {
   "img": "img/toyo-proxes-a20.jpg"
@@ -3513,7 +4263,20 @@
   ]
  },
  "Uniroyal|LAREDO HT": {
-  "img": "img/uniroyal-laredo-ht.jpg"
+  "fait": 1,
+  "img": "img/uniroyal-laredo-ht.jpg",
+  "plus": "Dessin symétrique facile à permuter, avec de larges rainures pour limiter l’aquaplanage. Non homologué pour l’hiver : au Québec, pneus d’hiver obligatoires du 1er décembre au 15 mars.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "540 ou 600 (selon la grandeur)",
+   "utqg_adh": "B",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.discounttire.com/buy-tires/uniroyal-laredo-h-t/p/134018",
+   "https://www.prioritytire.com/by-brand/uniroyal-tires/laredo-ht/255-70r17-112t-169661",
+   "https://www.uniroyaltires.com/homepage/tires-care/warranty"
+  ]
  },
  "Uniroyal|POWER PAW AS": {
   "fait": 1,
@@ -3670,7 +4433,14 @@
   "img": "img/yokohama-geolandar-a-t-g015a.jpg"
  },
  "Yokohama|GEOLANDAR A/T XD G017": {
-  "img": "img/yokohama-geolandar-a-t-xd-g017.jpg"
+  "fait": 1,
+  "img": "img/yokohama-geolandar-a-t-xd-g017.jpg",
+  "lien": "https://www.yokohamatire.com/tires/geolandar-a-t-xd",
+  "plus": "Flancs à 3 plis et ceinture de nylon pleine largeur pour résister aux coupures. Nombreuses lamelles ondulées et éjecteurs de pierres.",
+  "src": [
+   "https://www.quadratec.com/products/yokohama-geolandar-all-terrain-xd-tire",
+   "https://www.yokohamatire.com/tires/geolandar-a-t-xd"
+  ]
  },
  "Yokohama|GEOLANDAR A/T4 G018": {
   "fait": 1,
