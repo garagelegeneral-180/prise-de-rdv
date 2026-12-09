@@ -147,6 +147,9 @@ table.det td:last-child{text-align:right}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:22px 0 40px}
 .piege{position:absolute;left:-5000px}
 .maj{font-size:.8rem;color:var(--muted)}
+.saison{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:8px}
+.saison.hiver{background:#16324a;color:#bfe6ff;border:1px solid #2f6b96}
+.saison.ete{background:#3a2c12;color:#ffd98a;border:1px solid #8c6216}
 .galerie{display:flex;gap:8px;overflow:auto}.galerie img{height:120px;background:#f4f1ea;border-radius:10px;padding:4px}
 </style>
 </head>
@@ -421,11 +424,20 @@ function img(m, p, attr) {
   const src = loc || ext; if (!src) return "";
   return `<img ${attr} src="${esc(src)}"${loc && ext ? ` onerror="this.onerror=null;this.src='${esc(ext)}'"` : ""}>`;
 }
+/* Saison : symbole montagne + flocon (homologué hiver) ou 4 saisons / été */
+const PMSF = '<svg viewBox="0 0 40 32" width="30" height="24" aria-hidden="true"><path d="M1 31 L12 10 L18 19 L25 4 L39 31 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round" transform="translate(24 22)"><path d="M0-7V7M-6.1-3.5L6.1 3.5M-6.1 3.5L6.1-3.5"/></g></svg>';
+function saison(p) {
+  const s = String(mod(p).s || "").toLowerCase();
+  if (p.s === "hiver" && /4 saisons/.test(s)) return { cls: "hiver", ico: PMSF, txt: "4 saisons homologué hiver" };
+  if (p.s === "hiver") return { cls: "hiver", ico: PMSF, txt: "Pneu d'hiver" };
+  return { cls: "ete", ico: "☀", txt: /été/.test(s) ? "Été" : "4 saisons / été" };
+}
+const badgeSaison = p => { const x = saison(p); return `<span class="saison ${x.cls}" title="${x.cls === "hiver" ? "Homologué pour l'hiver (symbole de la montagne et du flocon)" : "Pneu 4 saisons / été : pas homologué pour l'hiver"}">${x.ico}<span>${esc(x.txt)}</span></span>`; };
 function carte(p) {
   const m = mod(p), c = calcul(p, 4), d = document.createElement("article"); d.className = "carte";
   const badges = [(gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, p.clou && '<span class="badge clou">Clouté</span>', p.ctb && '<span class="badge clou">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
   d.innerHTML = `<div class="img" data-act="voir">${img(m, p, 'loading="lazy" alt="' + esc(p.m + " " + p.mo) + '"')}<div class="badges">${badges}</div></div>
-   <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>
+   <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>${badgeSaison(p)}
    <div class="specs">${esc(p.d)}</div>${barres(p)}
    <div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    <div class="prix"><span class="unit">${argent(p.prix)}</span><small>/ pneu</small></div>
@@ -465,7 +477,7 @@ function fiche(p) {
   const points = String(m.t || "").split("\n").map(x => x.trim()).filter(Boolean);
   ouvrir(`<div class="marque">${esc(p.m)}</div><h2>${esc(p.mo)}</h2>
    <div class="fiche"><div class="img">${img(m, p, 'alt=""')}</div>
-   <div style="display:grid;gap:12px">${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
+   <div style="display:grid;gap:12px">${badgeSaison(p)}${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    ${p.rp ? `<div class="badge rp" style="justify-self:start">Remise postale du manufacturier : ${p.rp} $</div>` : ""}
    <div class="calc"><table>${lignesCalc(c, 4)}</table></div>
    <button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver ma pose</button></div></div>
