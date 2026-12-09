@@ -55,6 +55,24 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 dialog::backdrop{background:rgba(0,0,0,.6)}.ferme{float:right;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--muted)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}.msg{color:var(--err);margin:8px 0}
 .aide{color:var(--muted);font-size:.88rem}.maj{color:var(--muted);font-size:.8rem;margin:20px 0}
+@media(max-width:640px){
+  header.top .wrap{height:56px;gap:8px;padding:0 10px}header.top img{height:38px}
+  .nom{font-size:1rem}.nom small{display:none}
+  .tel{font-size:0;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.tel::before{content:"📞";font-size:1rem}
+  header.top .btn2{padding:6px 10px;font-size:.8rem}
+  .hero{padding:16px 0 6px}.hero h1{font-size:2rem}.hero p{font-size:.95rem}
+  main.wrap{display:flex;flex-direction:column}
+  main.wrap > .form{order:1;margin-top:4px}main.wrap > #res{order:2}main.wrap > .types{order:3;margin-top:18px}main.wrap > .maj{order:4}
+  .types{padding:10px;gap:10px}.types ul{font-size:.88rem}
+  .carte{display:grid;grid-template-columns:118px minmax(0,1fr)}
+  .carte .img{aspect-ratio:auto!important;min-height:140px}
+  .carte .corps{padding:10px 12px;font-size:.9rem}.modele{font-size:1.15rem}.prix{font-size:1.45rem}
+  .carte .actions{grid-column:1/-1;padding:0 12px 12px}
+  .form{grid-template-columns:1fr;padding:12px;gap:8px}
+  .grille{grid-template-columns:minmax(0,1fr)}
+  dialog{width:100vw;max-width:100vw;border-radius:16px 16px 0 0;margin:auto auto 0}
+  .deux{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
