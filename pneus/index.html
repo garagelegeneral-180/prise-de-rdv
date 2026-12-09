@@ -9,8 +9,8 @@
 <meta property="og:description" content="Prix installé, taxes incluses. Réservez votre pose en ligne, le soir, de chez vous.">
 <meta property="og:image" content="https://garagelegeneral-180.github.io/prise-de-rdv/pneus/apercu-pneus.jpg">
 <meta name="theme-color" content="#110f0c">
-<link rel="icon" href="../favicon.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="icone-boutique-180.png">
+<link rel="apple-touch-icon" href="icone-boutique-180.png">
 <style>
 :root{--bg:#110f0c;--panel:#1b1814;--panel2:#221e18;--line:#3a3226;--ink:#f1e9d8;--muted:#a89c86;--gold:#d8b660;--gold-hi:#f1d98a;--gold-lo:#8c6216;
 --or:linear-gradient(100deg,#7a5410,#c99a2e 30%,#f1d98a 50%,#c99a2e 70%,#8c6216);--ok:#7fc79a;--warn:#f2c46c;--err:#f2786c;--soft:#2a2419;--ice:#9fd3f0;
@@ -22,7 +22,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 header.top{position:sticky;top:0;z-index:20;background:rgba(17,15,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
-header.top img{height:44px}
+header.top img{height:50px}
 header.top .nom{font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:.02em;line-height:1}
 header.top .nom small{display:block;font-family:var(--f-body);font-weight:400;font-size:.78rem;color:var(--muted);letter-spacing:0}
 .sp{flex:1}
@@ -59,6 +59,23 @@ main{padding:10px 0 60px}
 .puce{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:.92rem}
 .puce[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi);background:var(--soft)}
 select.tri{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.zone{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.zone{grid-template-columns:minmax(0,1fr)}}
+.avance{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px 14px 12px;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:860px){.avance{position:static;max-height:none}}
+.avance>summary{cursor:pointer;font-family:var(--f-display);font-size:1.3rem;padding:10px 0;color:var(--gold-hi);list-style:none}
+.avance>summary::after{content:" ▾";color:var(--muted)}
+.grp{border-top:1px solid var(--line);padding:10px 0}
+.grp h4{margin:0 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.opt{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.93rem;cursor:pointer}
+.opt input{accent-color:#d8b660;width:17px;height:17px}
+.opt small{margin-left:auto;color:var(--muted)}
+.opt.zero{opacity:.4}
+.plus{background:none;border:0;color:var(--gold-hi);cursor:pointer;padding:4px 0;font-size:.85rem}
+.curseur{display:grid;gap:2px;font-size:.88rem;margin:4px 0}
+.curseur input{width:100%;accent-color:#d8b660}
+.curseur b{color:var(--gold-hi);font-weight:600}
+.actifs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .carte{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
 .carte:hover{border-color:var(--gold-lo);transform:translateY(-2px)}
@@ -130,11 +147,12 @@ table.det td:last-child{text-align:right}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:22px 0 40px}
 .piege{position:absolute;left:-5000px}
 .maj{font-size:.8rem;color:var(--muted)}
+.galerie{display:flex;gap:8px;overflow:auto}.galerie img{height:120px;background:#f4f1ea;border-radius:10px;padding:4px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a href="../" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit"><img src="../logo.png" alt="Garage Le Général"><span class="nom">Boutique Le Général<small>Pneus posés au 180, rue Galt Ouest, Sherbrooke</small></span></a>
+  <a href="../" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit"><img src="logo-boutique.png" alt="Boutique de pneus du Garage Le Général"><span class="nom">Boutique Le Général<small>Pneus posés au 180, rue Galt Ouest, Sherbrooke</small></span></a>
   <span class="sp"></span>
   <a class="tel" href="tel:+18192397671">📞 819 239-7671</a>
   <a class="btn2" href="../">Autres travaux</a>
@@ -142,8 +160,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
 
 <section class="hero"><div class="wrap">
   <h1>Vos pneus, <em>au juste prix</em>,<br>posés chez nous.</h1>
-  <p>Prix installé, taxes incluses, sans surprise. Choisissez votre pneu ce soir, de chez vous, et réservez votre heure de pose en 2 minutes.</p>
-  <ul class="atouts"><li>Seulement des pneus disponibles</li><li>Pose et équilibrage inclus dans le total</li><li>Remises postales des manufacturiers</li><li>Conseils d'un vrai garage</li></ul>
+  <p>Prix installé, taxes incluses, sans surprise. Choisissez votre pneu ce soir, de chez vous, et réservez votre pose, ou votre ramassage en magasin, en 2 minutes.</p>
+  <ul class="atouts"><li>Seulement des pneus disponibles</li><li>Installation au garage ou ramassage en magasin</li><li>Livraison possible : appelez-nous</li><li>Remises postales des manufacturiers</li><li>Conseils d'un vrai garage</li></ul>
   <form class="chercher" id="fCherche" autocomplete="off">
     <div class="ligne">
       <label class="champ"><span>Largeur</span><select id="sL" required><option value="">—</option></select></label>
@@ -176,8 +194,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
       <option value="glace">Meilleur sur la glace</option><option value="neige">Meilleur dans la neige</option>
       <option value="dur">Plus durable</option><option value="doux">Plus silencieux</option>
     </select></div>
-  <div class="filtres" id="filtres"></div>
-  <div class="grille" id="grille"></div>
+  <div class="zone">
+    <details class="avance" id="avance" open><summary>Filtres approfondis</summary><div id="groupes"></div></details>
+    <div><div class="actifs" id="actifs"></div><div class="grille" id="grille"></div></div>
+  </div>
   <p class="maj" id="maj"></p>
 </main>
 
@@ -187,6 +207,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
 
 <footer><div class="wrap">
   Garage Le Général · 180, rue Galt Ouest, Sherbrooke · <a href="tel:+18192397671">819 239-7671</a><br>
+  Installation au garage ou ramassage en magasin. Livraison : sur demande, appelez-nous.<br>
   Prix en dollars canadiens, par pneu, avant taxes, sauf le « total installé » qui inclut la pose, l'équilibrage, le droit spécifique sur les pneus neufs (4,50 $/pneu) et les taxes (TPS et TVQ). Prix et disponibilité sujets à changement ; le prix est confirmé à la réservation. Remises postales : offertes par les manufacturiers selon leurs conditions.
 </div></footer>
 
@@ -199,17 +220,19 @@ const PORTES_PNEUS = [3, 1, 2];
 const DELAIS = { p: 1, j1: 2, j3: 4 };
 const DISPO_TXT = { p: "✓ En stock · pose dès le prochain jour ouvrable", j1: "Livré en 1 jour", j3: "Livré en 1 à 3 jours" };
 const NOTES = [["glace", "Glace", "Adhérence sur la glace"], ["neige", "Neige", "Adhérence sur la neige"], ["dur", "Durabilité", "Durabilité"], ["doux", "Silence", "Douceur de roulement"]];
+const NOTES_PLUS = NOTES.concat([["pluie", "Pluie", "Adhérence sous la pluie"], ["sec", "Sec", "Performance sur chaussée sèche"], ["stab", "Stabilité", "Stabilité"], ["rig", "Précision", "Rigidité et appui"], ["hiv", "Hiver", "Performance hivernale"]]);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const argent = n => (Math.round(n * 100) / 100).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $";
 const sur = u => /^https:\/\//.test(String(u || "")) ? u : "";
 
-const st = { cat: null, saison: "hiver", pickup: "", taille: "", tri: "reco", marques: new Set(), filtres: new Set(), cmp: [], dispos: null };
+const st = { cat: null, saison: "hiver", pickup: "", taille: "", tri: "reco", fa: {}, cur: {}, fiches: {}, fus: {}, cmp: [], dispos: null };
 
 /* ===== Catalogue ===== */
 async function chargerCatalogue() {
-  const r = await fetch(API + "?api=pneus_catalogue");
+  const [r, f] = await Promise.all([fetch(API + "?api=pneus_catalogue"), fetch("fiches.json").catch(() => null)]);
   st.cat = await r.json();
+  try { st.fiches = f && f.ok ? await f.json() : {}; } catch (e) { st.fiches = {}; }
   if (!st.cat.pneus) throw new Error("catalogue");
   const L = new Set(), P = new Set(), D = new Set();
   Object.keys(st.cat.tailles).forEach(t => { L.add(t.slice(0, 3)); P.add(t.slice(3, 5)); D.add(t.slice(5)); });
@@ -233,8 +256,8 @@ function poseCle(diam, pickup) {
   }
   return diam >= 20 ? "pose2021" : diam >= 18 ? "pdp18" : "pdp";
 }
-function calcul(p, qte) {
-  const k = poseCle(p.diam, st.pickup), pose = st.cat.poses[k] || 0, parPneu = k !== "pose2021";
+function calcul(p, qte, sansPose) {
+  const k = poseCle(p.diam, st.pickup), pose = sansPose ? 0 : (st.cat.poses[k] || 0), parPneu = k !== "pose2021";
   const pneus = p.prix * qte, droit = st.cat.poses.droit * qte, poseT = parPneu ? pose * qte : pose * qte / 4;
   const avant = pneus + droit + poseT, tx = avant * TAXES;
   return { pneus, droit, pose: poseT, avant, tx, total: avant + tx };
@@ -244,7 +267,7 @@ function calcul(p, qte) {
 function lancer(push = true) {
   const t = $("sL").value + $("sP").value + $("sD").value;
   if (t.length < 7) return;
-  st.taille = t; st.marques.clear(); st.filtres.clear();
+  st.taille = t; st.fa = {}; st.cur = {};
   if (push) history.replaceState(null, "", "#" + t + "-" + st.saison + (st.pickup ? "-pu" + st.pickup : ""));
   $("resultats").hidden = false; afficher();
   $("resultats").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -253,27 +276,23 @@ function liste() {
   const ids = st.cat.tailles[st.taille] || [];
   return ids.map(id => st.cat.pneus[id]).filter(p => p && (st.saison === "tous" || p.s === st.saison));
 }
-function mod(p) { return st.cat.modeles[p.mk] || {}; }
+function mod(p) {
+  const k = p.mk; if (st.fus[k]) return st.fus[k];
+  const a = st.cat.modeles[k] || {}, e = st.fiches[k] || {}, m = Object.assign({}, a);
+  m.n = Object.assign({}, e.n || {}, a.n || {});
+  const sp = Object.assign({}, a.sp || {}); for (const x in (e.sp || {})) if (!sp[x] || /^N\/D$/i.test(sp[x])) sp[x] = e.sp[x]; m.sp = sp;
+  ["c", "g", "s"].forEach(x => { if (!m[x] && e[x]) m[x] = e[x]; });
+  if (String(a.t || "").length < 120 && e.t) m.t = [a.t, e.t].filter(Boolean).join("\n");
+  m.plus = e.plus || ""; m.garantie = e.garantie || ""; m.lien = e.lien || ""; m.photos = e.photos || [];
+  m.img = e.img || a.img || ""; m.imgStox = a.img || "";
+  return (st.fus[k] = m);
+}
 function note(p, k) { const n = mod(p).n || {}; return n[k] ?? null; }
 function afficher() {
   const tTxt = st.taille.slice(0, 3) + "/" + st.taille.slice(3, 5) + "R" + st.taille.slice(5);
   let l = liste();
   $("titreRes").textContent = tTxt + " · " + ({ hiver: "Hiver", "4saisons": "4 saisons / été", tous: "Toutes saisons" }[st.saison]);
-  // filtres
-  const marques = [...new Set(l.map(p => p.m))].sort();
-  const f = $("filtres"); f.innerHTML = "";
-  const puce = (txt, on, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "puce"; b.textContent = txt; b.setAttribute("aria-pressed", on); b.onclick = fn; f.append(b); };
-  [["stock", "En stock seulement"], ["clou", "Cloutés"], ["cloutable", "Cloutables"], ["rp", "Avec remise postale"], ["prem", "Haut de gamme"]].forEach(([k, txt]) => {
-    if (k === "clou" && !l.some(p => p.clou)) return; if (k === "cloutable" && !l.some(p => p.ctb)) return;
-    puce(txt, st.filtres.has(k), () => { st.filtres.has(k) ? st.filtres.delete(k) : st.filtres.add(k); afficher(); });
-  });
-  marques.forEach(m => puce(m, st.marques.has(m), () => { st.marques.has(m) ? st.marques.delete(m) : st.marques.add(m); afficher(); }));
-  if (st.marques.size) l = l.filter(p => st.marques.has(p.m));
-  if (st.filtres.has("stock")) l = l.filter(p => p.dispo === "p");
-  if (st.filtres.has("clou")) l = l.filter(p => p.clou);
-  if (st.filtres.has("cloutable")) l = l.filter(p => p.ctb);
-  if (st.filtres.has("rp")) l = l.filter(p => p.rp);
-  if (st.filtres.has("prem")) l = l.filter(p => /premium|haut de gamme/i.test(mod(p).g || ""));
+  l = filtrer(l);
   const moy = p => { const n = mod(p).n || {}; const v = Object.values(n); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 6; };
   const tri = {
     prix: (a, b) => a.prix - b.prix, prixd: (a, b) => b.prix - a.prix,
@@ -288,20 +307,129 @@ function afficher() {
   l.forEach(p => g.append(carte(p)));
   majCmp();
 }
-function barres(p) {
+/* ===== Filtres approfondis ===== */
+const VIT = { Q: 160, R: 170, S: 180, T: 190, H: 210, V: 240, W: 270, Y: 300, Z: 300 };
+function gamme(m) {
+  const g = String(m.g || "") + " " + String(m.c || "");
+  if (/pr[ée]mium/i.test(g)) return "Premium";
+  if (/haut de gamme|sup[ée]rieur/i.test(g)) return "Haut de gamme";
+  if (/interm/i.test(g)) return "Intermédiaire";
+  if (/[ée]conom/i.test(g)) return "Économique";
+  return null;
+}
+function usages(p) {
+  const m = mod(p), t = (String(m.c || "") + " " + String(m.g || "") + " " + p.mo).toLowerCase(), u = new Set();
+  const c = String(m.c || "").trim().toLowerCase();
+  if (/^LT/.test(p.d) || /commercial|pick/.test(t) || /^camionnette( sport)?$/.test(c)) u.add("Camionnette / pick-up");
+  if (/vus|suv|cuv/.test(t)) u.add("VUS");
+  if (/\ba\/?t\b|tout-terrain|all.?terrain|\bm\/?t\b|r\/?t\b/.test(t)) u.add("Tout-terrain");
+  if (/sport|perf/.test(t)) u.add("Sport / performance");
+  if (/touring|confort/.test(t)) u.add("Touring / confort");
+  if (/automobile|auto\b|tourisme/.test(t) || !u.size) u.add("Automobile");
+  return [...u];
+}
+function charge(p) { const m = p.d.match(/(?:^|\s)(\d{2,3})(?:\/\d{2,3})?[A-Z]\b/); return p.ic ? parseInt(p.ic) : m ? +m[1] : null; }
+function construction(p) {
+  if (/^LT/.test(p.d)) { const r = p.d.match(/\bLR([C-F])\b/); return "Camionnette LT" + (r ? " (charge " + r[1] + ")" : ""); }
+  return /\sXL\s/.test(p.d) ? "Renforcé XL" : "Charge standard";
+}
+function lettrage(p) {
+  const v = String((mod(p).sp || {}).lettrage || "") + " " + p.d;
+  if (/blanc|\bOWL\b|\bRWL\b|\bWL\b/i.test(v)) return "Lettres blanches";
+  if (/noir|\bBSW\b|\bBW\b|\bBL\b/i.test(v)) return "Flanc noir";
+  return null;
+}
+const nd = v => v && !/^N\/D$/i.test(v) ? v : "";
+const GROUPES = [
+  ["dispo", "Disponibilité", p => [{ p: "En stock", j1: "Livré en 1 jour", j3: "Livré en 1 à 3 jours" }[p.dispo]], ["En stock", "Livré en 1 jour", "Livré en 1 à 3 jours"]],
+  ["offre", "Offres", p => [p.rp && "Remise postale", p.liq && "Liquidation", p.nouv && "Nouveauté", (mod(p).tags || []).includes("OEM") && "Équipement d'origine (OEM)"]],
+  ["marque", "Marques", p => [p.m]],
+  ["gamme", "Gamme", p => [gamme(mod(p))], ["Premium", "Haut de gamme", "Intermédiaire", "Économique"]],
+  ["usage", "Type de véhicule", p => usages(p)],
+  ["hiver", "Hiver", p => [p.clou && "Clouté", p.ctb && "Cloutable", (p.s === "hiver") && "Homologué hiver (flocon ❄)"]],
+  ["constr", "Construction", p => [construction(p), /oui/i.test((mod(p).sp || {}).plat || "") && "Roulement à plat (run-flat)"]],
+  ["vit", "Indice de vitesse", p => [p.cv && VIT[p.cv] ? p.cv + " (" + VIT[p.cv] + " km/h)" : null], Object.keys(VIT).map(k => k + " (" + VIT[k] + " km/h)")],
+  ["dessin", "Dessin de semelle", p => [nd((mod(p).sp || {}).dessin)]],
+  ["lettre", "Lettrage", p => [lettrage(p)]],
+  ["homol", "Homologation constructeur", p => [nd((mod(p).sp || {}).homologation)]]
+];
+const CURSEURS = [
+  ["prix", "Prix maximum par pneu", p => p.prix, "max"],
+  ["chg", "Indice de charge minimum", p => charge(p), "min"],
+  ["glace", "Glace : note minimum", p => note(p, "glace"), "min"],
+  ["neige", "Neige : note minimum", p => note(p, "neige"), "min"],
+  ["dur", "Durabilité : note minimum", p => note(p, "dur"), "min"],
+  ["doux", "Silence : note minimum", p => note(p, "doux"), "min"],
+  ["tw", "Usure UTQG minimum", p => parseInt(nd((mod(p).sp || {}).tw)) || null, "min"]
+];
+function passe(p, sauf) {
+  for (const [k, , fn] of GROUPES) { if (k === sauf) continue; const sel = st.fa[k]; if (sel && sel.size && !fn(p).some(v => v && sel.has(v))) return false; }
+  for (const [k, , fn, sens] of CURSEURS) { if (k === sauf) continue; const c = st.cur[k]; if (c == null) continue; const v = fn(p); if (v == null || (sens === "max" ? v > c : v < c)) return false; }
+  return true;
+}
+function filtrer(tous) {
+  const G = $("groupes"); G.innerHTML = ""; const actifs = [];
+  for (const [k, titre, fn, ordre] of GROUPES) {
+    const base = tous.filter(p => passe(p, k)), n = {}, total = {};
+    tous.forEach(p => fn(p).forEach(v => { if (v) total[v] = 1; }));
+    base.forEach(p => new Set(fn(p).filter(Boolean)).forEach(v => { n[v] = (n[v] || 0) + 1; }));
+    let vals = Object.keys(total); if (!vals.length) continue;
+    vals.sort(ordre ? (a, b) => (ordre.indexOf(a) + 1 || 99) - (ordre.indexOf(b) + 1 || 99) : (a, b) => a.localeCompare(b, "fr"));
+    if (k === "vit") vals.reverse();
+    const sel = st.fa[k] || new Set(), d = document.createElement("div"); d.className = "grp";
+    d.innerHTML = `<h4>${esc(titre)}</h4>`;
+    const long = vals.length > 7 && !st.cur["_ouvert_" + k];
+    vals.forEach((v, i) => {
+      if (sel.has(v)) actifs.push([k, v]);
+      const lab = document.createElement("label"); lab.className = "opt" + (n[v] ? "" : " zero"); if (long && i >= 6 && !sel.has(v)) lab.hidden = true;
+      lab.innerHTML = `<input type="checkbox" ${sel.has(v) ? "checked" : ""}><span>${esc(v)}</span><small>${n[v] || 0}</small>`;
+      lab.querySelector("input").onchange = e => { const s2 = st.fa[k] = st.fa[k] || new Set(); e.target.checked ? s2.add(v) : s2.delete(v); afficher(); };
+      d.append(lab);
+    });
+    if (long) { const b = document.createElement("button"); b.type = "button"; b.className = "plus"; b.textContent = "+ Voir les " + vals.length; b.onclick = () => { st.cur["_ouvert_" + k] = 1; afficher(); }; d.append(b); }
+    G.append(d);
+  }
+  for (const [k, titre, fn, sens] of CURSEURS) {
+    const vs = tous.map(fn).filter(v => v != null && !isNaN(v)); if (vs.length < 2) continue;
+    let lo = Math.min(...vs), hi = Math.max(...vs); if (lo === hi) continue;
+    const pas = k === "prix" ? 5 : k === "tw" ? 20 : k === "chg" ? 1 : 0.5;
+    if (k === "prix") { lo = Math.floor(lo / 5) * 5; hi = Math.ceil(hi / 5) * 5; }
+    const c = st.cur[k], val = c ?? (sens === "max" ? hi : lo), fmt = v => k === "prix" ? argent(v) : String(v).replace(".", ",");
+    if (c != null) actifs.push([k, null, titre.split(":")[0].replace(" minimum", "").replace(" maximum", "") + (sens === "max" ? " ≤ " : " ≥ ") + fmt(c)]);
+    const d = document.createElement("div"); d.className = "grp curseur";
+    d.innerHTML = `<h4>${esc(titre)}</h4><input type="range" min="${lo}" max="${hi}" step="${pas}" value="${val}" aria-label="${esc(titre)}"><span><b>${fmt(val)}</b></span>`;
+    const r = d.querySelector("input"), b = d.querySelector("b");
+    r.oninput = () => { b.textContent = fmt(+r.value); };
+    r.onchange = () => { const v = +r.value; st.cur[k] = (sens === "max" ? v >= hi : v <= lo) ? null : v; afficher(); };
+    G.append(d);
+  }
+  const A = $("actifs"); A.innerHTML = "";
+  actifs.forEach(([k, v, txt]) => { const b = document.createElement("button"); b.type = "button"; b.className = "puce"; b.setAttribute("aria-pressed", "true"); b.textContent = (txt || v) + " ✕";
+    b.onclick = () => { if (v == null) st.cur[k] = null; else st.fa[k].delete(v); afficher(); }; A.append(b); });
+  if (actifs.length > 1) { const b = document.createElement("button"); b.type = "button"; b.className = "puce"; b.textContent = "Tout effacer"; b.onclick = () => { st.fa = {}; st.cur = {}; afficher(); }; A.append(b); }
+  $("avance").querySelector("summary").textContent = "Filtres approfondis" + (actifs.length ? " (" + actifs.length + ")" : "");
+  return tous.filter(p => passe(p, null));
+}
+
+function barres(p, tout) {
   const n = mod(p).n || {}; if (!Object.keys(n).length) return "";
-  return '<div class="notes">' + NOTES.filter(([k]) => n[k] != null).map(([k, lbl]) =>
+  return '<div class="notes">' + (tout ? NOTES_PLUS : NOTES).filter(([k]) => n[k] != null).map(([k, lbl]) =>
     `<div class="note"><span>${lbl}</span><i><b style="width:${Math.min(100, n[k] * 10)}%"></b></i><span>${n[k] > 10 ? "10+" : String(n[k]).replace(".", ",")}</span></div>`).join("") + "</div>";
+}
+function img(m, p, attr) {
+  const loc = /^img\/[a-z0-9-]+\.jpg$/.test(m.img) ? m.img : "", ext = sur(m.imgStox || p.img);
+  const src = loc || ext; if (!src) return "";
+  return `<img ${attr} src="${esc(src)}"${loc && ext ? ` onerror="this.onerror=null;this.src='${esc(ext)}'"` : ""}>`;
 }
 function carte(p) {
   const m = mod(p), c = calcul(p, 4), d = document.createElement("article"); d.className = "carte";
-  const badges = [m.g && `<span class="badge">${esc(m.g)}</span>`, p.clou && '<span class="badge clou">Clouté</span>', p.ctb && '<span class="badge clou">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
-  d.innerHTML = `<div class="img" data-act="voir">${sur(p.img || m.img) ? `<img loading="lazy" src="${esc(sur(p.img || m.img))}" alt="${esc(p.m + " " + p.mo)}">` : ""}<div class="badges">${badges}</div></div>
+  const badges = [(gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, p.clou && '<span class="badge clou">Clouté</span>', p.ctb && '<span class="badge clou">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
+  d.innerHTML = `<div class="img" data-act="voir">${img(m, p, 'loading="lazy" alt="' + esc(p.m + " " + p.mo) + '"')}<div class="badges">${badges}</div></div>
    <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>
    <div class="specs">${esc(p.d)}</div>${barres(p)}
    <div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    <div class="prix"><span class="unit">${argent(p.prix)}</span><small>/ pneu</small></div>
-   <div class="total4">4 pneus installés : <b>${argent(c.total)}</b> <small>taxes incluses</small></div>
+   <div class="total4">4 pneus installés : <b>${argent(c.total)}</b> <small>taxes incluses</small><br><small>ou ramassage en magasin : ${argent(calcul(p, 4, true).total)}</small></div>
    <label class="comparer"><input type="checkbox" ${st.cmp.includes(p.id) ? "checked" : ""} data-act="cmp"> Comparer</label></div>
    <div class="actions"><button class="btn2" type="button" data-act="voir">Détails</button><button class="btnor" type="button" data-act="res">Réserver</button></div>`;
   d.onclick = e => { const a = e.target.closest("[data-act]"); if (!a) return; if (a.dataset.act === "voir") fiche(p); if (a.dataset.act === "res") reserver(p); if (a.dataset.act === "cmp") { basculerCmp(p.id, a.checked); } };
@@ -326,30 +454,35 @@ window.reserverId = id => reserver(st.cat.pneus[id]);
 /* ===== Fiche détaillée ===== */
 function ouvrir(html) { $("dlgCorps").innerHTML = '<button class="ferme" type="button" onclick="document.getElementById(\'dlg\').close()" aria-label="Fermer">✕</button>' + html; if (!$("dlg").open) $("dlg").showModal(); $("dlgCorps").scrollTop = 0; }
 function fiche(p) {
-  const m = mod(p), c = calcul(p, 4), sp = m.sp || {};
-  const nd = v => v && !/^N\/D$/i.test(v) ? v : "";
+  const m = mod(p), c = calcul(p, 4), spM = m.sp || {}, meme = m.spTaille && m.spTaille === String(p.d.match(/(\d{3})\/(\d{2})Z?R(\d{2})/) || []).split(",").slice(1).join("");
+  // les données propres à une grandeur (charge, largeur, diamètre, poids, jantes) ne valent que pour la grandeur de la fiche Stox
+  const sp = Object.assign({}, spM); if (!meme) ["charge", "vitesse", "section", "diametre", "poids", "jante", "jantes", "tours", "pression"].forEach(k => { sp[k] = ""; });
   const det = [["Grandeur", p.d], ["Saison", m.s], ["Catégorie", m.c], ["Gamme", m.g], ["Indice de charge", nd(sp.charge) || p.ic], ["Cote de vitesse", nd(sp.vitesse) || p.cv],
     ["Profondeur de semelle neuve", nd(sp.semelle)], ["Roulement à plat (run-flat)", nd(sp.plat)], ["Cloutable", p.ctb ? "Oui" : (p.clou ? "Déjà clouté" : "Non")],
-    ["Diamètre hors tout", nd(sp.diametre)], ["Poids du pneu", nd(sp.poids)], ["Homologation", nd(sp.homologation)]].filter(x => x[1]);
+    ["Dessin de semelle", nd(sp.dessin)], ["Flanc", nd(sp.lettrage)], ["Usure UTQG (treadwear)", nd(sp.tw)], ["UTQG adhérence / température", [nd(sp.utqg_adh), nd(sp.utqg_temp)].filter(Boolean).join(" / ")],
+    ["Pression maximale", nd(sp.pression)], ["Largeur de section", nd(sp.section)], ["Jante recommandée", nd(sp.jante)], ["Jantes acceptées", nd(sp.jantes)],
+    ["Diamètre hors tout", nd(sp.diametre)], ["Poids du pneu", nd(sp.poids)], ["Homologation constructeur", nd(sp.homologation)], ["Garantie du manufacturier", m.garantie]].filter(x => x[1]);
   const points = String(m.t || "").split("\n").map(x => x.trim()).filter(Boolean);
   ouvrir(`<div class="marque">${esc(p.m)}</div><h2>${esc(p.mo)}</h2>
-   <div class="fiche"><div class="img">${sur(m.img || p.img) ? `<img src="${esc(sur(m.img || p.img))}" alt="">` : ""}</div>
-   <div style="display:grid;gap:12px">${barres(p)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
+   <div class="fiche"><div class="img">${img(m, p, 'alt=""')}</div>
+   <div style="display:grid;gap:12px">${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    ${p.rp ? `<div class="badge rp" style="justify-self:start">Remise postale du manufacturier : ${p.rp} $</div>` : ""}
    <div class="calc"><table>${lignesCalc(c, 4)}</table></div>
    <button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver ma pose</button></div></div>
    ${(m.tags || []).length ? `<div class="badges" style="position:static;flex-direction:row;flex-wrap:wrap">${m.tags.map(t => `<span class="badge">${esc(t)}</span>`).join("")}</div>` : ""}
    ${points.length ? `<div><b>Points forts</b><ul class="texte" style="margin:6px 0 0;padding-left:20px">${points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+   ${m.plus ? `<div><b>Ce qu'il faut savoir</b><p class="texte" style="margin:6px 0 0">${esc(m.plus)}</p></div>` : ""}
+   ${m.photos.length ? `<div class="galerie">${m.photos.filter(u => /^img\/[a-z0-9-]+\.jpg$/.test(u)).map(u => `<img loading="lazy" src="${esc(u)}" alt="">`).join("")}</div>` : ""}
    <table class="det">${det.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>`);
 }
-function lignesCalc(c, q) {
-  return `<tr><td>${q} pneu${q > 1 ? "s" : ""}</td><td>${argent(c.pneus)}</td></tr><tr><td>Pose et équilibrage</td><td>${argent(c.pose)}</td></tr>
+function lignesCalc(c, q, ram) {
+  return `<tr><td>${q} pneu${q > 1 ? "s" : ""}</td><td>${argent(c.pneus)}</td></tr>${ram ? "" : `<tr><td>Pose et équilibrage</td><td>${argent(c.pose)}</td></tr>`}
    <tr><td>Droit spécifique pneus neufs</td><td>${argent(c.droit)}</td></tr><tr><td>TPS + TVQ</td><td>${argent(c.tx)}</td></tr>
-   <tr class="tot"><td>Total installé</td><td>${argent(c.total)}</td></tr>`;
+   <tr class="tot"><td>${ram ? "Total, ramassage en magasin" : "Total installé"}</td><td>${argent(c.total)}</td></tr>`;
 }
 
 /* ===== Réservation ===== */
-const R = { p: null, qte: 4, jour: null, t: null, mode: "attente" };
+const R = { p: null, qte: 4, jour: null, t: null, mode: "attente", liv: "pose" };
 const toMin = t => { const [h, m] = String(t || "0:0").split(":"); return (+h) * 60 + (+m || 0); };
 const hh = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 const hFr = m => Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0");
@@ -374,20 +507,23 @@ function libres(d, day) {
   return res;
 }
 function reserver(p) {
-  Object.assign(R, { p, qte: 4, jour: null, t: null, mode: "attente" });
+  Object.assign(R, { p, qte: 4, jour: null, t: null, mode: "attente", liv: "pose" });
   try { const s = JSON.parse(localStorage.getItem("glg-client") || "null"); if (s) R.memo = s; } catch (e) {}
   dessinerRes();
 }
 async function dessinerRes(msg) {
-  const p = R.p, c = calcul(p, R.qte), m = R.memo || {};
+  const p = R.p, ram = R.liv === "ramassage", c = calcul(p, R.qte, ram), m = R.memo || {};
   const min = ajouterOuvrables(aujourdhui(), DELAIS[p.dispo] || 4);
-  ouvrir(`<div class="marque">${esc(p.m)} · ${esc(p.d)}</div><h2>Réserver la pose : ${esc(p.mo)}</h2>
+  ouvrir(`<div class="marque">${esc(p.m)} · ${esc(p.d)}</div><h2>Réserver : ${esc(p.mo)}</h2>
+   <div class="seg" id="rLiv"><button type="button" data-v="pose" aria-pressed="${!ram}">🔧 Installation au garage</button><button type="button" data-v="ramassage" aria-pressed="${ram}">🏬 Je ramasse mes pneus</button></div>
+   <div class="aide">🚚 Vous préférez une livraison ? Appelez-nous au <a href="tel:+18192397671">${TEL}</a>.</div>
    <div class="seg" id="rQte">${[4, 2, 1].map(q => `<button type="button" data-q="${q}" aria-pressed="${R.qte === q}">${q} pneu${q > 1 ? "s" : ""}</button>`).join("")}</div>
-   <div class="calc"><table>${lignesCalc(c, R.qte)}</table></div>
-   <div class="aide">${p.dispo === "p" ? "Ces pneus sont en stock chez notre distributeur" : "Ces pneus arrivent " + (p.dispo === "j1" ? "en 1 jour" : "en 1 à 3 jours")} : première date de pose possible, le ${esc(jourLong(min))}.</div>
-   <div><b>Quand ?</b><div class="jours" id="rJours" style="margin-top:8px"><span class="aide">Chargement de l'agenda…</span></div></div>
+   <div class="calc"><table>${lignesCalc(c, R.qte, ram)}</table></div>
+   <div class="aide">${p.dispo === "p" ? "Ces pneus sont en stock chez notre distributeur" : "Ces pneus arrivent " + (p.dispo === "j1" ? "en 1 jour" : "en 1 à 3 jours")} : ${ram ? "prêts à ramasser" : "première date de pose possible"} le ${esc(jourLong(min))}.</div>
+   <div><b>${ram ? "Quand passerez-vous les chercher ?" : "Quand ?"}</b><div class="jours" id="rJours" style="margin-top:8px"><span class="aide">Chargement de l'agenda…</span></div></div>
    <div class="heures" id="rHeures"></div>
-   <div class="seg" id="rMode"><button type="button" data-v="attente" aria-pressed="${R.mode === "attente"}">J'attends sur place</button><button type="button" data-v="depot" aria-pressed="${R.mode === "depot"}">Je laisse le véhicule</button></div>
+   ${ram ? `<div class="aide">Au 180, rue Galt Ouest, Sherbrooke, pendant nos heures d'ouverture. On vous appelle si quelque chose change.</div>` : ""}
+   <div class="seg" id="rMode"${ram ? " hidden" : ""}><button type="button" data-v="attente" aria-pressed="${R.mode === "attente"}">J'attends sur place</button><button type="button" data-v="depot" aria-pressed="${R.mode === "depot"}">Je laisse le véhicule</button></div>
    <div class="deux"><label class="champ"><span>Nom</span><input id="rNom" autocomplete="name" value="${esc(m.nom || "")}"></label>
    <label class="champ"><span>Cellulaire</span><input id="rTel" inputmode="tel" autocomplete="tel" value="${esc(m.tel || "")}"></label></div>
    <label class="champ"><span>Courriel (pour la confirmation, optionnel)</span><input id="rCour" type="email" autocomplete="email" value="${esc(m.courriel || "")}"></label>
@@ -397,7 +533,8 @@ async function dessinerRes(msg) {
    <input class="piege" id="rSite" tabindex="-1" autocomplete="off" aria-hidden="true">
    ${msg ? `<div class="msg">${esc(msg)}</div>` : ""}
    <button class="btnor" id="rGo" type="button">Confirmer ma réservation · ${argent(c.total)}</button>
-   <p class="aide">Rien à payer en ligne : vous payez au garage, après la pose. Le prix affiché est réservé pour vous.</p>`);
+   <p class="aide">Rien à payer en ligne : vous payez au garage, ${ram ? "en ramassant vos pneus" : "après la pose"}. Le prix affiché est réservé pour vous.</p>`);
+  $("rLiv").onclick = e => { const b = e.target.closest("button"); if (!b) return; garder(); R.liv = b.dataset.v; R.t = null; dessinerRes(); };
   $("rQte").onclick = e => { const b = e.target.closest("button"); if (!b) return; R.qte = +b.dataset.q; garder(); dessinerRes(); };
   $("rMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; R.mode = b.dataset.v; [...$("rMode").children].forEach(x => x.setAttribute("aria-pressed", x === b)); };
   $("rGo").onclick = envoyer;
@@ -405,8 +542,8 @@ async function dessinerRes(msg) {
     const d = await dispos(); const jours = d.jours.filter(j => j >= min);
     const box = $("rJours"); if (!box) return; box.innerHTML = "";
     if (!jours.length) { box.innerHTML = `<span class="aide">Aucune date ouverte en ligne pour ces pneus. Appelez-nous au ${TEL}.</span>`; return; }
-    if (!R.jour || !jours.includes(R.jour)) R.jour = jours.find(j => libres(d, j).length) || null;
-    jours.forEach(j => { const n = libres(d, j).length, b = document.createElement("button"); b.type = "button"; b.className = "jour"; b.disabled = !n;
+    if (!R.jour || !jours.includes(R.jour)) R.jour = (ram ? jours[0] : jours.find(j => libres(d, j).length)) || null;
+    jours.forEach(j => { const n = ram ? 1 : libres(d, j).length, b = document.createElement("button"); b.type = "button"; b.className = "jour"; b.disabled = !n;
       b.setAttribute("aria-pressed", R.jour === j); const dt = new Date(j + "T12:00");
       b.innerHTML = `<small>${dt.toLocaleDateString("fr-CA", { weekday: "short" })}</small><b>${dt.getDate()}</b> <small>${dt.toLocaleDateString("fr-CA", { month: "short" })}</small>`;
       b.onclick = () => { R.jour = j; R.t = null; garder(); dessinerHeures(d); [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b)); }; box.append(b); });
@@ -415,23 +552,27 @@ async function dessinerRes(msg) {
 }
 function garder() { const g = id => ($(id) || {}).value || ""; R.memo = { nom: g("rNom"), tel: g("rTel"), courriel: g("rCour"), a: g("rA"), m: g("rM"), mo: g("rMo") }; }
 function dessinerHeures(d) {
-  const box = $("rHeures"); box.innerHTML = ""; if (!R.jour) return;
+  const box = $("rHeures"); box.innerHTML = ""; if (!R.jour || R.liv === "ramassage") return;
   libres(d, R.jour).forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "heure"; b.textContent = hh(t); b.setAttribute("aria-pressed", R.t === t);
     b.onclick = () => { R.t = t; [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b)); }; box.append(b); });
 }
 async function envoyer() {
   garder(); const m = R.memo;
-  if (!R.jour || R.t == null) return dessinerRes("Choisissez une journée et une heure.");
+  const ram = R.liv === "ramassage";
+  if (!R.jour || (!ram && R.t == null)) return dessinerRes(ram ? "Choisissez le jour où vous passerez." : "Choisissez une journée et une heure.");
   if (!m.nom.trim()) return dessinerRes("Entrez votre nom.");
   if (m.tel.replace(/\D/g, "").length !== 10) return dessinerRes("Entrez votre cellulaire (10 chiffres).");
   const b = $("rGo"); b.disabled = true; b.textContent = "Réservation…";
   try {
     const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_reserver", f: {
-      pneu: R.p.id, qte: R.qte, pickup: st.pickup, day: R.jour, t: R.t, mode: R.mode, nom: m.nom, tel: m.tel, courriel: m.courriel,
+      pneu: R.p.id, qte: R.qte, pickup: st.pickup, day: R.jour, t: ram ? null : R.t, mode: R.mode, livraison: ram ? "ramassage" : "pose", nom: m.nom, tel: m.tel, courriel: m.courriel,
       annee: m.a, marque: m.m, modele: m.mo, notes: ($("rNote").value || "").trim(), site: $("rSite").value } }) }).then(r => r.json());
     if (!j.ok) throw new Error(j.erreur || "Erreur");
     try { localStorage.setItem("glg-client", JSON.stringify(m)); } catch (e) {}
     const r = j.data;
+    if (r.ramassage) return ouvrir(`<div class="okbox"><div class="rond">✓</div><h2>Vos pneus sont réservés !</h2>
+      <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br>À ramasser à partir du <b>${esc(jourLong(R.jour))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
+      <p class="aide">Nous commandons vos pneus${m.courriel ? " et vous envoyons la confirmation par courriel" : ""}. Livraison, changement ou annulation : ${TEL}.</p></div>`);
     ouvrir(`<div class="okbox"><div class="rond">✓</div><h2>C'est réservé !</h2>
       <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br><b>${esc(jourLong(r.day))} à ${esc(hFr(r.t))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
       <p class="aide">Nous commandons vos pneus. Vous recevrez la confirmation par texto${m.courriel ? " et par courriel" : ""}. Pour changer ou annuler : ${TEL}.</p>
@@ -461,6 +602,7 @@ function blocDemande(tTxt) {
 /* ===== Démarrage ===== */
 function seg(id, cle) { $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; st[cle] = b.dataset.v; [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b)); if (st.taille) { lancer(); } }; }
 seg("segSaison", "saison"); seg("segVeh", "pickup");
+if (matchMedia("(max-width:860px)").matches) $("avance").open = false;
 $("tri").onchange = () => { st.tri = $("tri").value; afficher(); };
 $("fCherche").onsubmit = e => { e.preventDefault(); lancer(); };
 chargerCatalogue().then(() => {
