@@ -114,6 +114,7 @@ select.tri{background:var(--panel);border:1px solid var(--line);border-radius:99
 .actions{display:flex;gap:8px;padding:0 14px 14px}
 .actions .btnor{flex:1}
 .comparer{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);cursor:pointer}
+.introuv{background:var(--panel);border:1px dashed var(--gold-lo);border-radius:14px;padding:14px 16px;display:grid;gap:6px;margin:14px 0}.introuv span{color:var(--muted)}.introuv-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.introuv-b a,.introuv-b button{text-decoration:none}
 .vide{background:var(--panel);border:1px dashed var(--gold-lo);border-radius:16px;padding:22px;display:grid;gap:12px}
 .vide h3{font-family:var(--f-display);font-size:1.6rem;margin:0}
 .chargement{color:var(--muted);padding:30px 0;text-align:center}
@@ -214,6 +215,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
       <div class="flanc"><b>205</b>/<b>55</b>R<b>16</b> <span style="font-size:1rem;color:var(--muted)">91H</span></div>
       <p>205 = largeur, 55 = profil, 16 = diamètre. Elle est aussi sur l'autocollant dans le cadre de la porte du conducteur. Pas sûr ? <a href="tel:+18192397671">Appelez-nous</a>, on vous la trouve.</p>
     </details>
+    <div class="introuv"><b>Vous ne trouvez pas votre grandeur ou le pneu qu'il vous faut ?</b><span>On vous le trouve : envoyez-nous une demande en ligne ou appelez-nous.</span><div class="introuv-b"><button class="btn2" type="button" data-demande>✉️ Envoyer une demande</button><a class="btn2" href="tel:+18192397671">📞 819 239-7671</a></div></div>
   </form>
 </div></section>
 
@@ -228,6 +230,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
     <details class="avance" id="avance" open><summary>Filtres approfondis</summary><div id="groupes"></div></details>
     <div><div class="actifs" id="actifs"></div><div class="grille" id="grille"></div></div>
   </div>
+  <div class="introuv"><b>Vous ne trouvez pas votre grandeur ou le pneu qu'il vous faut ?</b><span>On vous le trouve : envoyez-nous une demande en ligne ou appelez-nous.</span><div class="introuv-b"><button class="btn2" type="button" data-demande>✉️ Envoyer une demande</button><a class="btn2" href="tel:+18192397671">📞 819 239-7671</a></div></div>
   <p class="maj" id="maj"></p>
 </main>
 
@@ -698,13 +701,40 @@ async function envoyer() {
   }
 }
 
+/* ===== Demande libre : grandeur introuvable ou pneu particulier (David, 2026-12-09) ===== */
+function ouvrirDemande() {
+  const s = (() => { try { return JSON.parse(localStorage.getItem("glg-client") || "{}"); } catch (e) { return {}; } })();
+  const tPre = st.taille ? st.taille.replace(/^(\d{3})(\d{2})(\d{2})$/, "$1/$2R$3") : "";
+  ouvrir(`<h2>Envoyez-nous votre demande</h2><p class="aide">Grandeur introuvable, pneu particulier, ou vous ne savez pas quelle grandeur prendre ? Dites-nous ce qu'il vous faut : on vous rappelle avec nos meilleurs choix et le prix installé.</p>
+   <div class="deux"><label class="champ"><span>Nom</span><input id="qNom" autocomplete="name" value="${esc(s.nom || "")}"></label><label class="champ"><span>Cellulaire</span><input id="qTel" inputmode="tel" autocomplete="tel" value="${esc(s.tel || "")}"></label></div>
+   <label class="champ"><span>Courriel (optionnel)</span><input id="qCour" type="email" autocomplete="email" value="${esc(s.courriel || "")}"></label>
+   <div class="deux"><label class="champ"><span>Grandeur (si vous la connaissez)</span><input id="qTaille" placeholder="Ex. 225/65R17" value="${esc(tPre)}"></label><label class="champ"><span>Véhicule</span><input id="qVeh" placeholder="Ex. 2019 Honda CR-V" value="${esc([s.a, s.m, s.mo].filter(Boolean).join(" "))}"></label></div>
+   <label class="champ"><span>Ce que vous cherchez (optionnel)</span><textarea id="qNote" rows="2" placeholder="Ex. pneus d'hiver cloutés, une marque précise, 2 pneus seulement…"></textarea></label>
+   <input class="piege" id="qSite" tabindex="-1" autocomplete="off" aria-hidden="true"><div id="qMsg"></div>
+   <button class="btnor" type="button" id="qGo">Envoyer ma demande</button>
+   <p class="aide">Vous préférez parler à quelqu'un ? Appelez-nous au <a href="tel:+18192397671">${TEL}</a>.</p>`);
+  $("qGo").onclick = async () => {
+    const taille = $("qTaille").value.trim(), veh = $("qVeh").value.trim(), msg = t => { $("qMsg").innerHTML = `<div class="msg">${esc(t)}</div>`; };
+    if (!taille && !veh) return msg("Indiquez la grandeur ou votre véhicule, pour qu'on trouve les bons pneus.");
+    const b = $("qGo"); b.disabled = true; b.textContent = "Envoi…";
+    try {
+      const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: {
+        nom: $("qNom").value, tel: $("qTel").value, courriel: $("qCour").value, taille: taille || "À trouver (voir le véhicule)", saison: st.saison, modele: veh, qte: "4",
+        note: $("qNote").value.trim(), site: $("qSite").value } }) }).then(r => r.json());
+      if (!j.ok) throw new Error(j.erreur || "Erreur");
+      $("dlgCorps").innerHTML = `<button class="ferme" type="button" onclick="document.getElementById('dlg').close()" aria-label="Fermer">✕</button><div class="okbox"><div class="rond">✓</div><h2>Merci !</h2><p>Votre demande est envoyée. On vous rappelle rapidement.</p><p class="aide">Pressé ? Appelez-nous au <a href="tel:+18192397671">${TEL}</a>.</p></div>`;
+    } catch (e) { msg(e.message || e); b.disabled = false; b.textContent = "Envoyer ma demande"; }
+  };
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-demande]")) { e.preventDefault(); ouvrirDemande(); } });
+
 /* ===== Grandeur hors catalogue : demande de prix ===== */
 function blocDemande(tTxt) {
   const d = document.createElement("div"); d.className = "vide"; d.style.gridColumn = "1/-1";
   d.innerHTML = `<h3>On peut vous avoir des ${esc(tTxt)} !</h3><p>Cette grandeur n'est pas encore affichée en ligne. Laissez vos coordonnées : on vous revient rapidement avec nos meilleurs choix et le prix installé.</p>
    <div class="deux"><label class="champ"><span>Nom</span><input id="dNom" autocomplete="name"></label><label class="champ"><span>Cellulaire</span><input id="dTel" inputmode="tel" autocomplete="tel"></label></div>
    <div class="deux"><label class="champ"><span>Courriel (optionnel)</span><input id="dCour" type="email"></label><label class="champ"><span>Véhicule (optionnel)</span><input id="dVeh" placeholder="Ex. 2019 Honda CR-V"></label></div>
-   <input class="piege" id="dSite" tabindex="-1" aria-hidden="true"><div id="dMsg"></div><button class="btnor" type="button" id="dGo">Recevoir mon prix</button>`;
+   <input class="piege" id="dSite" tabindex="-1" aria-hidden="true"><div id="dMsg"></div><button class="btnor" type="button" id="dGo">Recevoir mon prix</button><p class="aide">Vous préférez parler à quelqu'un ? Appelez-nous au <a href="tel:+18192397671">${TEL}</a>.</p>`;
   setTimeout(() => { const s = JSON.parse(localStorage.getItem("glg-client") || "{}"); if (s.nom) $("dNom").value = s.nom; if (s.tel) $("dTel").value = s.tel; if (s.courriel) $("dCour").value = s.courriel; if (VEH.choix && $("parTaille").hidden) $("dVeh").value = VEH.choix;
     $("dGo").onclick = async () => { const b = $("dGo"); b.disabled = true; b.textContent = "Envoi…";
       try { const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: {
