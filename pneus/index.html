@@ -114,6 +114,7 @@ select.tri{background:var(--panel);border:1px solid var(--line);border-radius:99
 .actions{display:flex;gap:8px;padding:0 14px 14px}
 .actions .btnor{flex:1}
 .comparer{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);cursor:pointer}
+.ve-encart{background:linear-gradient(100deg,#0f2a24,#14302b);border:1px solid #2fa37f;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;margin:14px 0;color:#e6f4ee}.ve-encart b{color:#7fe0bd}.ve-encart span{color:#b9d8cc;font-size:.92rem}.ve-encart .btn2{margin-left:auto;flex:0 0 auto}.badge.ve{background:#1f6b55;color:#eafff6}.ve-guide h3{margin:16px 0 4px;font-size:1.02rem}.ve-guide p{margin:0 0 6px}.ve-guide .src{font-size:.8rem;color:var(--muted)}
 .introuv{background:var(--panel);border:1px dashed var(--gold-lo);border-radius:14px;padding:14px 16px;display:grid;gap:6px;margin:14px 0}.introuv span{color:var(--muted)}.introuv-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.introuv-b a,.introuv-b button{text-decoration:none}
 .vide{background:var(--panel);border:1px dashed var(--gold-lo);border-radius:16px;padding:22px;display:grid;gap:12px}
 .vide h3{font-family:var(--f-display);font-size:1.6rem;margin:0}
@@ -215,6 +216,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
       <div class="flanc"><b>205</b>/<b>55</b>R<b>16</b> <span style="font-size:1rem;color:var(--muted)">91H</span></div>
       <p>205 = largeur, 55 = profil, 16 = diamètre. Elle est aussi sur l'autocollant dans le cadre de la porte du conducteur. Pas sûr ? <a href="tel:+18192397671">Appelez-nous</a>, on vous la trouve.</p>
     </details>
+    <div class="ve-encart"><span style="font-size:1.6rem">⚡</span><div><b>Vous avez un véhicule électrique ?</b><br><span>Choisir un pneu, ce n'est pas pareil : charge, usure, autonomie, bruit. Nos conseils en 1 minute.</span></div><button class="btn2" type="button" data-ve>Nos conseils VÉ</button></div>
     <div class="introuv"><b>Vous ne trouvez pas votre grandeur ou le pneu qu'il vous faut ?</b><span>On vous le trouve : envoyez-nous une demande en ligne ou appelez-nous.</span><div class="introuv-b"><button class="btn2" type="button" data-demande>✉️ Envoyer une demande</button><a class="btn2" href="tel:+18192397671">📞 819 239-7671</a></div></div>
   </form>
 </div></section>
@@ -230,6 +232,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
     <details class="avance" id="avance" open><summary>Filtres approfondis</summary><div id="groupes"></div></details>
     <div><div class="actifs" id="actifs"></div><div class="grille" id="grille"></div></div>
   </div>
+  <div class="ve-encart" id="veRes" hidden><span style="font-size:1.6rem">⚡</span><div><b id="veResTitre">Votre véhicule est électrique</b><br><span>Prenez un indice de charge égal ou plus élevé que celui d'origine. Le filtre « ⚡ Conçu pour véhicule électrique » (dans Offres) montre les pneus faits pour les VÉ.</span></div><button class="btn2" type="button" data-ve>Nos conseils VÉ</button></div>
   <div class="introuv"><b>Vous ne trouvez pas votre grandeur ou le pneu qu'il vous faut ?</b><span>On vous le trouve : envoyez-nous une demande en ligne ou appelez-nous.</span><div class="introuv-b"><button class="btn2" type="button" data-demande>✉️ Envoyer une demande</button><a class="btn2" href="tel:+18192397671">📞 819 239-7671</a></div></div>
   <p class="maj" id="maj"></p>
 </main>
@@ -345,6 +348,7 @@ function mod(p) {
 }
 function note(p, k) { const n = mod(p).n || {}; return n[k] ?? null; }
 function afficher() {
+  try { majVE(); } catch (e) {}
   const tTxt = st.taille.slice(0, 3) + "/" + st.taille.slice(3, 5) + "R" + st.taille.slice(5);
   let l = liste();
   $("titreRes").textContent = (VEH.choix && $("parTaille").hidden ? VEH.choix + " · " : "") + tTxt + " · " + ({ hiver: "Hiver", "4saisons": "4 saisons / été", tous: "Toutes saisons" }[st.saison]);
@@ -413,7 +417,7 @@ function lettrage(p) {
 const nd = v => v && !/^N\/D$/i.test(v) ? v : "";
 const GROUPES = [
   ["dispo", "Disponibilité", p => [{ p: "En stock", j1: "Livré en 1 jour", j2: "Livré en 1 à 2 jours", j3: "Livré en 1 à 3 jours" }[p.dispo]], ["En stock", "Livré en 1 jour", "Livré en 1 à 2 jours", "Livré en 1 à 3 jours"]],
-  ["offre", "Offres", p => [p.rp && "Remise postale", p.liq && "Liquidation", p.nouv && "Nouveauté", (mod(p).tags || []).includes("OEM") && "Équipement d'origine (OEM)"]],
+  ["offre", "Offres", p => [p.rp && "Remise postale", p.liq && "Liquidation", p.nouv && "Nouveauté", (mod(p).tags || []).includes("OEM") && "Équipement d'origine (OEM)", estVE(p) && "⚡ Conçu pour véhicule électrique", antiBruit(p) && "Mousse anti-bruit"]],
   ["marque", "Marques", p => [p.m]],
   ["gamme", "Gamme", p => [gamme(mod(p))], ["Premium", "Haut de gamme", "Intermédiaire", "Économique"]],
   ["usage", "Type de véhicule", p => usages(p)],
@@ -503,11 +507,30 @@ function saison(p) {
 const badgeSaison = p => { const x = saison(p); return `<span class="saison ${x.cls}" title="${x.cls === "hiver" ? "Homologué pour l'hiver (symbole de la montagne et du flocon)" : "Pneu 4 saisons / été : pas homologué pour l'hiver"}">${x.ico}<span>${esc(x.txt)}</span></span>`; };
 /* Clouté = vendu avec les clous (modèles « À CLOUS » de Stox). Cloutable = peut recevoir des clous en option. */
 const tagsDe = p => ((st.cat.modeles[p.mk] || {}).tags || []);
+/* ===== Véhicules électriques (David, 2026-12-09) ===== */
+const estVE = p => /\bEV\b|ELECT|ELECTRICDRIVE|ERANGE|SILENTDRIVE|\(EV\)/i.test((p.mo || "") + " " + (p.d || "")) || /^Hankook\|ION\b/i.test(p.mk || "");
+const antiBruit = p => /ACOUSTI|SILENT|\bNCS\b|\bSCT\b|SOUND ?COMFORT|\bPNCS\b/i.test((p.mo || "") + " " + (p.d || ""));
+const VE_AUTOS = /tesla|polestar|lucid|rivian|ioniq|kona.*(electri|\bev\b)|\bbolt\b|\bleaf\b|\bid\.? ?[3-7]\b|mach-?e|\bev[3-9]\b|niro.*\bev\b|lightning|solterra|bz ?4x|lyriq|blazer ev|equinox ev|silverado ev|hummer ev|\bi[3457]\b|\bix\b|e-?tron|taycan|\beq[abcesv]\b|recharge|\bc40\b|ex30|ex90|prologue|\bzdx\b|ariya|\bev\b|electri|électrique/i;
+function guideVE() {
+  ouvrir(`<div class="ve-guide"><h2>⚡ Pneus pour véhicule électrique : quoi regarder</h2>
+   <p class="aide">Un véhicule électrique est plus lourd (batterie), a beaucoup de couple dès le départ et il est silencieux. Le pneu travaille plus fort. Voici l'essentiel.</p>
+   <h3>1. L'indice de charge, avant tout</h3><p>Prenez un indice de charge <b>égal ou plus élevé</b> que celui écrit sur l'étiquette dans le cadre de la portière du conducteur, jamais plus bas. Beaucoup de VÉ demandent un pneu <b>XL</b> (charge renforcée), et certains gros VUS électriques un pneu <b>HL</b>.</p>
+   <h3>2. Un pneu « EV » n'est pas obligatoire</h3><p>Un bon pneu de la bonne grandeur, avec la bonne charge et la bonne vitesse, est sécuritaire. Les pneus conçus pour les VÉ (badge ⚡) ajoutent souvent : moins de résistance au roulement (un peu plus d'autonomie), une mousse anti-bruit et une gomme faite pour le couple.</p>
+   <h3>3. Ça s'use plus vite</h3><p>Le poids et le couple usent les pneus plus rapidement (souvent autour de 20 % de plus). Faites la <b>rotation aux 8 000 à 10 000 km</b> et vérifiez la pression chaque mois : le froid la fait baisser.</p>
+   <h3>4. Autonomie</h3><p>Un pneu à faible résistance au roulement aide l'autonomie, et une pression trop basse la fait baisser. En hiver, l'autonomie baisse de toute façon à cause du froid : ce n'est pas le pneu.</p>
+   <h3>5. Le bruit</h3><p>Sans moteur pour le cacher, le bruit des pneus s'entend plus. Si vos pneus d'origine ont de la mousse à l'intérieur, choisissez un pneu avec mousse (souvent indiqué SilentDrive, Acoustic, NCS ou SoundComfort) : filtre « Mousse anti-bruit » dans Offres.</p>
+   <h3>6. L'hiver au Québec</h3><p>Même règle pour tous : pneus d'hiver homologués (symbole montagne-flocon) obligatoires du 1er décembre au 15 mars. Un pneu d'hiver ordinaire convient s'il a la bonne charge ; plusieurs modèles d'hiver sont aussi conçus pour les VÉ.</p>
+   <h3>Pas certain ?</h3><p>Envoyez-nous votre véhicule ou appelez-nous au 819 239-7671 : on vérifie la grandeur, la charge et la vitesse d'origine pour vous.</p>
+   <div class="introuv-b"><button class="btn2" type="button" data-demande>✉️ Envoyer une demande</button><a class="btn2" href="tel:+18192397671">📞 819 239-7671</a></div>
+   <p class="src">Sources : recommandations de CAA-Québec, Michelin et Hankook sur les pneus de véhicules électriques, en nos mots.</p></div>`);
+}
+function majVE() { const e = $("veRes"); if (!e) return; const ve = !!(VEH.choix && $("parTaille").hidden && VE_AUTOS.test(VEH.choix)); e.hidden = !ve; if (ve) $("veResTitre").textContent = "Votre " + VEH.choix + " est électrique"; }
+document.addEventListener("click", e => { if (e.target.closest("[data-ve]")) { e.preventDefault(); guideVE(); } });
 const cloute = p => /\bA CLOUS\b|CLOUT[ÉE]S?\b|\bSTUDDED\b/i.test((p.mo || "") + " " + (p.d || "")) || tagsDe(p).some(t => /^clout[ée]$/i.test(t));
 const cloutable = p => !cloute(p) && (p.clou || p.ctb || tagsDe(p).some(t => /^cloutable$/i.test(t)));
 function carte(p) {
   const m = mod(p), c = calcul(p, 4), d = document.createElement("article"); d.className = "carte";
-  const badges = [choixBoss(p) && '<span class="badge boss">👑 Choix du boss</span>', choixGarage(p) && `<span class="badge choix">★ ${esc(choixGarage(p))}</span>`, (gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $${remiseDe(p) ? " · jusqu’au " + esc(new Date(remiseDe(p).au + "T12:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" })) : ""}</span>`].filter(Boolean).join("");
+  const badges = [choixBoss(p) && '<span class="badge boss">👑 Choix du boss</span>', choixGarage(p) && `<span class="badge choix">★ ${esc(choixGarage(p))}</span>`, (gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, estVE(p) && '<span class="badge ve">⚡ Conçu pour VÉ</span>', cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $${remiseDe(p) ? " · jusqu’au " + esc(new Date(remiseDe(p).au + "T12:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" })) : ""}</span>`].filter(Boolean).join("");
   d.innerHTML = `<div class="img" data-act="voir">${img(m, p, 'loading="lazy" alt="' + esc(p.m + " " + p.mo) + '"')}<div class="badges">${badges}</div></div>
    <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>${badgeSaison(p)}
    <div class="specs">${esc(p.d)}</div>${barres(p)}
