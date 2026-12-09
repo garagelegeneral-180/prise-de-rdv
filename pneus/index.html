@@ -105,7 +105,7 @@ select.tri{background:var(--panel);border:1px solid var(--line);border-radius:99
 .note i b{display:block;height:100%;background:var(--or)}
 .note span:last-child{text-align:right;color:var(--ink)}
 .dispo{font-size:.88rem;font-weight:600}
-.dispo.p{color:var(--ok)}.dispo.j1{color:var(--warn)}.dispo.j3{color:var(--warn)}
+.dispo.p{color:var(--ok)}.dispo.j1{color:var(--warn)}.dispo.j3{color:var(--warn)}.dispo.j2{color:var(--warn)}
 .prix{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .prix .unit{font-family:var(--f-display);font-size:2rem;color:var(--gold-hi);line-height:1}
 .prix small{color:var(--muted)}
@@ -250,8 +250,8 @@ const API = "https://script.google.com/macros/s/AKfycbxFp3OZiZPGePBxwsTuoEXEIblf
 const TEL = "819 239-7671", TAXES = 0.14975;
 const OUVERTURE = 9 * 60, FERMETURE = 17 * 60, DERNIER_DEBUT = 16 * 60, DERNIER_DEBUT_VENDREDI = 14 * 60, PAS_MIN = 30, CAPACITE = 3, MIDI = [720, 780], DUREE = 30;
 const PORTES_PNEUS = [3, 1, 2];
-const DELAIS = { p: 1, j1: 2, j3: 4 };
-const DISPO_TXT = { p: "✓ En stock · pose dès le prochain jour ouvrable", j1: "Livré en 1 jour", j3: "Livré en 1 à 3 jours" };
+const DELAIS = { p: 1, j1: 2, j2: 3, j3: 4 };
+const DISPO_TXT = { p: "✓ En stock · pose dès le prochain jour ouvrable", j1: "Livré en 1 jour", j2: "Livré en 1 à 2 jours", j3: "Livré en 1 à 3 jours" };
 const NOTES = [["glace", "Glace", "Adhérence sur la glace"], ["neige", "Neige", "Adhérence sur la neige"], ["dur", "Durabilité", "Durabilité"], ["doux", "Silence", "Douceur de roulement"]];
 const NOTES_PLUS = NOTES.concat([["pluie", "Pluie", "Adhérence sous la pluie"], ["sec", "Sec", "Performance sur chaussée sèche"], ["stab", "Stabilité", "Stabilité"], ["rig", "Précision", "Rigidité et appui"], ["hiv", "Hiver", "Performance hivernale"]]);
 const $ = id => document.getElementById(id);
@@ -412,7 +412,7 @@ function lettrage(p) {
 }
 const nd = v => v && !/^N\/D$/i.test(v) ? v : "";
 const GROUPES = [
-  ["dispo", "Disponibilité", p => [{ p: "En stock", j1: "Livré en 1 jour", j3: "Livré en 1 à 3 jours" }[p.dispo]], ["En stock", "Livré en 1 jour", "Livré en 1 à 3 jours"]],
+  ["dispo", "Disponibilité", p => [{ p: "En stock", j1: "Livré en 1 jour", j2: "Livré en 1 à 2 jours", j3: "Livré en 1 à 3 jours" }[p.dispo]], ["En stock", "Livré en 1 jour", "Livré en 1 à 2 jours", "Livré en 1 à 3 jours"]],
   ["offre", "Offres", p => [p.rp && "Remise postale", p.liq && "Liquidation", p.nouv && "Nouveauté", (mod(p).tags || []).includes("OEM") && "Équipement d'origine (OEM)"]],
   ["marque", "Marques", p => [p.m]],
   ["gamme", "Gamme", p => [gamme(mod(p))], ["Premium", "Haut de gamme", "Intermédiaire", "Économique"]],
@@ -635,7 +635,7 @@ async function dessinerRes(msg) {
    <div class="aide">🚚 Vous préférez une livraison ? Appelez-nous au <a href="tel:+18192397671">${TEL}</a>.</div>
    <div class="seg" id="rQte">${[4, 2, 1].map(q => `<button type="button" data-q="${q}" aria-pressed="${R.qte === q}">${q} pneu${q > 1 ? "s" : ""}</button>`).join("")}</div>
    <div class="calc"><table>${lignesCalc(c, R.qte, ram)}</table></div>
-   <div class="aide">${p.dispo === "p" ? "Ces pneus sont en stock chez notre distributeur" : "Ces pneus arrivent " + (p.dispo === "j1" ? "en 1 jour" : "en 1 à 3 jours")} : ${ram ? "prêts à ramasser" : "première date de pose possible"} le ${esc(jourLong(min))}.</div>
+   <div class="aide">${p.dispo === "p" ? "Ces pneus sont en stock chez notre distributeur" : "Ces pneus arrivent " + (p.dispo === "j1" ? "en 1 jour" : p.dispo === "j2" ? "en 1 à 2 jours" : "en 1 à 3 jours")} : ${ram ? "prêts à ramasser" : "première date de pose possible"} le ${esc(jourLong(min))}.</div>
    <div><b>${ram ? "Quand passerez-vous les chercher ?" : "Quand ?"}</b><div class="jours" id="rJours" style="margin-top:8px"><span class="aide">Chargement de l'agenda…</span></div></div>
    <div class="heures" id="rHeures"></div>
    <div id="rRemise"></div>
