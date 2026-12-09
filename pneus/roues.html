@@ -66,7 +66,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}.ferme{float:right;background:none;bo
 <main class="wrap">
   <section class="hero">
     <h1>Mags et roues <em>qui fittent</em> votre véhicule</h1>
-    <p>Choisissez votre véhicule : on affiche seulement les roues compatibles (boulonnage, moyeu, déport) et disponibles rapidement. Prix par roue, avant taxes.</p>
+    <p>Choisissez votre véhicule : on affiche seulement les roues compatibles (boulonnage, déport) et centrées sur le moyeu de votre véhicule : aucune bague de centrage, juste un ajustement parfait. Disponibles rapidement. Prix par roue, avant taxes.</p>
   </section>
   <section class="types">
     <img src="roues_types.svg" alt="À gauche, un mag d'aluminium à rayons ; à droite, une roue d'acier noire">
@@ -97,7 +97,7 @@ const TEL = "819 239-7671", TAXES = 0.14975;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const argent = v => v.toLocaleString("fr-CA", { style: "currency", currency: "CAD" });
-const DISPO = { p: "En stock chez le fournisseur · prête en 1 jour ouvrable", j3: "Livrée en 1 à 3 jours" };
+const DISPO = { p: "En stock chez le fournisseur · prête en 1 jour ouvrable", j3: "Livrée en 1 à 3 jours", dai: "Livrée en 1 à 2 jours" };
 const st = { cat: null, cle: null, diam: null };
 function ouvrir(html) { $("dlgCorps").innerHTML = `<button class="ferme" type="button" onclick="document.getElementById('dlg').close()" aria-label="Fermer">✕</button>` + html; $("dlg").showModal(); }
 const opts = (sel, l) => { sel.innerHTML = '<option value="">—</option>' + l.map(v => `<option>${esc(v)}</option>`).join(""); sel.disabled = !l.length; };
@@ -154,7 +154,7 @@ function reserver(r) {
       const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: {
         type: "roues", nom: $("qNom").value, tel: $("qTel").value, courriel: $("qCour").value, taille: "ROUES " + r.d + "x" + r.l + " " + r.bp, qte: "4",
         annee: an, marque: ma, modele: mo, saison: r.t === "acier" ? "Roue d'acier" : "Mag d'aluminium",
-        note: ("4 × " + r.m + " " + r.mo + " " + r.d + "x" + r.l + " " + r.bp + " déport " + r.off + " moyeu " + r.cb + " " + (r.coul || "") + " · code Stox " + r.code + " · " + argent(r.prix) + "/roue · " + (DISPO[r.dispo] || "") + ($("qNote").value.trim() ? " · Note du client : " + $("qNote").value.trim() : "")),
+        note: ("4 × " + r.m + " " + r.mo + " " + r.d + "x" + r.l + " " + r.bp + " déport " + r.off + " moyeu " + r.cb + " " + (r.coul || "") + " · " + (r.four === "dai" ? "Direct Auto Import" : "Stox") + " code " + r.code + " · " + argent(r.prix) + "/roue · " + (DISPO[r.dispo] || "") + ($("qNote").value.trim() ? " · Note du client : " + $("qNote").value.trim() : "")),
         site: $("qSite").value } }) }).then(x => x.json());
       if (!j.ok) throw new Error(j.erreur || "Erreur");
       $("dlgCorps").innerHTML = `<button class="ferme" type="button" onclick="document.getElementById('dlg').close()" aria-label="Fermer">✕</button><h2>Merci !</h2><p>Votre réservation est envoyée. On vous rappelle rapidement pour confirmer.</p>`;
