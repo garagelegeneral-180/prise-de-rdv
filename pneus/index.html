@@ -33,6 +33,26 @@ header.top .nom small{display:block;font-family:var(--f-body);font-weight:400;fo
 .tel{color:var(--ink);text-decoration:none;font-weight:600}
 @media(max-width:640px){header.top .tel,header.top .nom small{display:none}}
 .hero{padding:34px 0 18px}
+.vitrine{position:relative;margin:18px 0 4px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#15120e;min-height:250px}
+.vit-slide{display:none;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:20px 22px 44px;position:relative}
+.vit-slide.on{display:grid;animation:vitIn .5s ease}
+@keyframes vitIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.vit-slide::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 140% at 0% 50%,var(--vc,#c99a2e) 0%,transparent 55%);opacity:.28;pointer-events:none}
+.vit-img{position:relative;background:#f3f0ea;border-radius:50%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px var(--vc,#c99a2e),0 10px 30px rgba(0,0,0,.5)}
+.vit-img{background:#fff;overflow:hidden}.vit-img img{max-width:86%;max-height:86%;mix-blend-mode:multiply}
+.vit-txt{position:relative}
+.vit-marque{display:inline-block;font-family:var(--f-display);font-weight:800;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--vc,#c99a2e);padding:3px 12px;border-radius:6px}
+.vit-tag{margin-left:8px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-hi)}
+.vit-txt h3{font-family:var(--f-display);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1;margin:8px 0 6px;text-transform:uppercase}
+.vit-txt ul{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:3px;color:#e9dfcc;font-size:.95rem}.vit-txt li::before{content:"✓ ";color:var(--vc2,var(--gold-hi));font-weight:700}
+.vit-prix{font-size:.9rem;color:var(--muted);margin-bottom:10px}.vit-prix b{font-family:var(--f-display);font-size:1.5rem;color:var(--gold-hi)}
+.vit-pts{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:6px;justify-content:center;z-index:2}
+.vit-pts button{width:26px;height:5px;border-radius:3px;border:0;background:#5a5040;cursor:pointer;padding:0}.vit-pts button[aria-current=true]{background:var(--gold-hi);width:40px}
+.vit-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(0,0,0,.45);border:1px solid var(--line);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer}
+.vit-nav.g{left:8px}.vit-nav.d{right:8px}
+.vedette-note{background:#2a2419;border:1px solid var(--gold-lo);border-radius:10px;padding:8px 12px;margin:10px 0;color:var(--gold-hi);font-weight:600}
+@media(max-width:620px){.vit-slide{grid-template-columns:110px 1fr;gap:12px;padding:16px 14px 40px}.vit-nav{display:none}}
+
 .hero h1{font-family:var(--f-display);font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1;margin:0 0 10px;text-transform:uppercase;letter-spacing:.01em}
 .hero h1 em{font-style:normal;background:var(--or);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--muted);margin:0 0 22px;max-width:640px;font-size:1.08rem}
@@ -185,6 +205,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
   <h1>Vos pneus, <em>au juste prix</em>,<br>posés chez nous.</h1>
   <p>Prix installé, taxes incluses, sans surprise. Choisissez votre pneu ce soir, de chez vous, et réservez votre pose, ou votre ramassage en magasin, en 2 minutes.</p>
   <ul class="atouts"><li>Seulement des pneus disponibles</li><li>Pose complète : nettoyage des roues, valves neuves et balancement inclus</li><li>Ramassage en magasin possible</li><li>Livraison possible : appelez-nous</li><li>Remises postales des manufacturiers</li><li>Conseils d'un vrai garage</li></ul>
+  <div class="vitrine" id="vitrine" hidden aria-roledescription="carrousel" aria-label="Pneus en vedette"></div>
   <form class="chercher" id="fCherche" autocomplete="off">
     <div class="seg modes" id="segMode" role="group" aria-label="Chercher par">
       <button type="button" data-v="veh" aria-pressed="false">🚗 Par véhicule</button>
@@ -267,6 +288,54 @@ const sur = u => /^https:\/\//.test(String(u || "")) ? u : "";
 
 const st = { cat: null, saison: "hiver", pickup: "", taille: "", tri: "prix", fa: {}, cur: {}, fiches: {}, fus: {}, cmp: [], dispos: null };
 
+/* ===== Vitrine de marques (inspirée des affiches de marques, notre propre style ; David 2026-12-09) =====
+   Puces calculées à partir du catalogue : seulement des faits vrais (gamme, clous, hasard de route confirmé, remise en vigueur). */
+const VITRINE = {
+  hiver: [
+    { mk: "Nokian|HAKKAPELIITTA 01", c: "#1f8f4e", tag: "Premium", mot: "Pneu d'hiver nordique" },
+    { mk: "Bridgestone|BLIZZAK ICEPEAK", c: "#c8102e", tag: "Premium", mot: "Conçu pour la glace" },
+    { mk: "Continental|VIKINGCONTACT 8", c: "#e8a200", tag: "Haut de gamme", mot: "Adhérence sur neige et glace" },
+    { mk: "Toyo|OBSERVE G3-ICE", c: "#0057a8", tag: "Supérieur", mot: "Pour autos et VUS" },
+    { mk: "Yokohama|ICE GUARD G075", c: "#d4001a", tag: "Haut de gamme", mot: "Pour VUS et camionnettes" },
+    { mk: "Sailun|ICE BLAZER WSTX", c: "#2b6cb0", tag: "Meilleur prix", mot: "Robuste, à petit prix" },
+  ],
+  "4saisons": [
+    { mk: "Nokian|ONE", c: "#1f8f4e", tag: "Premium", mot: "Longue durée" },
+    { mk: "Continental|TRUECONTACT TOUR 54", c: "#e8a200", tag: "Haut de gamme", mot: "Confort et durabilité" },
+    { mk: "General|ALTIMAX RT45", c: "#0b4ea2", tag: "Bon rapport qualité-prix", mot: "Pour tous les jours" },
+    { mk: "Michelin|DEFENDER 2", c: "#27509b", tag: "Premium", mot: "Longévité" },
+  ],
+};
+function vitrine() {
+  const V = $("vitrine"), mois = new Date().getMonth(), sais = (mois >= 9 || mois <= 2) ? "hiver" : "4saisons";
+  const P = Object.values(st.cat.pneus);
+  const sl = VITRINE[sais].map(v => { const l = P.filter(p => p.mk === v.mk || p.mk === v.mk + " A CLOUS"); if (!l.length) return null;
+      const b = l.filter(p => !cloute(p)).sort((a, c) => a.prix - c.prix)[0] || l[0], m = mod(b), [marque, modele] = v.mk.split("|");
+      const puces = [v.mot, l.some(cloute) ? "Version cloutée offerte" : (l.some(cloutable) && "Cloutable (clous en option)"), b.s === "hiver" && "Homologué hiver (montagne-flocon)",
+        l.some(hasard) && "Garantie hasard de route " + marque + " incluse", l.some(p => p.rp) && "Remise postale en vigueur", "Pose complète au garage"].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 4);
+      return { v, b, m, marque, modele, puces, n: new Set(l.map(p => p.d.split(" ")[0])).size }; }).filter(Boolean);
+  if (!sl.length) return;
+  V.innerHTML = sl.map((x, i) => `<div class="vit-slide${i ? "" : " on"}" style="--vc:${x.v.c}" role="group" aria-label="${i + 1} de ${sl.length}">
+     <div class="vit-img">${img(x.m, x.b, 'loading="lazy" alt="' + esc(x.marque + " " + x.modele) + '"')}</div>
+     <div class="vit-txt"><span class="vit-marque">${esc(x.marque)}</span><span class="vit-tag">${esc(x.v.tag)}</span>
+       <h3>${esc(x.modele.replace(/\bA CLOUS\b/, ""))}</h3><ul>${x.puces.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+       <div class="vit-prix">Dès <b>${argent(x.b.prix)}</b> / pneu · ${x.n} grandeur${x.n > 1 ? "s" : ""} disponible${x.n > 1 ? "s" : ""}</div>
+       <button class="btnor" type="button" data-vedette="${esc(x.marque)}">Voir le prix dans ma grandeur ›</button></div></div>`).join("") +
+    `<button class="vit-nav g" type="button" aria-label="Précédent">‹</button><button class="vit-nav d" type="button" aria-label="Suivant">›</button>
+     <div class="vit-pts">${sl.map((_, i) => `<button type="button" aria-label="Pneu ${i + 1}" aria-current="${!i}"></button>`).join("")}</div>`;
+  V.hidden = false;
+  let i = 0, t; const S = [...V.querySelectorAll(".vit-slide")], D = [...V.querySelectorAll(".vit-pts button")];
+  const go = k => { i = (k + S.length) % S.length; S.forEach((s, j) => s.classList.toggle("on", j === i)); D.forEach((d, j) => d.setAttribute("aria-current", j === i)); };
+  const auto = () => { clearInterval(t); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t = setInterval(() => go(i + 1), 6000); };
+  D.forEach((d, j) => d.onclick = () => { go(j); auto(); });
+  V.querySelector(".g").onclick = () => { go(i - 1); auto(); }; V.querySelector(".d").onclick = () => { go(i + 1); auto(); };
+  V.onmouseenter = () => clearInterval(t); V.onmouseleave = auto; auto();
+  V.onclick = e => { const b = e.target.closest("[data-vedette]"); if (!b) return; st.vedette = b.dataset.vedette;
+    if (st.taille) { st.fa = { marque: new Set([st.vedette]) }; st.vedette = null; $("resultats").hidden = false; afficher(); $("resultats").scrollIntoView({ behavior: "smooth" }); return; }
+    let n = $("vedNote"); if (!n) { $("fCherche").insertAdjacentHTML("afterbegin", '<div class="vedette-note" id="vedNote"></div>'); n = $("vedNote"); }
+    n.textContent = "Entrez votre grandeur ou votre véhicule : on vous montre les " + st.vedette + " disponibles.";
+    $("fCherche").scrollIntoView({ behavior: "smooth", block: "start" }); };
+}
 /* ===== Catalogue ===== */
 async function chargerCatalogue() {
   const [r, f, rm] = await Promise.all([fetch(API + "?api=pneus_catalogue"), fetch("fiches.json").catch(() => null), fetch("remises.json", { cache: "no-cache" }).catch(() => null)]);
@@ -276,6 +345,7 @@ async function chargerCatalogue() {
   if (!st.cat.pneus) throw new Error("catalogue");
   /* Remise postale : affichée seulement si la promotion du fabricant est en vigueur aujourd'hui (dates vérifiées dans remises.json). */
   Object.values(st.cat.pneus).forEach(p => { if (p.rp && !remiseDe(p)) p.rp = 0; });
+  setTimeout(() => { try { vitrine(); } catch (e) { console.warn(e); } }, 0);
   const L = new Set(), P = new Set(), D = new Set();
   Object.keys(st.cat.tailles).forEach(t => { L.add(t.slice(0, 3)); P.add(t.slice(3, 5)); D.add(t.slice(5)); });
   [[$("sL"), [...L].sort()], [$("sP"), [...P].sort()], [$("sD"), [...D].sort()]].forEach(([s, v]) => {
@@ -330,6 +400,7 @@ function lancer(push = true) {
   const t = $("sL").value + $("sP").value + $("sD").value;
   if (t.length < 7) return;
   st.taille = t; st.fa = {}; st.cur = {};
+  if (st.vedette) { st.fa.marque = new Set([st.vedette]); st.vedette = null; const n = $("vedNote"); if (n) n.remove(); }
   if (push) history.replaceState(null, "", "#" + t + "-" + st.saison + (st.pickup ? "-pu" + st.pickup : ""));
   $("resultats").hidden = false; afficher();
   $("resultats").scrollIntoView({ behavior: "smooth", block: "start" });
