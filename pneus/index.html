@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boutique de pneus | Garage Le Général, Sherbrooke</title>
+<meta name="description" content="Pneus d'hiver et 4 saisons en stock, prix installé, taxes incluses. Choisissez votre pneu et réservez votre pose en 2 minutes au Garage Le Général, Sherbrooke.">
+<meta property="og:title" content="Boutique de pneus – Garage Le Général">
+<meta property="og:description" content="Prix installé, taxes incluses. Réservez votre pose en ligne, le soir, de chez vous.">
+<meta property="og:image" content="https://garagelegeneral-180.github.io/prise-de-rdv/pneus/apercu-pneus.jpg">
+<meta name="theme-color" content="#110f0c">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{--bg:#110f0c;--panel:#1b1814;--panel2:#221e18;--line:#3a3226;--ink:#f1e9d8;--muted:#a89c86;--gold:#d8b660;--gold-hi:#f1d98a;--gold-lo:#8c6216;
+--or:linear-gradient(100deg,#7a5410,#c99a2e 30%,#f1d98a 50%,#c99a2e 70%,#8c6216);--ok:#7fc79a;--warn:#f2c46c;--err:#f2786c;--soft:#2a2419;--ice:#9fd3f0;
+--f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
+a{color:var(--gold-hi)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(17,15,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+header.top img{height:44px}
+header.top .nom{font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:.02em;line-height:1}
+header.top .nom small{display:block;font-family:var(--f-body);font-weight:400;font-size:.78rem;color:var(--muted);letter-spacing:0}
+.sp{flex:1}
+.btnor{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--or);color:#1d1a14;border:1px solid var(--gold-lo);font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.03em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btnor:hover{filter:brightness(1.08)}.btnor:disabled{opacity:.5;cursor:not-allowed;filter:none}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn2:hover{border-color:var(--gold)}
+.tel{color:var(--ink);text-decoration:none;font-weight:600}
+@media(max-width:640px){header.top .tel,header.top .nom small{display:none}}
+.hero{padding:34px 0 18px}
+.hero h1{font-family:var(--f-display);font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1;margin:0 0 10px;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 em{font-style:normal;background:var(--or);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:0 0 22px;max-width:640px;font-size:1.08rem}
+.atouts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none;color:var(--ink);font-size:.95rem}
+.atouts li::before{content:"✓ ";color:var(--gold)}
+.chercher{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.chercher .ligne{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.champ{display:grid;gap:4px}
+.champ span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.champ select,.champ input,.champ textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:1.05rem}
+.champ select:focus,.champ input:focus,.champ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--soft);border-color:var(--gold);color:var(--gold-hi);font-weight:600}
+.aide{font-size:.9rem;color:var(--muted)}
+.aide summary{cursor:pointer;color:var(--gold-hi)}
+.flanc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-family:var(--f-display);font-size:1.5rem;margin:8px 0}
+.flanc b{background:var(--soft);border:1px solid var(--gold-lo);border-radius:6px;padding:2px 8px;color:var(--gold-hi)}
+main{padding:10px 0 60px}
+.barre{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.barre h2{font-family:var(--f-display);font-size:1.6rem;margin:0}
+.barre .compte{color:var(--muted)}
+.filtres{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.puce{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:.92rem}
+.puce[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi);background:var(--soft)}
+select.tri{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.carte{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.carte:hover{border-color:var(--gold-lo);transform:translateY(-2px)}
+.carte .img{position:relative;background:#f4f1ea;aspect-ratio:4/3;display:grid;place-items:center;cursor:pointer}
+.carte .img img{max-width:88%;max-height:92%;object-fit:contain}
+.badges{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#1d1a14;color:var(--gold-hi)}
+.badge.rp{background:#1f4d33;color:#d9f5e3}.badge.clou{background:#29435a;color:#dff1ff}
+.carte .corps{padding:14px;display:grid;gap:8px;flex:1}
+.marque{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.modele{font-family:var(--f-display);font-size:1.45rem;line-height:1.05;margin:0;cursor:pointer}
+.specs{font-size:.88rem;color:var(--muted)}
+.notes{display:grid;gap:4px;margin:4px 0}
+.note{display:grid;grid-template-columns:92px 1fr 32px;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.note i{display:block;height:7px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.note i b{display:block;height:100%;background:var(--or)}
+.note span:last-child{text-align:right;color:var(--ink)}
+.dispo{font-size:.88rem;font-weight:600}
+.dispo.p{color:var(--ok)}.dispo.j1{color:var(--warn)}.dispo.j3{color:var(--warn)}
+.prix{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.prix .unit{font-family:var(--f-display);font-size:2rem;color:var(--gold-hi);line-height:1}
+.prix small{color:var(--muted)}
+.total4{font-size:.9rem;color:var(--ink);background:var(--soft);border-radius:10px;padding:8px 10px}
+.total4 b{color:var(--gold-hi)}
+.actions{display:flex;gap:8px;padding:0 14px 14px}
+.actions .btnor{flex:1}
+.comparer{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);cursor:pointer}
+.vide{background:var(--panel);border:1px dashed var(--gold-lo);border-radius:16px;padding:22px;display:grid;gap:12px}
+.vide h3{font-family:var(--f-display);font-size:1.6rem;margin:0}
+.chargement{color:var(--muted);padding:30px 0;text-align:center}
+.cmpbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;background:var(--panel2);border:1px solid var(--gold-lo);border-radius:999px;padding:8px 8px 8px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;width:min(760px,96vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(2px)}
+.dlg{padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;overflow-y:auto;overflow-x:hidden;max-height:92vh}.dlg>*{min-width:0}
+.dlg h2{font-family:var(--f-display);font-size:1.9rem;margin:0;line-height:1.05}
+.ferme{position:sticky;top:0;float:right;background:var(--panel2);border:1px solid var(--line);border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:1.2rem}
+.fiche{display:grid;grid-template-columns:240px 1fr;gap:18px}
+.fiche .img{background:#f4f1ea;border-radius:14px;display:grid;place-items:center;padding:10px;aspect-ratio:1}
+.fiche .img img{max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:620px){.fiche{grid-template-columns:1fr}.fiche .img{max-height:220px}}
+.texte{white-space:pre-line;color:var(--ink);font-size:.98rem}
+table.det{width:100%;border-collapse:collapse;font-size:.92rem}
+table.det td{padding:6px 4px;border-bottom:1px solid var(--line)}
+table.det td:first-child{color:var(--muted)}
+table.det td:last-child{text-align:right}
+.calc{background:var(--soft);border:1px solid var(--gold-lo);border-radius:14px;padding:12px 14px}
+.calc table{width:100%;border-collapse:collapse}
+.calc td{padding:3px 0}.calc td:last-child{text-align:right}
+.calc tr.tot td{border-top:1px solid var(--gold-lo);padding-top:8px;font-weight:700;font-size:1.15rem;color:var(--gold-hi)}
+.etapes{display:flex;gap:6px;font-size:.85rem;color:var(--muted)}
+.etapes span[aria-current=true]{color:var(--gold-hi);font-weight:700}
+.jours{display:flex;gap:8px;overflow:auto;padding-bottom:4px}
+.jour{flex:0 0 auto;min-width:76px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;text-align:center;line-height:1.15}
+.jour small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase}
+.jour[aria-pressed=true]{border-color:var(--gold);background:var(--soft);color:var(--gold-hi)}
+.jour:disabled{opacity:.35;cursor:not-allowed}
+.heures{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.heure{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.heure[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#1d1a14;font-weight:700}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.deux{grid-template-columns:1fr}}
+.msg{padding:10px 12px;border-radius:10px;background:#3a1d1a;color:#ffd9d4;border:1px solid #6b2c25}
+.okbox{text-align:center;display:grid;gap:10px;padding:10px 0}
+.okbox .rond{width:74px;height:74px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--or);color:#1d1a14;font-size:2.2rem}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
+.cmp th,.cmp td{padding:8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--muted)}
+.cmp img{height:90px;background:#f4f1ea;border-radius:10px;padding:4px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:22px 0 40px}
+.piege{position:absolute;left:-5000px}
+.maj{font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="../" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit"><img src="../logo.png" alt="Garage Le Général"><span class="nom">Boutique Le Général<small>Pneus posés au 180, rue Galt Ouest, Sherbrooke</small></span></a>
+  <span class="sp"></span>
+  <a class="tel" href="tel:+18192397671">📞 819 239-7671</a>
+  <a class="btn2" href="../">Autres travaux</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Vos pneus, <em>au juste prix</em>,<br>posés chez nous.</h1>
+  <p>Prix installé, taxes incluses, sans surprise. Choisissez votre pneu ce soir, de chez vous, et réservez votre heure de pose en 2 minutes.</p>
+  <ul class="atouts"><li>Seulement des pneus disponibles</li><li>Pose et équilibrage inclus dans le total</li><li>Remises postales des manufacturiers</li><li>Conseils d'un vrai garage</li></ul>
+  <form class="chercher" id="fCherche" autocomplete="off">
+    <div class="ligne">
+      <label class="champ"><span>Largeur</span><select id="sL" required><option value="">—</option></select></label>
+      <label class="champ"><span>Profil</span><select id="sP" required><option value="">—</option></select></label>
+      <label class="champ"><span>Diamètre</span><select id="sD" required><option value="">—</option></select></label>
+    </div>
+    <div class="seg" id="segSaison" role="group" aria-label="Saison">
+      <button type="button" data-v="hiver" aria-pressed="true">❄ Hiver</button>
+      <button type="button" data-v="4saisons" aria-pressed="false">☀ 4 saisons / été</button>
+      <button type="button" data-v="tous" aria-pressed="false">Tous</button>
+    </div>
+    <div class="seg" id="segVeh" role="group" aria-label="Type de véhicule">
+      <button type="button" data-v="" aria-pressed="true">🚗 Auto / VUS</button>
+      <button type="button" data-v="12" aria-pressed="false">🛻 Pick-up ½ tonne</button>
+      <button type="button" data-v="34" aria-pressed="false">🛻 Pick-up ¾ tonne</button>
+    </div>
+    <button class="btnor" type="submit">Voir mes pneus et mes prix</button>
+    <details class="aide"><summary>Où trouver ma grandeur ?</summary>
+      <p>Elle est écrite sur le flanc de votre pneu, par exemple :</p>
+      <div class="flanc"><b>205</b>/<b>55</b>R<b>16</b> <span style="font-size:1rem;color:var(--muted)">91H</span></div>
+      <p>205 = largeur, 55 = profil, 16 = diamètre. Elle est aussi sur l'autocollant dans le cadre de la porte du conducteur. Pas sûr ? <a href="tel:+18192397671">Appelez-nous</a>, on vous la trouve.</p>
+    </details>
+  </form>
+</div></section>
+
+<main class="wrap" id="resultats" hidden>
+  <div class="barre"><h2 id="titreRes"></h2><span class="compte" id="compte"></span><span class="sp"></span>
+    <select class="tri" id="tri" aria-label="Trier">
+      <option value="reco">Recommandés</option><option value="prix">Prix : moins cher</option><option value="prixd">Prix : plus cher</option>
+      <option value="glace">Meilleur sur la glace</option><option value="neige">Meilleur dans la neige</option>
+      <option value="dur">Plus durable</option><option value="doux">Plus silencieux</option>
+    </select></div>
+  <div class="filtres" id="filtres"></div>
+  <div class="grille" id="grille"></div>
+  <p class="maj" id="maj"></p>
+</main>
+
+<div class="cmpbar" id="cmpbar" hidden><span id="cmpTxt"></span><button class="btnor" id="cmpGo" type="button">Comparer</button><button class="btn2" id="cmpVide" type="button">✕</button></div>
+
+<dialog id="dlg"><div class="dlg" id="dlgCorps"></div></dialog>
+
+<footer><div class="wrap">
+  Garage Le Général · 180, rue Galt Ouest, Sherbrooke · <a href="tel:+18192397671">819 239-7671</a><br>
+  Prix en dollars canadiens, par pneu, avant taxes, sauf le « total installé » qui inclut la pose, l'équilibrage, le droit spécifique sur les pneus neufs (4,50 $/pneu) et les taxes (TPS et TVQ). Prix et disponibilité sujets à changement ; le prix est confirmé à la réservation. Remises postales : offertes par les manufacturiers selon leurs conditions.
+</div></footer>
+
+<script>
+"use strict";
+const API = "https://script.google.com/macros/s/AKfycbxFp3OZiZPGePBxwsTuoEXEIblfnzKI1sZw_Ff3opRW5dSa8CZoIWzm6a9C2zwHJp4r/exec";
+const TEL = "819 239-7671", TAXES = 0.14975;
+const OUVERTURE = 9 * 60, FERMETURE = 17 * 60, DERNIER_DEBUT = 16 * 60, DERNIER_DEBUT_VENDREDI = 14 * 60, PAS_MIN = 30, CAPACITE = 3, MIDI = [720, 780], DUREE = 30;
+const PORTES_PNEUS = [3, 1, 2];
+const DELAIS = { p: 1, j1: 2, j3: 4 };
+const DISPO_TXT = { p: "✓ En stock · pose dès le prochain jour ouvrable", j1: "Livré en 1 jour", j3: "Livré en 1 à 3 jours" };
+const NOTES = [["glace", "Glace", "Adhérence sur la glace"], ["neige", "Neige", "Adhérence sur la neige"], ["dur", "Durabilité", "Durabilité"], ["doux", "Silence", "Douceur de roulement"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const argent = n => (Math.round(n * 100) / 100).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $";
+const sur = u => /^https:\/\//.test(String(u || "")) ? u : "";
+
+const st = { cat: null, saison: "hiver", pickup: "", taille: "", tri: "reco", marques: new Set(), filtres: new Set(), cmp: [], dispos: null };
+
+/* ===== Catalogue ===== */
+async function chargerCatalogue() {
+  const r = await fetch(API + "?api=pneus_catalogue");
+  st.cat = await r.json();
+  if (!st.cat.pneus) throw new Error("catalogue");
+  const L = new Set(), P = new Set(), D = new Set();
+  Object.keys(st.cat.tailles).forEach(t => { L.add(t.slice(0, 3)); P.add(t.slice(3, 5)); D.add(t.slice(5)); });
+  [[$("sL"), [...L].sort()], [$("sP"), [...P].sort()], [$("sD"), [...D].sort()]].forEach(([s, v]) => {
+    // on offre aussi les grandeurs hors catalogue (demande de prix)
+    const tous = new Set(v);
+    if (s === $("sL")) [155,165,175,185,195,205,215,225,235,245,255,265,275,285,295,305,315].forEach(x => tous.add(String(x)));
+    if (s === $("sP")) [30,35,40,45,50,55,60,65,70,75,80,85].forEach(x => tous.add(String(x)));
+    if (s === $("sD")) [13,14,15,16,17,18,19,20,21,22].forEach(x => tous.add(String(x)));
+    [...tous].sort((a, b) => a - b).forEach(x => { const o = document.createElement("option"); o.value = x; o.textContent = s === $("sD") ? "R" + x : x; if (v.includes(x)) o.style.fontWeight = "700"; s.append(o); });
+  });
+  if (st.cat.maj) $("maj").textContent = "Prix et disponibilités mis à jour le " + new Date(st.cat.maj).toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" }) + ".";
+}
+
+/* ===== Prix ===== */
+function poseCle(diam, pickup) {
+  diam = +diam || 0;
+  if (pickup === "12" || pickup === "34") {
+    if (diam >= 20) return pickup === "12" ? "pu12_20" : "pu34_20";
+    if (diam >= 17) return pickup === "12" ? "pu12_17" : "pu34_17";
+  }
+  return diam >= 20 ? "pose2021" : diam >= 18 ? "pdp18" : "pdp";
+}
+function calcul(p, qte) {
+  const k = poseCle(p.diam, st.pickup), pose = st.cat.poses[k] || 0, parPneu = k !== "pose2021";
+  const pneus = p.prix * qte, droit = st.cat.poses.droit * qte, poseT = parPneu ? pose * qte : pose * qte / 4;
+  const avant = pneus + droit + poseT, tx = avant * TAXES;
+  return { pneus, droit, pose: poseT, avant, tx, total: avant + tx };
+}
+
+/* ===== Recherche ===== */
+function lancer(push = true) {
+  const t = $("sL").value + $("sP").value + $("sD").value;
+  if (t.length < 7) return;
+  st.taille = t; st.marques.clear(); st.filtres.clear();
+  if (push) history.replaceState(null, "", "#" + t + "-" + st.saison + (st.pickup ? "-pu" + st.pickup : ""));
+  $("resultats").hidden = false; afficher();
+  $("resultats").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function liste() {
+  const ids = st.cat.tailles[st.taille] || [];
+  return ids.map(id => st.cat.pneus[id]).filter(p => p && (st.saison === "tous" || p.s === st.saison));
+}
+function mod(p) { return st.cat.modeles[p.mk] || {}; }
+function note(p, k) { const n = mod(p).n || {}; return n[k] ?? null; }
+function afficher() {
+  const tTxt = st.taille.slice(0, 3) + "/" + st.taille.slice(3, 5) + "R" + st.taille.slice(5);
+  let l = liste();
+  $("titreRes").textContent = tTxt + " · " + ({ hiver: "Hiver", "4saisons": "4 saisons / été", tous: "Toutes saisons" }[st.saison]);
+  // filtres
+  const marques = [...new Set(l.map(p => p.m))].sort();
+  const f = $("filtres"); f.innerHTML = "";
+  const puce = (txt, on, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "puce"; b.textContent = txt; b.setAttribute("aria-pressed", on); b.onclick = fn; f.append(b); };
+  [["stock", "En stock seulement"], ["clou", "Cloutés"], ["cloutable", "Cloutables"], ["rp", "Avec remise postale"], ["prem", "Haut de gamme"]].forEach(([k, txt]) => {
+    if (k === "clou" && !l.some(p => p.clou)) return; if (k === "cloutable" && !l.some(p => p.ctb)) return;
+    puce(txt, st.filtres.has(k), () => { st.filtres.has(k) ? st.filtres.delete(k) : st.filtres.add(k); afficher(); });
+  });
+  marques.forEach(m => puce(m, st.marques.has(m), () => { st.marques.has(m) ? st.marques.delete(m) : st.marques.add(m); afficher(); }));
+  if (st.marques.size) l = l.filter(p => st.marques.has(p.m));
+  if (st.filtres.has("stock")) l = l.filter(p => p.dispo === "p");
+  if (st.filtres.has("clou")) l = l.filter(p => p.clou);
+  if (st.filtres.has("cloutable")) l = l.filter(p => p.ctb);
+  if (st.filtres.has("rp")) l = l.filter(p => p.rp);
+  if (st.filtres.has("prem")) l = l.filter(p => /premium|haut de gamme/i.test(mod(p).g || ""));
+  const moy = p => { const n = mod(p).n || {}; const v = Object.values(n); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 6; };
+  const tri = {
+    prix: (a, b) => a.prix - b.prix, prixd: (a, b) => b.prix - a.prix,
+    glace: (a, b) => (note(b, "glace") ?? -1) - (note(a, "glace") ?? -1), neige: (a, b) => (note(b, "neige") ?? -1) - (note(a, "neige") ?? -1),
+    dur: (a, b) => (note(b, "dur") ?? -1) - (note(a, "dur") ?? -1), doux: (a, b) => (note(b, "doux") ?? -1) - (note(a, "doux") ?? -1),
+    reco: (a, b) => (b.dispo === "p") - (a.dispo === "p") || (moy(b) * 30 - b.prix / 8) - (moy(a) * 30 - a.prix / 8)
+  }[st.tri];
+  l.sort(tri);
+  $("compte").textContent = l.length ? l.length + " pneu" + (l.length > 1 ? "s" : "") + " disponible" + (l.length > 1 ? "s" : "") : "";
+  const g = $("grille"); g.innerHTML = "";
+  if (!l.length) { g.append(blocDemande(tTxt)); return; }
+  l.forEach(p => g.append(carte(p)));
+  majCmp();
+}
+function barres(p) {
+  const n = mod(p).n || {}; if (!Object.keys(n).length) return "";
+  return '<div class="notes">' + NOTES.filter(([k]) => n[k] != null).map(([k, lbl]) =>
+    `<div class="note"><span>${lbl}</span><i><b style="width:${Math.min(100, n[k] * 10)}%"></b></i><span>${n[k] > 10 ? "10+" : String(n[k]).replace(".", ",")}</span></div>`).join("") + "</div>";
+}
+function carte(p) {
+  const m = mod(p), c = calcul(p, 4), d = document.createElement("article"); d.className = "carte";
+  const badges = [m.g && `<span class="badge">${esc(m.g)}</span>`, p.clou && '<span class="badge clou">Clouté</span>', p.ctb && '<span class="badge clou">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
+  d.innerHTML = `<div class="img" data-act="voir">${sur(p.img || m.img) ? `<img loading="lazy" src="${esc(sur(p.img || m.img))}" alt="${esc(p.m + " " + p.mo)}">` : ""}<div class="badges">${badges}</div></div>
+   <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>
+   <div class="specs">${esc(p.d)}</div>${barres(p)}
+   <div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
+   <div class="prix"><span class="unit">${argent(p.prix)}</span><small>/ pneu</small></div>
+   <div class="total4">4 pneus installés : <b>${argent(c.total)}</b> <small>taxes incluses</small></div>
+   <label class="comparer"><input type="checkbox" ${st.cmp.includes(p.id) ? "checked" : ""} data-act="cmp"> Comparer</label></div>
+   <div class="actions"><button class="btn2" type="button" data-act="voir">Détails</button><button class="btnor" type="button" data-act="res">Réserver</button></div>`;
+  d.onclick = e => { const a = e.target.closest("[data-act]"); if (!a) return; if (a.dataset.act === "voir") fiche(p); if (a.dataset.act === "res") reserver(p); if (a.dataset.act === "cmp") { basculerCmp(p.id, a.checked); } };
+  return d;
+}
+
+/* ===== Comparer ===== */
+function basculerCmp(id, on) { st.cmp = st.cmp.filter(x => x !== id); if (on) st.cmp.push(id); if (st.cmp.length > 3) st.cmp.shift(); majCmp(); }
+function majCmp() { $("cmpbar").hidden = st.cmp.length < 2; $("cmpTxt").textContent = st.cmp.length + " pneus choisis"; }
+$("cmpVide").onclick = () => { st.cmp = []; majCmp(); afficher(); };
+$("cmpGo").onclick = () => {
+  const ps = st.cmp.map(id => st.cat.pneus[id]).filter(Boolean);
+  const ligne = (lbl, fn) => `<tr><td>${lbl}</td>${ps.map(p => `<td>${fn(p)}</td>`).join("")}</tr>`;
+  ouvrir(`<h2>Comparer</h2><div style="overflow:auto"><table class="cmp"><tr><th></th>${ps.map(p => `<th>${sur(p.img || mod(p).img) ? `<img src="${esc(sur(p.img || mod(p).img))}" alt="">` : ""}<br>${esc(p.m)}<br><b>${esc(p.mo)}</b></th>`).join("")}</tr>
+    ${ligne("Prix / pneu", p => "<b>" + argent(p.prix) + "</b>")}${ligne("4 installés, taxes incl.", p => argent(calcul(p, 4).total))}
+    ${NOTES.map(([k, lbl]) => ligne(lbl, p => note(p, k) != null ? (note(p, k) > 10 ? "10+" : String(note(p, k)).replace(".", ",")) + " / 10" : "—")).join("")}
+    ${ligne("Remise postale", p => p.rp ? p.rp + " $" : "—")}${ligne("Disponibilité", p => DISPO_TXT[p.dispo] || "")}${ligne("Gamme", p => esc(mod(p).g || "—"))}
+    ${ligne("", p => `<button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver</button>`)}</table></div>`);
+};
+window.reserverId = id => reserver(st.cat.pneus[id]);
+
+/* ===== Fiche détaillée ===== */
+function ouvrir(html) { $("dlgCorps").innerHTML = '<button class="ferme" type="button" onclick="document.getElementById(\'dlg\').close()" aria-label="Fermer">✕</button>' + html; if (!$("dlg").open) $("dlg").showModal(); $("dlgCorps").scrollTop = 0; }
+function fiche(p) {
+  const m = mod(p), c = calcul(p, 4), sp = m.sp || {};
+  const nd = v => v && !/^N\/D$/i.test(v) ? v : "";
+  const det = [["Grandeur", p.d], ["Saison", m.s], ["Catégorie", m.c], ["Gamme", m.g], ["Indice de charge", nd(sp.charge) || p.ic], ["Cote de vitesse", nd(sp.vitesse) || p.cv],
+    ["Profondeur de semelle neuve", nd(sp.semelle)], ["Roulement à plat (run-flat)", nd(sp.plat)], ["Cloutable", p.ctb ? "Oui" : (p.clou ? "Déjà clouté" : "Non")],
+    ["Diamètre hors tout", nd(sp.diametre)], ["Poids du pneu", nd(sp.poids)], ["Homologation", nd(sp.homologation)]].filter(x => x[1]);
+  const points = String(m.t || "").split("\n").map(x => x.trim()).filter(Boolean);
+  ouvrir(`<div class="marque">${esc(p.m)}</div><h2>${esc(p.mo)}</h2>
+   <div class="fiche"><div class="img">${sur(m.img || p.img) ? `<img src="${esc(sur(m.img || p.img))}" alt="">` : ""}</div>
+   <div style="display:grid;gap:12px">${barres(p)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
+   ${p.rp ? `<div class="badge rp" style="justify-self:start">Remise postale du manufacturier : ${p.rp} $</div>` : ""}
+   <div class="calc"><table>${lignesCalc(c, 4)}</table></div>
+   <button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver ma pose</button></div></div>
+   ${(m.tags || []).length ? `<div class="badges" style="position:static;flex-direction:row;flex-wrap:wrap">${m.tags.map(t => `<span class="badge">${esc(t)}</span>`).join("")}</div>` : ""}
+   ${points.length ? `<div><b>Points forts</b><ul class="texte" style="margin:6px 0 0;padding-left:20px">${points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+   <table class="det">${det.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>`);
+}
+function lignesCalc(c, q) {
+  return `<tr><td>${q} pneu${q > 1 ? "s" : ""}</td><td>${argent(c.pneus)}</td></tr><tr><td>Pose et équilibrage</td><td>${argent(c.pose)}</td></tr>
+   <tr><td>Droit spécifique pneus neufs</td><td>${argent(c.droit)}</td></tr><tr><td>TPS + TVQ</td><td>${argent(c.tx)}</td></tr>
+   <tr class="tot"><td>Total installé</td><td>${argent(c.total)}</td></tr>`;
+}
+
+/* ===== Réservation ===== */
+const R = { p: null, qte: 4, jour: null, t: null, mode: "attente" };
+const toMin = t => { const [h, m] = String(t || "0:0").split(":"); return (+h) * 60 + (+m || 0); };
+const hh = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const hFr = m => Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0");
+const jourLong = iso => new Date(iso + "T12:00").toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" });
+function ajouterOuvrables(iso, n) { const d = new Date(iso + "T12:00:00Z"); while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); const j = d.getUTCDay(); if (j > 0 && j < 6) n--; } return d.toISOString().slice(0, 10); }
+function aujourdhui() { return new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" }); }
+async function dispos() {
+  if (st.dispos && Date.now() - st.dispos.t < 120000) return st.dispos.d;
+  const j = await fetch(API + "?api=dispos&_=" + Date.now()).then(r => r.json());
+  if (!j.ok) throw new Error(j.erreur || "Agenda indisponible");
+  st.dispos = { t: Date.now(), d: j.data }; return j.data;
+}
+function libres(d, day) {
+  const res = [], busy = d.bays.map(b => ({ b, busy: d.appts.filter(a => +a.bay_id === +b && a.date_at <= day && day <= (a.date_end || a.date_at))
+    .map(a => [a.date_at === day ? toMin(a.time_at) : OUVERTURE, (a.date_end || a.date_at) === day ? toMin(a.time_end) : FERMETURE]) }));
+  const fin = new Date(day + "T12:00:00Z").getUTCDay() === 5 ? DERNIER_DEBUT_VENDREDI : DERNIER_DEBUT;
+  for (let t = OUVERTURE; t + DUREE <= FERMETURE && t <= fin; t += PAS_MIN) {
+    if (t < MIDI[1] && t + DUREE > MIDI[0]) continue;
+    const ok = busy.filter(x => !x.busy.some(([s, e]) => t < e && t + DUREE > s));
+    if (d.bays.length - ok.length < CAPACITE && ok.some(x => PORTES_PNEUS.includes(+x.b))) res.push(t);
+  }
+  return res;
+}
+function reserver(p) {
+  Object.assign(R, { p, qte: 4, jour: null, t: null, mode: "attente" });
+  try { const s = JSON.parse(localStorage.getItem("glg-client") || "null"); if (s) R.memo = s; } catch (e) {}
+  dessinerRes();
+}
+async function dessinerRes(msg) {
+  const p = R.p, c = calcul(p, R.qte), m = R.memo || {};
+  const min = ajouterOuvrables(aujourdhui(), DELAIS[p.dispo] || 4);
+  ouvrir(`<div class="marque">${esc(p.m)} · ${esc(p.d)}</div><h2>Réserver la pose : ${esc(p.mo)}</h2>
+   <div class="seg" id="rQte">${[4, 2, 1].map(q => `<button type="button" data-q="${q}" aria-pressed="${R.qte === q}">${q} pneu${q > 1 ? "s" : ""}</button>`).join("")}</div>
+   <div class="calc"><table>${lignesCalc(c, R.qte)}</table></div>
+   <div class="aide">${p.dispo === "p" ? "Ces pneus sont en stock chez notre distributeur" : "Ces pneus arrivent " + (p.dispo === "j1" ? "en 1 jour" : "en 1 à 3 jours")} : première date de pose possible, le ${esc(jourLong(min))}.</div>
+   <div><b>Quand ?</b><div class="jours" id="rJours" style="margin-top:8px"><span class="aide">Chargement de l'agenda…</span></div></div>
+   <div class="heures" id="rHeures"></div>
+   <div class="seg" id="rMode"><button type="button" data-v="attente" aria-pressed="${R.mode === "attente"}">J'attends sur place</button><button type="button" data-v="depot" aria-pressed="${R.mode === "depot"}">Je laisse le véhicule</button></div>
+   <div class="deux"><label class="champ"><span>Nom</span><input id="rNom" autocomplete="name" value="${esc(m.nom || "")}"></label>
+   <label class="champ"><span>Cellulaire</span><input id="rTel" inputmode="tel" autocomplete="tel" value="${esc(m.tel || "")}"></label></div>
+   <label class="champ"><span>Courriel (pour la confirmation, optionnel)</span><input id="rCour" type="email" autocomplete="email" value="${esc(m.courriel || "")}"></label>
+   <div class="deux" style="grid-template-columns:90px 1fr 1fr"><label class="champ"><span>Année</span><input id="rA" inputmode="numeric" value="${esc(m.a || "")}"></label>
+   <label class="champ"><span>Marque</span><input id="rM" value="${esc(m.m || "")}"></label><label class="champ"><span>Modèle</span><input id="rMo" value="${esc(m.mo || "")}"></label></div>
+   <label class="champ"><span>Note (optionnel)</span><textarea id="rNote" rows="2" placeholder="Ex. pneus sur jantes, capteurs de pression, entreposage…"></textarea></label>
+   <input class="piege" id="rSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+   ${msg ? `<div class="msg">${esc(msg)}</div>` : ""}
+   <button class="btnor" id="rGo" type="button">Confirmer ma réservation · ${argent(c.total)}</button>
+   <p class="aide">Rien à payer en ligne : vous payez au garage, après la pose. Le prix affiché est réservé pour vous.</p>`);
+  $("rQte").onclick = e => { const b = e.target.closest("button"); if (!b) return; R.qte = +b.dataset.q; garder(); dessinerRes(); };
+  $("rMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; R.mode = b.dataset.v; [...$("rMode").children].forEach(x => x.setAttribute("aria-pressed", x === b)); };
+  $("rGo").onclick = envoyer;
+  try {
+    const d = await dispos(); const jours = d.jours.filter(j => j >= min);
+    const box = $("rJours"); if (!box) return; box.innerHTML = "";
+    if (!jours.length) { box.innerHTML = `<span class="aide">Aucune date ouverte en ligne pour ces pneus. Appelez-nous au ${TEL}.</span>`; return; }
+    if (!R.jour || !jours.includes(R.jour)) R.jour = jours.find(j => libres(d, j).length) || null;
+    jours.forEach(j => { const n = libres(d, j).length, b = document.createElement("button"); b.type = "button"; b.className = "jour"; b.disabled = !n;
+      b.setAttribute("aria-pressed", R.jour === j); const dt = new Date(j + "T12:00");
+      b.innerHTML = `<small>${dt.toLocaleDateString("fr-CA", { weekday: "short" })}</small><b>${dt.getDate()}</b> <small>${dt.toLocaleDateString("fr-CA", { month: "short" })}</small>`;
+      b.onclick = () => { R.jour = j; R.t = null; garder(); dessinerHeures(d); [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b)); }; box.append(b); });
+    dessinerHeures(d);
+  } catch (e) { const box = $("rJours"); if (box) box.innerHTML = `<span class="aide">L'agenda ne répond pas. Réessayez ou appelez-nous au ${TEL}.</span>`; }
+}
+function garder() { const g = id => ($(id) || {}).value || ""; R.memo = { nom: g("rNom"), tel: g("rTel"), courriel: g("rCour"), a: g("rA"), m: g("rM"), mo: g("rMo") }; }
+function dessinerHeures(d) {
+  const box = $("rHeures"); box.innerHTML = ""; if (!R.jour) return;
+  libres(d, R.jour).forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "heure"; b.textContent = hh(t); b.setAttribute("aria-pressed", R.t === t);
+    b.onclick = () => { R.t = t; [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b)); }; box.append(b); });
+}
+async function envoyer() {
+  garder(); const m = R.memo;
+  if (!R.jour || R.t == null) return dessinerRes("Choisissez une journée et une heure.");
+  if (!m.nom.trim()) return dessinerRes("Entrez votre nom.");
+  if (m.tel.replace(/\D/g, "").length !== 10) return dessinerRes("Entrez votre cellulaire (10 chiffres).");
+  const b = $("rGo"); b.disabled = true; b.textContent = "Réservation…";
+  try {
+    const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_reserver", f: {
+      pneu: R.p.id, qte: R.qte, pickup: st.pickup, day: R.jour, t: R.t, mode: R.mode, nom: m.nom, tel: m.tel, courriel: m.courriel,
+      annee: m.a, marque: m.m, modele: m.mo, notes: ($("rNote").value || "").trim(), site: $("rSite").value } }) }).then(r => r.json());
+    if (!j.ok) throw new Error(j.erreur || "Erreur");
+    try { localStorage.setItem("glg-client", JSON.stringify(m)); } catch (e) {}
+    const r = j.data;
+    ouvrir(`<div class="okbox"><div class="rond">✓</div><h2>C'est réservé !</h2>
+      <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br><b>${esc(jourLong(r.day))} à ${esc(hFr(r.t))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
+      <p class="aide">Nous commandons vos pneus. Vous recevrez la confirmation par texto${m.courriel ? " et par courriel" : ""}. Pour changer ou annuler : ${TEL}.</p>
+      <a class="btn2" style="justify-self:center" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: "Pose de pneus – Garage Le Général", dates: r.day.replace(/-/g, "") + "T" + hh(r.t).replace(":", "") + "00/" + r.day.replace(/-/g, "") + "T" + hh(r.t + (r.duree || 30)).replace(":", "") + "00", ctz: "America/Toronto", location: "180 rue Galt Ouest, Sherbrooke, QC" })}">Ajouter à mon calendrier</a></div>`);
+  } catch (e) {
+    const t = String(e.message || e).replace(/^.*PRIS:/, "");
+    st.dispos = null; dessinerRes(t);
+  }
+}
+
+/* ===== Grandeur hors catalogue : demande de prix ===== */
+function blocDemande(tTxt) {
+  const d = document.createElement("div"); d.className = "vide"; d.style.gridColumn = "1/-1";
+  d.innerHTML = `<h3>On peut vous avoir des ${esc(tTxt)} !</h3><p>Cette grandeur n'est pas encore affichée en ligne. Laissez vos coordonnées : on vous revient rapidement avec nos meilleurs choix et le prix installé.</p>
+   <div class="deux"><label class="champ"><span>Nom</span><input id="dNom" autocomplete="name"></label><label class="champ"><span>Cellulaire</span><input id="dTel" inputmode="tel" autocomplete="tel"></label></div>
+   <div class="deux"><label class="champ"><span>Courriel (optionnel)</span><input id="dCour" type="email"></label><label class="champ"><span>Véhicule (optionnel)</span><input id="dVeh" placeholder="Ex. 2019 Honda CR-V"></label></div>
+   <input class="piege" id="dSite" tabindex="-1" aria-hidden="true"><div id="dMsg"></div><button class="btnor" type="button" id="dGo">Recevoir mon prix</button>`;
+  setTimeout(() => { const s = JSON.parse(localStorage.getItem("glg-client") || "{}"); if (s.nom) $("dNom").value = s.nom; if (s.tel) $("dTel").value = s.tel; if (s.courriel) $("dCour").value = s.courriel;
+    $("dGo").onclick = async () => { const b = $("dGo"); b.disabled = true; b.textContent = "Envoi…";
+      try { const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: {
+          nom: $("dNom").value, tel: $("dTel").value, courriel: $("dCour").value, taille: tTxt, saison: st.saison, modele: $("dVeh").value, qte: "4", site: $("dSite").value } }) }).then(r => r.json());
+        if (!j.ok) throw new Error(j.erreur); d.innerHTML = `<h3>Merci !</h3><p>Votre demande est envoyée. On vous rappelle rapidement au ${esc($("dTel") ? $("dTel").value : "")}.</p>`;
+      } catch (e) { $("dMsg").innerHTML = `<div class="msg">${esc(e.message || e)}</div>`; b.disabled = false; b.textContent = "Recevoir mon prix"; } }; }, 0);
+  return d;
+}
+
+/* ===== Démarrage ===== */
+function seg(id, cle) { $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; st[cle] = b.dataset.v; [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b)); if (st.taille) { lancer(); } }; }
+seg("segSaison", "saison"); seg("segVeh", "pickup");
+$("tri").onchange = () => { st.tri = $("tri").value; afficher(); };
+$("fCherche").onsubmit = e => { e.preventDefault(); lancer(); };
+chargerCatalogue().then(() => {
+  const h = location.hash.slice(1).split("-");
+  if (/^\d{7}$/.test(h[0])) {
+    $("sL").value = h[0].slice(0, 3); $("sP").value = h[0].slice(3, 5); $("sD").value = h[0].slice(5);
+    if (["hiver", "4saisons", "tous"].includes(h[1])) { st.saison = h[1]; [...$("segSaison").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.v === h[1])); }
+    if (h[2] === "pu12" || h[2] === "pu34") { st.pickup = h[2].slice(2); [...$("segVeh").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.v === st.pickup)); }
+    lancer(false);
+  }
+}).catch(() => { $("grille").innerHTML = '<p class="chargement">Le catalogue ne répond pas. Réessayez dans un instant.</p>'; $("resultats").hidden = false; });
+</script>
+</body>
+</html>
