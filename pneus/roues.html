@@ -130,7 +130,7 @@ function afficher() {
   $("barre").onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; st.diam = +b.dataset.d; afficher(); };
   const f = l.filter(r => !st.diam || r.d === st.diam).sort((a, b) => a.prix - b.prix);
   for (const [t, g, h] of [["alliage", "gAlliage", "hAlliage"], ["acier", "gAcier", "hAcier"]]) {
-    const x = f.filter(r => r.t === t); $(g).innerHTML = ""; x.forEach(r => $(g).appendChild(carte(r)));
+    const x = f.filter(r => r.t === t).slice(0, t === "acier" ? 3 : Infinity); /* acier : les 3 moins chères seulement (David, 2026-12-09) */ $(g).innerHTML = ""; x.forEach(r => $(g).appendChild(carte(r)));
     $(h).textContent = (t === "acier" ? "Roues d'acier" : "Mags d'aluminium") + " (" + x.length + ")";
     if (!x.length) $(g).innerHTML = `<div class="vide">Aucune ${t === "acier" ? "roue d'acier" : "mag"} disponible dans ce diamètre en ce moment. Appelez-nous au ${TEL} : on vous en trouve.</div>`;
   }
