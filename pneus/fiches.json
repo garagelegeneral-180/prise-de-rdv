@@ -1929,6 +1929,54 @@
    "https://www.tirerack.com/tires/firestone-winterforce-lt"
   ]
  },
+ "Fronway|EURUS07": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/fronway-uhp-tire-eurus-07.html",
+  "plus": "Indice d’usure 400 et cotes A/A, dans des grandeurs de 22 pouces à petit prix.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "400",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://www.tyreleader.ie/car-tyres/fronway/eurus-07/",
+   "https://www.zodotiregroup.com/fronway-uhp-tire-eurus-07.html",
+   "https://www.zodotiregroup.com/zodo-pcr/fronway-uhp.html"
+  ],
+  "t": "Pneu d’été haute performance (UHP) pour VUS de luxe et autos à très grandes jantes (19 à 24 pouces).\nSemelle directionnelle en V pour la stabilité à haute vitesse et l’évacuation de l’eau.\nNervures centrales pour un bon freinage ; épaulements ouverts qui se nettoient.\nLes détaillants le classent comme pneu d’été : pas fait pour la neige ni le froid.\nAucun essai indépendant connu ; surtout un choix économique pour de grandes dimensions."
+ },
+ "Fronway|ICEMASTER II": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/fronway-winter-tire-icemaster-2.html",
+  "plus": "Pneu d’hiver abordable dans des dimensions de 20 et 21 pouces, souvent très chères.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://eprel.ec.europa.eu/informationsheet/Fiche_805962_EN.pdf",
+   "https://www.zodotiregroup.com/fronway-winter-tire-icemaster-2.html"
+  ],
+  "t": "Pneu d’hiver économique pour gros VUS et autos à grandes jantes (18 à 22 pouces).\nHomologué pour la neige sévère (montagne-flocon) et non cloutable.\nSemelle directionnelle à gros blocs et épaulements biseautés ; lamelles en S pour mordre la neige.\nGomme à la silice qui reste souple au grand froid ; non classé pour la glace sévère selon l’étiquette européenne.\nPour un budget serré sur un VUS à grandes roues."
+ },
+ "Fronway|ICEPOWER": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/fronway-winter-tire-icepower-868.html",
+  "plus": "Même conception que l’Icepioneer 868 de Zmax, fabriqué par le même groupe (Zodo).",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://eprel.ec.europa.eu/screen/product/tyres/514248",
+   "https://tyres.rezulteo.co.uk/fronway/icepower-868",
+   "https://www.tyrereviews.com/Tyre/Fronway/Icepower-868.htm",
+   "https://www.zodotiregroup.com/fronway-winter-tire-icepower-868.html",
+   "https://www.zodotiregroup.com/zodo-pcr/fronway-winter.html"
+  ],
+  "t": "Pneu d’hiver économique (Icepower 868) pour autos, VUS et camionnettes, de 12 à 20 pouces.\nHomologué montagne-flocon (3PMSF) et non cloutable.\nSemelle asymétrique : blocs serrés à l’extérieur pour la tenue, larges rainures à l’intérieur contre l’aquaplanage dans la slush.\nL’étiquette européenne ne le classe pas pour la glace sévère, et aucun essai indépendant n’est connu.\nPour un budget serré, surtout sur routes déneigées."
+ },
  "GT Radial|ADVENTURO HT": {
   "fait": 1,
   "garantie": "Usure : 60 000 milles (≈ 97 000 km) en grandeurs standard ; 50 000 milles (≈ 80 500 km) en grandeurs LT",
@@ -2927,6 +2975,20 @@
    "https://www.tyrereviews.com/Tyre/Goodyear/Wrangler-Workhorse-HT.htm"
   ]
  },
+ "Habilead|AW33": {
+  "fait": 1,
+  "plus": "Prix d’entrée de gamme pour équiper un VUS pour l’hiver.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://quattrotires.com/tires/habilead-aw33",
+   "https://tyres.rezulteo.co.uk/habilead/snowshoes-aw33/245-40-r18-97h",
+   "https://whattyre.com/products/habilead-aw33-snowshoes/201347"
+  ],
+  "t": "Pneu d’hiver économique (Kapsen Habilead AW33, aussi vendu sous le nom SnowShoes) pour autos et VUS, de 16 à 21 pouces.\nHomologué montagne-flocon (3PMSF) et non cloutable.\nSemelle asymétrique avec trois larges rainures circonférentielles et beaucoup d’arêtes pour la neige et la slush.\nCotes faibles dans les palmarès en ligne et peu d’avis : à réserver à un budget serré.\nSurtout pour la ville et les routes bien déneigées."
+ },
  "Hankook|DYNAPRO AT-M": {
   "fait": 1,
   "garantie": "50 000 milles (≈ 80 000 km) en grandeurs P-métriques",
@@ -3821,6 +3883,21 @@
   ],
   "t": "Pneu d’hiver performance de Kumho pour automobiles sport et berlines.\nBlocs en nid d’abeille qui s’imbriquent pour garder l’accroche et le contrôle.\nLarges rainures latérales contre l’aquaplanage et lamelles 3D pour le freinage et la tenue en hiver.\nComposé d’hiver qui reste souple au froid."
  },
+ "Lanvigator|WINTERGRIP UHP": {
+  "fait": 1,
+  "plus": "Offert dans des grandeurs à profil bas (16 à 21 pouces) où les pneus d’hiver coûtent souvent cher.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://eprel.ec.europa.eu/informationsheet/Fiche_1299679_EN.pdf",
+   "https://tyres.rezulteo.co.uk/lanvigator/wintergrip-uhp",
+   "https://www.grip500.co.uk/tyre/lanvigator/winter-grip-uhp",
+   "https://www.tyreleader.ie/car-tyres/lanvigator/winter-grip-uhp/215-55-r16-97h-1633846"
+  ],
+  "t": "Pneu d’hiver économique pour autos sport, berlines et VUS à profil bas.\nHomologué montagne-flocon (3PMSF) et non cloutable.\nSemelle asymétrique : large rainure intérieure pour l’eau, blocs plus serrés à l’extérieur pour la tenue de route.\nGomme à la silice qui reste souple sur la neige ; non classé pour la glace sévère selon l’étiquette européenne.\nPeu d’avis d’utilisateurs et aucun essai indépendant : un choix pour budget serré."
+ },
  "Laufenn|G FIT 4S LH71": {
   "fait": 1,
   "garantie": "Usure : 60 000 milles (≈ 97 000 km)",
@@ -3962,6 +4039,271 @@
    "https://simpletire.com/brands/laufenn-tires/x-fit-ht-ld01",
    "https://www.tirerack.com/images/pdf/warranty/LA0116.pdf"
   ]
+ },
+ "Mazzini|CROSS ALL-SEASON AS8": {
+  "fait": 1,
+  "plus": "Blocs aux bords dentelés pour mieux mordre dans la neige. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/mazzini/cross-allseason-as8",
+   "https://wheelwiz.ca/products/m-mz1955515aw2",
+   "https://www.tyrereviews.com/Tyre/Mazzini/Cross-AllSeason-AS8.htm"
+  ],
+  "t": "Pneu quatre saisons homologué montagne-flocon (3PMSF) pour auto et multisegment.\nSemelle directionnelle en V qui chasse l’eau et la neige.\nLégal l’hiver au Québec (vérifiez le symbole sur le flanc) : un seul train de pneus à l’année.\nMoins bon qu’un vrai pneu d’hiver sur la glace et dans la neige profonde.\nPour qui roule surtout en ville et ne veut pas changer de pneus deux fois par année."
+ },
+ "Mazzini|ECO": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Épaulements conçus pour une usure plus égale. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "400",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/eco307",
+   "https://www.lacroixtuning.com/mazzini-eco307-205-55r16-91v-mz2055516e3"
+  ],
+  "t": "Pneu de tourisme économique Mazzini ECO307 pour auto.\nSemelle symétrique à quatre larges rainures, qui évacue bien l’eau.\nIndice d’usure 400, cotes A en traction et A en température.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn bon choix pour la ville et l’autoroute avec un budget serré."
+ },
+ "Mazzini|ECO307": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Usure régulière grâce à ses épaulements renforcés. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Symétrique",
+   "tw": "400",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/eco307",
+   "https://www.lacroixtuning.com/mazzini-eco307-205-55r16-91v-mz2055516e3",
+   "https://www.tiremart.com/mazzini-eco307-205-60r15-91v-tire"
+  ],
+  "t": "Pneu de tourisme économique pour petites et moyennes autos.\nSemelle symétrique à quatre larges rainures, qui évacue bien l’eau.\nÉpaulements conçus pour une usure plus égale. Indice d’usure 400, cotes A en traction et A en température.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn bon choix pour la ville et l’autoroute avec un budget serré."
+ },
+ "Mazzini|ECO602": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Conçu pour rester stable à haute vitesse. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "480",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://blackcircles.com/brands/mazzini/eco602",
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/eco602",
+   "https://wheelwiz.ca/products/m-mz2255518ex"
+  ],
+  "t": "Pneu de performance pour la belle saison, en grandes jantes (20 et 21 pouces) pour autos et VUS sport.\nSemelle asymétrique à quatre rainures qui évacue bien l’eau.\nIndice d’usure 480, cotes A en traction et A en température.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUne façon économique d’habiller de grosses jantes."
+ },
+ "Mazzini|ECO607": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Bonne stabilité à haute vitesse et roulement assez silencieux. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "320",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/eco607",
+   "https://www.blackcircles.com/brands/mazzini/eco607?ordertype=m",
+   "https://www.prioritytire.com/by-brand/mazzini-tires/eco607"
+  ],
+  "t": "Pneu de performance pour la belle saison, en grandes jantes (19 et 20 pouces).\nSemelle directionnelle à quatre larges rainures pour la pluie.\nIndice d’usure 320, cotes A en traction et A en température : il s’use plus vite qu’un pneu de tourisme.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nPour une auto sport ou de luxe, à petit prix."
+ },
+ "Mazzini|ECO819": {
+  "fait": 1,
+  "plus": "Bien noté par les acheteurs pour son confort et son silence. Pas de garantie d’usure kilométrique.",
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://oponeo.co.uk/tyre-review/mazzini-eco819",
+   "https://wheelwiz.ca/products/m-mz2054517e8",
+   "https://www.blackcircles.com/brands/mazzini/eco819"
+  ],
+  "t": "Pneu économique pour la belle saison, pour auto (16 à 18 pouces).\nRoulement assez silencieux selon les acheteurs en Europe.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn choix à petit prix pour une compacte en usage quotidien."
+ },
+ "Mazzini|ECOSAVER": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Roulement confortable et économique sur l’autoroute. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "tw": "440",
+   "utqg_adh": "A",
+   "utqg_temp": "B"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/ecosaver",
+   "https://www.lacroixtuning.com/mazzini-ecosaver-225-65r17-102h-mz2256517es",
+   "https://www.prioritytire.com/by-brand/mazzini-tires/ecosaver/285-65r17-116t-66432"
+  ],
+  "t": "Pneu de route pour VUS urbain et camionnette, pour la belle saison.\nGomme pensée pour durer et bien tenir la route mouillée.\nIndice d’usure 440, cotes A en traction et B en température.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn bon choix à petit prix pour un VUS qui fait surtout de l’autoroute."
+ },
+ "Mazzini|FALCONER F1": {
+  "fait": 1,
+  "plus": "Surtout offert en cote de vitesse W, pour une auto qui roule souvent sur l’autoroute. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Asymétrique"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/mazzini/falconer-f1",
+   "https://www.blackcircles.com/brands/mazzini/falconer-f1",
+   "https://www.tyreleader.ie/car-tyres/mazzini/falconer-f1"
+  ],
+  "t": "Pneu de performance trois saisons pour auto (15 à 18 pouces).\nSemelle asymétrique pour une conduite stable et précise, sur le sec comme sur le mouillé.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn choix économique pour une compacte au style sportif."
+ },
+ "Mazzini|GIANTS": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Un look tout-terrain sans payer le prix d’une grande marque. Pas de garantie d’usure kilométrique.",
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/giantsaver",
+   "https://simpletire.com/brands/mazzini-tires/giantsaver-a-t",
+   "https://www.prioritytire.com/by-brand/mazzini-tires/giantsaver-a-t"
+  ],
+  "t": "Pneu tout-terrain Giantsaver A/T pour camionnette, VUS et Jeep.\nSemelle à gros blocs pour le gravier, la terre et les chemins forestiers.\nBonne traction hors route légère et look robuste.\nPas homologué montagne-flocon (3PMSF) : pas légal comme pneu d’hiver au Québec.\nUn choix économique pour le chalet ou le travail."
+ },
+ "Mazzini|ICE LEOPARD": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Gomme souple par grand froid. Correct sur l’asphalte sec et mouillé selon l’essai de 2024. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://partsavatar.ca/mazzini-iceleopard-winter-tire",
+   "https://pmctire.com/brands/tire/mazzini/ice-leopard",
+   "https://www.tyrereviews.com/Article/2024-Studded-Tyre-Test.htm"
+  ],
+  "t": "Pneu d’hiver cloutable pour auto et petit VUS.\nSemelle directionnelle avec des rainures qui évacuent bien l’eau et la gadoue.\nÀ clouter pour vraiment profiter de son potentiel sur la glace.\nLimite : en 2024, il a fini dernier d’un essai de 8 pneus cloutés, surtout sur la glace.\nUn choix économique pour un hiver de ville, pas pour les conditions les plus dures."
+ },
+ "Mazzini|ICE LEOPARD SUV": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Version VUS de l’Ice Leopard, avec une gomme souple par grand froid. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/ice-leopard-suv",
+   "https://www.tyrereviews.com/Article/2024-Studded-Tyre-Test.htm"
+  ],
+  "t": "Pneu d’hiver cloutable pour VUS et camionnette.\nSemelle qui évacue bien l’eau et la gadoue, avec une bonne tenue dans les côtes.\nÀ clouter pour vraiment profiter de son potentiel sur la glace.\nPneu d’entrée de gamme : la version auto (Ice Leopard) a fini dernière d’un essai de clous en 2024.\nUn choix économique pour un VUS qui roule souvent hors des grands axes."
+ },
+ "Mazzini|ICE LEOPARD2": {
+  "fait": 1,
+  "plus": "Nouvelle génération du Ice Leopard. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/mazzini/ice-leopard-2",
+   "https://www.autopink-shop.co.uk/tyres/mazzini/ice-leopard-2/215-65-r17-103t/r-533700",
+   "https://www.tyrereviews.com/Tyre/Mazzini/Ice-Leopard-2.htm"
+  ],
+  "t": "Pneu d’hiver Ice Leopard 2 pour auto et VUS, successeur de l’Ice Leopard.\nHomologué montagne-flocon (3PMSF) dans la plupart des grandeurs.\nLe modèle est cloutable, mais demandez-nous si votre grandeur l’est.\nEncore peu d’essais indépendants publiés.\nUn choix économique pour un hiver québécois typique."
+ },
+ "Mazzini|SNOW LEOPARD": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Mazzini est distribué au Canada par Direct Auto Import, à Laval. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/snowleopard",
+   "https://shop.pneusglc.com/en/snow-leopard-black-sidewall",
+   "https://tyres.rezulteo.co.uk/mazzini/snow-leopard/185-70-r14-88t"
+  ],
+  "t": "Pneu d’hiver non cloutable pour auto, homologué montagne-flocon (3PMSF).\nSemelle directionnelle avec lamelles en V qui accrochent dans la neige et la gadoue.\nBonne évacuation de l’eau pour limiter l’aquaplanage.\nMoins efficace qu’un pneu cloutable sur la glace vive.\nUn bon choix économique pour un usage quotidien en ville et sur l’autoroute."
+ },
+ "Mazzini|SNOW LEOPARD 2": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Remplacé depuis par le Snow Leopard 3, mais encore offert ici. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/snowleopard-2",
+   "https://www.grip500.ie/tyre/mazzini/snow-leopard-2?page=2",
+   "https://www.oponeo.ie/tyre-model/mazzini-snow-leopard-2"
+  ],
+  "t": "Pneu d’hiver non cloutable pour auto et VUS, dont plusieurs en grandes jantes (17 à 19 pouces).\nTrois rainures en zigzag qui évacuent l’eau et la neige.\nHomologué montagne-flocon (3PMSF) selon les grandeurs : vérifiez le symbole sur le flanc.\nMoins efficace qu’un pneu cloutable sur la glace vive.\nUn bon choix économique pour une auto à jantes larges en ville l’hiver."
+ },
+ "Mazzini|SNOW LEOPARD 3": {
+  "fait": 1,
+  "plus": "Offert ici en 19, 20 et 21 pouces. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/mazzini/snowleopard-3",
+   "https://www.tyrereviews.com/Tyre/Mazzini/Snow-Leopard-3"
+  ],
+  "t": "Pneu d’hiver non cloutable pour auto et VUS, en grandes jantes (19 à 21 pouces).\nHomologué montagne-flocon (3PMSF) pour la neige.\nSuccesseur du Snow Leopard 2, sur le marché depuis 2024.\nEncore peu d’essais indépendants. Moins efficace qu’un cloutable sur la glace vive.\nUne option économique pour un VUS ou une électrique à grosses jantes."
+ },
+ "Mazzini|SNOW LEOPARD LX": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Version VUS et camionnette du Snow Leopard. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/snowleopard-lx",
+   "https://tyres.rezulteo.co.uk/mazzini/snow-leopard-lx"
+  ],
+  "t": "Pneu d’hiver non cloutable pour VUS et camionnette, homologué montagne-flocon (3PMSF).\nSemelle directionnelle avec lamelles en V qui accrochent dans la neige.\nBonne évacuation de la gadoue pour limiter l’aquaplanage.\nMoins efficace qu’un pneu cloutable sur la glace vive.\nUn bon choix économique pour un VUS ou un pick-up en usage quotidien."
+ },
+ "Mazzini|VARENNA S01": {
+  "fait": 1,
+  "lien": "https://mazzinitires.ca/fr/tires/",
+  "plus": "Classé par Mazzini dans sa gamme VUS et camionnettes. Pas de garantie d’usure kilométrique.",
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mazzinitires.ca/fr/tires/",
+   "https://pmctire.com/brands/tire/mazzini/varenna-s01"
+  ],
+  "t": "Pneu de haute performance pour la belle saison, pour auto sport et VUS urbain.\nGomme et rainures profondes qui donnent une bonne tenue sur route mouillée.\nStructure renforcée pour la stabilité à haute vitesse et en virage.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUne option économique pour de grandes jantes (19 pouces)."
  },
  "Michelin|AGILIS CROSS CLIMATE": {
   "fait": 1,
@@ -6580,5 +6922,367 @@
    "https://www.tirerack.com/tires/yokohama-avid-s34m"
   ],
   "t": "Pneu 4 saisons de performance de Yokohama (gamme Avid S34) offert en monte d’origine sur certains véhicules compacts et sous-compacts. / Quatre rainures circonférentielles pour résister à l’aquaplanage. / Larges crampons extérieurs pour la tenue en virage et dessin à nervures pour une direction précise. / Deux ceintures d’acier. / Non homologué pour l’hiver."
+ },
+ "Zeta|ALVENTI": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/summer-tyres/92.html",
+  "plus": "Trois nervures pleines au centre gardent la direction stable à haute vitesse. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "420",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/zeta/alventi",
+   "https://www.lacroixtuning.com/zeta-alventi-205-55r16-91w-zt2055516an",
+   "https://www.sd-international.com/products/zeta/pcr/summer-tyres/92.html"
+  ],
+  "t": "Pneu de performance pour la belle saison, pour auto au style sportif.\nSemelle asymétrique : bonne tenue en virage et bonne évacuation de l’eau sous la pluie.\nIndice d’usure 420, cotes A en traction et A en température.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn bon choix à petit prix pour qui roule surtout en ville et sur l’autoroute."
+ },
+ "Zeta|ANTARCTICA 5": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/winter-tyres/78.html",
+  "plus": "Épaulements robustes pour la stabilité en courbe. Peu d’essais indépendants publiés. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/zeta/antarctica-5",
+   "https://www.sd-international.com/products/zeta/pcr/winter-tyres/78.html",
+   "https://www.tyrereviews.com/Tyre/Zeta/Antarctica-5.htm"
+  ],
+  "t": "Pneu d’hiver non cloutable pour auto, homologué montagne-flocon (3PMSF).\nSemelle directionnelle en V avec de larges rainures pour chasser l’eau et la gadoue.\nPensé pour la ville et l’autoroute l’hiver, avec un roulement assez silencieux.\nMoins mordant qu’un pneu cloutable sur la glace vive.\nUn bon choix économique pour un usage quotidien."
+ },
+ "Zeta|ANTARCTICA 6": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/winter-tyres/77.html",
+  "plus": "Lamelles réparties sur toute la semelle pour limiter les glissades de côté. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/zeta/antarctica-6",
+   "https://www.sd-international.com/products/zeta/pcr/winter-tyres/77.html",
+   "https://www.tyrereviews.com/Tyre/Zeta/Antarctica-6.htm"
+  ],
+  "t": "Pneu d’hiver non cloutable pour VUS, homologué montagne-flocon (3PMSF).\nGros blocs directionnels et épaulements rigides qui tirent bien dans la neige.\nBonne résistance à l’aquaplanage dans la gadoue.\nMoins efficace qu’un pneu cloutable sur la glace vive.\nUn bon choix économique pour un VUS en ville et sur l’autoroute l’hiver."
+ },
+ "Zeta|ANTARCTICA ICE": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/winter-tyres/80.html",
+  "plus": "Gomme d’hiver qui reste souple au froid. Cloutable dans la plupart des grandeurs. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://mmkriepas.lv/en/tyres/zeta/antarctica-ice/",
+   "https://pmctire.com/brands/tire/zeta/antarctica-ice",
+   "https://www.4tires.ca/tires/zeta-antarctica-ice-winter",
+   "https://www.sd-international.com/products/zeta/pcr/winter-tyres/80.html"
+  ],
+  "t": "Pneu d’hiver cloutable pour petites et moyennes autos.\nSemelle directionnelle à blocs en V et lamelles serrées, qui mord bien dans la neige.\nCloutez-le si vous roulez souvent sur des routes glacées ou en campagne.\nPneu d’entrée de gamme : peu d’essais indépendants publiés à son sujet.\nUn bon choix à petit prix pour un hiver québécois typique."
+ },
+ "Zeta|ANTARCTICA SPORT": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/winter-tyres/79.html",
+  "plus": "Cloutable : la meilleure option Zeta pour la glace. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://partsavatar.ca/zeta-antarctica-sport-winter-tire",
+   "https://pmctire.com/brands/tire/zeta/antarctica-sport",
+   "https://www.sd-international.com/products/zeta/pcr/winter-tyres/79.html"
+  ],
+  "t": "Pneu d’hiver cloutable pour VUS, camionnettes et autos.\nSemelle directionnelle en V, avec emplacements prévus pour les clous et plein de lamelles.\nGomme qui reste souple par grand froid.\nPneu d’entrée de gamme : peu d’essais indépendants publiés à son sujet.\nUn bon choix à petit prix pour les routes glacées et les rangs de campagne."
+ },
+ "Zeta|ART EV": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/ev/1304.html",
+  "plus": "Structure renforcée pour supporter le poids des batteries. Pas de garantie d’usure kilométrique.",
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/zeta/artoria-ev",
+   "https://www.4tires.ca/tires/zeta-artoria-ev-summer",
+   "https://www.sd-international.com/products/zeta/pcr/ev/1304.html"
+  ],
+  "t": "Pneu Artoria EV de Zeta, conçu pour les véhicules électriques (19 et 20 pouces).\nBlocs centraux rigides qui encaissent le couple instantané d’un moteur électrique.\nFaible résistance au roulement pour préserver l’autonomie, et semelle pensée pour réduire le bruit.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn bon choix à petit prix pour une auto électrique."
+ },
+ "Zeta|IMPERO": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/summer-tyres/91.html",
+  "plus": "Gomme à la silice pensée pour durer. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "tw": "500",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/zeta/impero",
+   "https://www.lacroixtuning.com/zeta-impero-235-60r17-102h-zt2356017mp",
+   "https://www.sd-international.com/products/zeta/pcr/summer-tyres/91.html"
+  ],
+  "t": "Pneu de route pour VUS, multisegments et camionnettes, fait pour rouler l’été et en saison douce.\nLamelles nombreuses pour la pluie et un épaulement à pas variable qui réduit le bruit.\nIndice d’usure 500, cotes A en traction et A en température.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn bon choix à petit prix pour un VUS qui fait surtout de la route."
+ },
+ "Zeta|ZIVARO A/T": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/summer-tyres/87.html",
+  "plus": "Flancs épais qui résistent mieux aux coupures sur les roches. Pas de garantie d’usure kilométrique.",
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://partsavatar.ca/zeta-zivaro-a-t-all-season-tire",
+   "https://pmctire.com/brands/tire/zeta/zivaro-a-t",
+   "https://www.sd-international.com/products/zeta/pcr/summer-tyres/87.html"
+  ],
+  "t": "Pneu tout-terrain (A/T) pour camionnette et VUS.\nSemelle qui descend sur le flanc et carcasse renforcée pour les chemins de gravier et la boue.\nLook robuste et bonne tenue hors route légère.\nHomologation hiver (3PMSF) non confirmée : vérifiez le symbole sur le flanc avant l’hiver.\nUn bon choix à petit prix pour le chalet, la chasse ou les chemins forestiers."
+ },
+ "Zeta|ZTR50": {
+  "fait": 1,
+  "lien": "https://www.sd-international.com/products/zeta/pcr/summer-tyres/90.html",
+  "plus": "Gomme à faible résistance au roulement, utile pour économiser un peu d’essence. Pas de garantie d’usure kilométrique.",
+  "sp": {
+   "tw": "500",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://directautoimport.com/policies.php",
+   "https://pmctire.com/brands/tire/zeta/ztr50",
+   "https://www.lacroixtuning.com/zeta-ztr50-185-65r14-86h-zt1856514h",
+   "https://www.sd-international.com/products/zeta/pcr/summer-tyres/90.html"
+  ],
+  "t": "Pneu de tourisme économique pour petites autos (14 et 15 pouces).\nProfil rigide pour la stabilité, séquence de blocs étudiée pour réduire le bruit.\nIndice d’usure 500, cotes A en traction et A en température.\nPas homologué pour l’hiver : au Québec, il faut le remiser du 1er décembre au 15 mars.\nUn bon choix pour une petite auto de ville avec un budget serré."
+ },
+ "Zmax|DRMLND R/T": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-rt-tire-dreamland-rt.html",
+  "plus": "Allure costaude et polyvalence route/terrain à prix d’entrée de gamme.",
+  "sp": {
+   "tw": "560 (grandeurs P ; aucune cote sur les LT)",
+   "utqg_adh": "A",
+   "utqg_temp": "B"
+  },
+  "src": [
+   "https://www.zodotire.cn/zodo-pcr/a-t.html",
+   "https://www.zodotiregroup.com/zmax-rt-tire-dreamland-rt.html",
+   "https://www.zodotiregroup.com/zodo-pcr/zmax-rt.html"
+  ],
+  "t": "Pneu tout-terrain robuste (R/T, Dreamland) pour camionnettes et gros VUS, de 14 à 22 pouces, dont plusieurs grandeurs LT.\nÉpaulements ouverts et décalés pour mordre dans la boue, le gravier et la neige, et protéger le flanc des roches.\nGros blocs d’épaule et petits blocs au centre pour rester plus confortable sur l’asphalte qu’un pneu de boue.\nComme tout pneu à gros crampons, plus bruyant sur l’autoroute qu’un pneu de route ; aucune homologation hiver publiée.\nPour le chalet, les chemins de terre et le look camion."
+ },
+ "Zmax|GALLOPRO H/T": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-ht-tire-gallopro-ht.html",
+  "plus": "Indice d’usure 420 : bonne durée pour un VUS qui roule surtout sur l’asphalte.",
+  "sp": {
+   "tw": "420",
+   "utqg_adh": "A",
+   "utqg_temp": "A (B sur certaines grandeurs)"
+  },
+  "src": [
+   "https://www.lacroixtuning.com/zmax?page=6",
+   "https://www.zodotire.cn/zodo-pcr/a-t.html",
+   "https://www.zodotiregroup.com/zmax-ht-tire-gallopro-ht.html"
+  ],
+  "t": "Pneu de route (H/T) économique pour VUS, multisegments et camionnettes (16 à 20 pouces).\nQuatre larges rainures longitudinales pour l’eau et nervure centrale lamellée pour la pluie et la neige légère.\nÉpaulement fermé pour réduire le bruit et l’usure inégale.\nPas homologué montagne-flocon : il faut des pneus d’hiver du 1er décembre au 15 mars.\nPour la route et l’autoroute, pas pour le hors-route."
+ },
+ "Zmax|ICEPIONEER": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-winter-tire-icepioneer-868.html",
+  "plus": "Bonne stabilité sur chaussée mouillée ou slush grâce à sa semelle asymétrique, à prix d’entrée de gamme.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://www.4tires.ca/tires/zmax-ice-pioneer-868-winter",
+   "https://www.lacroixtuning.com/zmax?page=3",
+   "https://www.zodotiregroup.com/zmax-winter-tire-icepioneer-868.html"
+  ],
+  "t": "Pneu d’hiver économique (Icepioneer 868) pour autos et VUS, de 12 à 20 pouces.\nHomologué montagne-flocon (3PMSF) et non cloutable.\nSemelle asymétrique : blocs serrés à l’extérieur pour la tenue de route, larges rainures à l’intérieur pour évacuer l’eau et la gadoue.\nPas d’essais indépendants connus : pour la glace vive fréquente, un pneu cloutable reste préférable.\nChoix pour budget serré, surtout sur routes déneigées."
+ },
+ "Zmax|ICEPIONEER 868": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-winter-tire-icepioneer-868.html",
+  "plus": "Bonne stabilité sur chaussée mouillée ou slush grâce à sa semelle asymétrique, à prix d’entrée de gamme.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://www.4tires.ca/tires/zmax-ice-pioneer-868-winter",
+   "https://www.lacroixtuning.com/zmax?page=3",
+   "https://www.zodotiregroup.com/zmax-winter-tire-icepioneer-868.html"
+  ],
+  "t": "Pneu d’hiver économique (Icepioneer 868) pour autos et VUS, de 12 à 20 pouces.\nHomologué montagne-flocon (3PMSF) et non cloutable.\nSemelle asymétrique : blocs serrés à l’extérieur pour la tenue de route, larges rainures à l’intérieur pour évacuer l’eau et la gadoue.\nPas d’essais indépendants connus : pour la glace vive fréquente, un pneu cloutable reste préférable.\nChoix pour budget serré, surtout sur routes déneigées."
+ },
+ "Zmax|ICEPOW": {
+  "fait": 1,
+  "plus": "Un pneu d’hiver d’entrée de gamme pour garder la facture basse sur une petite auto.",
+  "sp": {
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://www.zodotiregroup.com/fronway-winter-tire-icepower-868.html",
+   "https://www.zodotiregroup.com/zmax-winter-tire-icepioneer-868.html",
+   "https://www.zodotiregroup.com/zodo-pcr/zmax-winter.html"
+  ],
+  "t": "Pneu d’hiver économique de la famille 868 du groupe Zodo (inscrit ICEPOW 868 chez le distributeur).\nPour autos compactes et berlines, de 15 à 17 pouces.\nNon cloutable.\nPeu d’information publiée sur ce nom précis et pas d’essais indépendants connus.\nÀ considérer surtout pour un budget serré en conduite urbaine."
+ },
+ "Zmax|LANDGEMA": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-hp-tire-landgema.html",
+  "plus": "Indice d’usure 400 et cotes A/A : correct pour le prix sur une petite voiture.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "400",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://whattyre.com/brands/zmax",
+   "https://www.lacroixtuning.com/zmax",
+   "https://www.zodotire.cn/zodo-pcr/hp3.html",
+   "https://www.zodotiregroup.com/zmax-hp-tire-landgema.html"
+  ],
+  "t": "Pneu de tourisme économique pour petites autos et sous-compactes (12 à 17 pouces).\nSemelle asymétrique avec larges rainures longitudinales qui chassent l’eau sous la pluie.\nConçu pour un roulement plus silencieux et une usure régulière.\nPas un pneu d’hiver : à remplacer par des pneus d’hiver du 1er décembre au 15 mars.\nBon choix pour la ville et les trajets quotidiens à petit budget."
+ },
+ "Zmax|LY688": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-hp-tire-ly688.html",
+  "plus": "Indice d’usure 380 : un compromis honnête entre prix et durée pour l’usage quotidien.",
+  "sp": {
+   "tw": "380",
+   "utqg_adh": "A",
+   "utqg_temp": "A ou B selon la grandeur"
+  },
+  "src": [
+   "https://www.zodotiregroup.com/zmax-hp-tire-ly688.html",
+   "https://www.zodotiregroup.com/zodo-pcr/zmax-hp.html"
+  ],
+  "t": "Pneu de tourisme économique pour autos et petits VUS (12 à 17 pouces).\nRainures transversales profilées et quatre larges rainures longitudinales pour l’eau et la stabilité sur le mouillé.\nGros blocs d’épaulement pour la tenue en virage ; conçu pour rouler en douceur et sans bruit.\nPas un pneu d’hiver : à utiliser seulement en saison chaude.\nPour les trajets de tous les jours à petit budget."
+ },
+ "Zmax|TERRA XPL": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-at-tire-terra-xplorer-c2-at.html",
+  "plus": "Un A/T d’entrée de gamme pour donner une allure robuste à la camionnette sans gros budget.",
+  "sp": {
+   "tw": "400 à 460 (grandeurs P ; aucune cote sur les LT)",
+   "utqg_adh": "A",
+   "utqg_temp": "A ou B selon la grandeur"
+  },
+  "src": [
+   "https://www.zodotire.cn/zodo-pcr/a-t.html",
+   "https://www.zodotiregroup.com/zmax-at-tire-terra-xplorer-c2-at.html",
+   "https://www.zodotiregroup.com/zodo-pcr/zmax-at.html"
+  ],
+  "t": "Pneu tout-terrain (A/T, Terra Xplorer C2) pour camionnettes et VUS, de 13 à 20 pouces, dont plusieurs grandeurs LT.\nBlocs robustes et semelle ouverte qui rejette les cailloux.\nLamelles 3D en zigzag pour l’adhérence sur chaussée mouillée ; gomme conçue pour résister à l’usure.\nAucune homologation hiver publiée pour ce modèle : prévoir des pneus d’hiver.\nPour qui partage son temps entre l’asphalte et les chemins de gravier."
+ },
+ "Zmax|WINTERHAWKE I": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-winter-tire-winterhawke-1.html",
+  "plus": "Le pneu d’hiver Zmax le plus courant, offert de 13 à 20 pouces, à petit prix.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://eprel.ec.europa.eu/informationsheet/Fiche_590803_EN.pdf",
+   "https://www.4tires.ca/tires/zmax-winterhawke-i-winter",
+   "https://www.lacroixtuning.com/zmax",
+   "https://www.zodotiregroup.com/zmax-winter-tire-winterhawke-1.html",
+   "https://www.zodotiregroup.com/zodo-pcr/zmax-winter.html"
+  ],
+  "t": "Pneu d’hiver économique pour autos compactes, berlines et petits VUS.\nHomologué montagne-flocon (3PMSF) et non cloutable.\nSemelle directionnelle avec beaucoup de lamelles et de rainures profondes pour mordre la neige et chasser la gadoue.\nGomme qui reste souple au grand froid.\nPas d’essais indépendants connus : un choix pour budget serré, surtout en ville."
+ },
+ "Zmax|WINTERHAWKE II": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-winter-tire-winterhawke-2.html",
+  "plus": "Rare pneu d’hiver abordable dans les grandes dimensions à profil bas.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://tyres.rezulteo.co.uk/zmax/winterhawke-ii",
+   "https://www.4tires.ca/tires/zmax-winterhawke-ii-winter",
+   "https://www.blackcircles.ca/en/tire/zmax/winterhawke-ii",
+   "https://www.zodotiregroup.com/zmax-winter-tire-winterhawke-2.html"
+  ],
+  "t": "Pneu d’hiver économique pour les grosses roues (18 à 22 pouces) : berlines sport, VUS et camionnettes.\nHomologué montagne-flocon (3PMSF) et non cloutable.\nSemelle directionnelle à gros blocs et épaulements biseautés pour la motricité en virage.\nGomme à la silice pensée pour rester souple au grand froid.\nPas d’essais indépendants connus : bon dépanneur pour budget serré."
+ },
+ "Zmax|WINTERNOVA STUD I": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-studded-tire-winternova-stud-1.html",
+  "plus": "Une des façons les moins chères d’avoir des pneus cloutés sur une petite auto.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://wholesale.tedstirediscounter.ca/en/tires/zmax-winternova-stud-i-black-sidewall/20565r16-wzx2056516x",
+   "https://www.lacroixtuning.com/zmax",
+   "https://www.zodotiregroup.com/zmax-studded-tire-winternova-stud-1.html",
+   "https://www.zodotiregroup.com/zodo-pcr/zmax-studded.html"
+  ],
+  "t": "Pneu d’hiver cloutable économique pour petites autos et berlines (13 à 16 pouces).\nHomologué montagne-flocon (3PMSF).\nSemelle directionnelle avec nervure centrale continue pour la stabilité en ligne droite.\nBlocs renforcés autour des trous de clous pour mieux retenir les crampons.\nPour qui roule souvent sur la glace ou en campagne avec un budget serré ; les clous sont en option."
+ },
+ "Zmax|WINTERNOVA STUD II": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-studded-tire-winternova-stud-2.html",
+  "plus": "Cloutable même en 20 à 22 pouces, à prix d’entrée de gamme.",
+  "sp": {
+   "dessin": "Directionnel",
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://www.4tires.ca/tires/zmax-winternova-stud-ii-winter",
+   "https://www.blackcircles.ca/en/tire/zmax/winternova-stud-ii",
+   "https://www.lacroixtuning.com/zmax?page=3",
+   "https://www.zodotiregroup.com/zmax-studded-tire-winternova-stud-2.html"
+  ],
+  "t": "Pneu d’hiver cloutable économique pour autos et VUS à grosses roues (17 à 22 pouces).\nHomologué montagne-flocon (3PMSF).\nSemelle directionnelle en V avec rainures élargies et épaulements dentelés pour dégager la neige.\nTrous de clous renforcés ; disposition des pas étudiée pour réduire le bruit.\nPour la glace fréquente avec un budget serré ; les clous sont en option."
+ },
+ "Zmax|WINTERNOVA STUD III": {
+  "fait": 1,
+  "lien": "https://www.zodotiregroup.com/zmax-studded-tire-winternova-stud-3.html",
+  "plus": "Option cloutable à petit prix pour gros VUS et camionnettes, y compris en LT.",
+  "sp": {
+   "tw": "Sans objet (pneu d’hiver)"
+  },
+  "src": [
+   "https://www.4tires.ca/tires/zmax-winternova-stud-iii-winter",
+   "https://www.lacroixtuning.com/zmax?page=6",
+   "https://www.zodotiregroup.com/zmax-studded-tire-winternova-stud-3.html"
+  ],
+  "t": "Pneu d’hiver cloutable économique pour VUS, camionnettes et fourgonnettes (16 à 20 pouces, dont des grandeurs LT).\nHomologué montagne-flocon (3PMSF).\nTrous de clous répartis sur tout le tour et conçus pour que les crampons restent en place.\nLarges rainures pour dégager la neige et nervure centrale pour la stabilité.\nPour la campagne et les chemins glacés avec un budget serré ; les clous sont en option."
+ },
+ "Zmax|ZEALION": {
+  "fait": 1,
+  "plus": "Permet de chausser de grandes jantes à profil bas sans se ruiner.",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "400 à 420 selon la grandeur",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://tirewheelguide.com/tires/z-max/zealion/",
+   "https://www.blackcircles.ca/en/tire/zmax/zealion",
+   "https://www.lacroixtuning.com/zmax?page=3",
+   "https://www.mytyres.co.uk/rshop/tyre/Zmax/Zealion/215-45-R17-91W/R-490585",
+   "https://www.tyrereviews.com/Tyre/Z-Max/Zealion.htm"
+  ],
+  "t": "Pneu d’été haute performance (UHP) pour berlines et autos sport, en 16 à 22 pouces.\nSemelle asymétrique : nervures robustes à l’extérieur pour les virages, rainures pour évacuer l’eau.\nPas fait pour l’hiver québécois : à remiser dès les premiers froids.\nLes rares essais européens le classent loin derrière les grandes marques, surtout sur chaussée mouillée.\nPour qui veut un look sport et un petit prix, en conduite tranquille."
  }
 }
