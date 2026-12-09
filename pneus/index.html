@@ -153,6 +153,10 @@ table.det td:last-child{text-align:right}
 .cmp{width:100%;border-collapse:collapse;font-size:.92rem}
 .cmp th,.cmp td{padding:8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
 .cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--muted)}
+.cmp td.mieux{color:var(--gold-hi);font-weight:700;background:rgba(201,151,31,.08)}
+.retenir{border:1px solid var(--gold-lo);background:var(--soft);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.retenir ul{margin:8px 0;padding-left:20px;display:grid;gap:4px}
+.retenir p{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
 .cmp img{height:90px;background:#f4f1ea;border-radius:10px;padding:4px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:22px 0 40px}
 .piege{position:absolute;left:-5000px}
@@ -494,14 +498,46 @@ function basculerCmp(id, on) { st.cmp = st.cmp.filter(x => x !== id); if (on) st
 function majCmp() { $("cmpbar").hidden = st.cmp.length < 2; $("cmpTxt").textContent = st.cmp.length + " pneus choisis"; }
 $("cmpVide").onclick = () => { st.cmp = []; majCmp(); afficher(); };
 $("cmpGo").onclick = () => {
-  const ps = st.cmp.map(id => st.cat.pneus[id]).filter(Boolean);
-  const ligne = (lbl, fn) => `<tr><td>${lbl}</td>${ps.map(p => `<td>${fn(p)}</td>`).join("")}</tr>`;
-  ouvrir(`<h2>Comparer</h2><div style="overflow:auto"><table class="cmp"><tr><th></th>${ps.map(p => `<th>${sur(p.img || mod(p).img) ? `<img src="${esc(sur(p.img || mod(p).img))}" alt="">` : ""}<br>${esc(p.m)}<br><b>${esc(p.mo)}</b></th>`).join("")}</tr>
-    ${ligne("Prix / pneu", p => "<b>" + argent(p.prix) + "</b>")}${ligne("4 installés, taxes incl.", p => argent(calcul(p, 4).total))}
-    ${NOTES.map(([k, lbl]) => ligne(lbl, p => note(p, k) != null ? (note(p, k) > 10 ? "10+" : String(note(p, k)).replace(".", ",")) + " / 10" : "—")).join("")}
-    ${ligne("Remise postale", p => p.rp ? p.rp + " $" : "—")}${ligne("Disponibilité", p => DISPO_TXT[p.dispo] || "")}${ligne("Gamme", p => esc(mod(p).g || "—"))}
-    ${ligne("", p => `<button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver</button>`)}</table></div>`);
+  const ps = st.cmp.map(id => st.cat.pneus[id]).filter(Boolean), M = ps.map(mod);
+  const num = v => { const x = parseFloat(String(v || "").replace(/\s/g, "").replace(",", ".")); return isFinite(x) ? x : null; };
+  const kmGar = m => { const t = String(m.garantie || "") + " " + String(m.t || ""); const r = [...t.matchAll(/(\d{2,3})\s?(\d{3})\s*km/gi)].map(x => +(x[1] + x[2])); return r.length ? Math.max(...r) : null; };
+  /* ligne : valeurs ; meilleur = "max" / "min" pour mettre la meilleure en or */
+  const ligne = (lbl, fn, val, meilleur) => {
+    let best = null;
+    if (val && meilleur) { const v = ps.map((p, i) => val(p, M[i])).filter(x => x != null); if (v.length > 1 && new Set(v).size > 1) best = meilleur === "max" ? Math.max(...v) : Math.min(...v); }
+    return `<tr><td>${lbl}</td>${ps.map((p, i) => { const b = best != null && val(p, M[i]) === best; return `<td${b ? ' class="mieux"' : ""}>${fn(p, M[i])}</td>`; }).join("")}</tr>`;
+  };
+  const nt = (p, k) => { const v = note(p, k); return v == null ? null : +v; };
+  const notesL = NOTES_PLUS.filter(([k]) => ps.some(p => note(p, k) != null)).map(([k, lbl]) => ligne(lbl, p => note(p, k) != null ? (note(p, k) > 10 ? "10+" : String(note(p, k)).replace(".", ",")) + " / 10" : "—", p => nt(p, k), "max")).join("");
+  /* À retenir : résumé automatique, à partir des données seulement */
+  const nom = i => `<b>${esc(ps[i].m)} ${esc(ps[i].mo)}</b>`, idx = (f, sens) => { let b = -1, bv = null; ps.forEach((p, i) => { const v = f(p, M[i]); if (v != null && (bv == null || (sens > 0 ? v > bv : v < bv))) { bv = v; b = i; } }); const n = ps.filter((p, i) => f(p, M[i]) === bv).length; return n === 1 ? b : -1; };
+  const pts = [];
+  const iPrix = idx(p => p.prix, -1); if (iPrix >= 0) { const ecart = Math.max(...ps.map(p => calcul(p, 4).total)) - calcul(ps[iPrix], 4).total; pts.push(`${nom(iPrix)} est le moins cher${ecart >= 1 ? ` : ${argent(ecart)} de moins pour 4 pneus installés` : ""}.`); }
+  const iGar = idx((p, m) => kmGar(m), 1); if (iGar >= 0) pts.push(`${nom(iGar)} a la plus longue garantie d’usure (${kmGar(M[iGar]).toLocaleString("fr-CA")} km).`);
+  const iTw = idx((p, m) => num(m.sp.tw), 1); if (iTw >= 0 && iTw !== iGar) pts.push(`${nom(iTw)} a la meilleure cote d’usure UTQG (${esc(M[iTw].sp.tw)}).`);
+  [["glace", "sur la glace"], ["neige", "dans la neige"], ["doux", "pour le silence et le confort"], ["pluie", "sur la pluie"]].forEach(([k, txt]) => { const i = idx(p => nt(p, k), 1); if (i >= 0) pts.push(`${nom(i)} est le mieux noté ${txt} (${String(note(ps[i], k)).replace(".", ",")} / 10).`); });
+  const boss = ps.map((p, i) => choixBoss(p) ? i : -1).filter(i => i >= 0);
+  if (boss.length && boss.length === ps.length) pts.push(ps.length === 2 ? "Les deux sont des choix du boss : vous ne pouvez pas vous tromper." : "Ce sont tous des choix du boss.");
+  else boss.forEach(i => pts.push(`${nom(i)} est le choix du boss.`));
+  if (iTw >= 0 && iTw === iGar) pts[pts.findIndex(x => x.includes("plus longue garantie"))] += ` Il a aussi la meilleure cote d’usure UTQG (${esc(M[iTw].sp.tw)}).`;
+  if (new Set(ps.map(p => p.s)).size > 1) pts.push("Attention : vous comparez un pneu d’hiver avec un pneu 4 saisons / été. Au Québec, les pneus d’hiver sont obligatoires du 1er décembre au 15 mars.");
+  ouvrir(`<h2>Comparer</h2>
+    ${pts.length ? `<div class="retenir"><b>💡 À retenir</b><ul>${pts.map(x => `<li>${x}</li>`).join("")}</ul><p>Encore indécis ? <a href="tel:+18192397671">Appelez-nous au 819 239-7671</a>, on vous conseille selon votre véhicule et votre conduite.</p></div>` : ""}
+    <div style="overflow:auto"><table class="cmp"><tr><th></th>${ps.map(p => `<th>${sur(p.img || mod(p).img) ? `<img src="${esc(sur(p.img || mod(p).img))}" alt="">` : ""}<br>${esc(p.m)}<br><b>${esc(p.mo)}</b>${choixBoss(p) ? '<br><span class="badge boss">👑 Choix du boss</span>' : choixGarage(p) ? '<br><span class="badge choix">★ Notre choix</span>' : ""}</th>`).join("")}</tr>
+    ${ligne("Prix / pneu", p => "<b>" + argent(p.prix) + "</b>", p => p.prix, "min")}${ligne("4 installés, taxes incl.", p => argent(calcul(p, 4).total), p => Math.round(calcul(p, 4).total * 100), "min")}
+    ${ligne("Remise postale", p => p.rp ? p.rp + " $" : "—", p => num(p.rp), "max")}
+    ${ligne("Saison", p => badgeSaison(p))}${ligne("Clous", p => cloute(p) ? "Clouté" : cloutable(p) ? "Cloutable (option)" : "—")}
+    ${ligne("Gamme", (p, m) => esc(gamme(m) || m.g || "—"))}
+    ${ligne("Garantie d’usure", (p, m) => esc(m.garantie || (kmGar(m) ? kmGar(m).toLocaleString("fr-CA") + " km" : "—")), (p, m) => kmGar(m), "max")}
+    ${ligne("Usure UTQG", (p, m) => esc(nd(m.sp.tw) || "—"), (p, m) => num(m.sp.tw), "max")}
+    ${ligne("Dessin de semelle", (p, m) => esc(nd(m.sp.dessin) || "—"))}
+    ${ligne("Charge / vitesse", (p, m) => esc([p.ic, p.cv].filter(Boolean).join(" ") || "—"))}
+    ${notesL}
+    ${ligne("Disponibilité", p => DISPO_TXT[p.dispo] || "")}
+    ${ligne("", p => `<button class="btn2" type="button" onclick="ficheId('${esc(p.id)}')">Détails</button> <button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver</button>`)}</table></div>
+    <p class="note" style="color:var(--muted);font-size:.85rem">En or : le meilleur de la ligne. Notes sur 10 : données du fournisseur.</p>`);
 };
+window.ficheId = id => fiche(st.cat.pneus[id]);
 window.reserverId = id => reserver(st.cat.pneus[id]);
 
 /* ===== Fiche détaillée ===== */
