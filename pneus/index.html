@@ -318,6 +318,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
 
 <script>
 "use strict";
+/* Lien de représentant (?rep=code) : gardé 30 jours, envoyé avec la réservation (David, 2026-12-09) */
+try { const q = new URLSearchParams(location.search).get("rep"); if (q) localStorage.setItem("glg-rep", JSON.stringify({ c: q.slice(0, 30), t: Date.now() })); } catch (e) {}
+function repCode() { try { const r = JSON.parse(localStorage.getItem("glg-rep") || "null"); return r && Date.now() - r.t < 30 * 864e5 ? r.c : ""; } catch (e) { return ""; } }
 const API = "https://script.google.com/macros/s/AKfycbxFp3OZiZPGePBxwsTuoEXEIblfnzKI1sZw_Ff3opRW5dSa8CZoIWzm6a9C2zwHJp4r/exec";
 const TEL = "819 239-7671", TAXES = 0.14975;
 const OUVERTURE = 9 * 60, FERMETURE = 17 * 60, DERNIER_DEBUT = 16 * 60, DERNIER_DEBUT_VENDREDI = 14 * 60, PAS_MIN = 30, CAPACITE = 3, MIDI = [720, 780], DUREE = 30;
@@ -901,7 +904,7 @@ async function envoyer() {
   if (m.tel.replace(/\D/g, "").length !== 10) return dessinerRes("Entrez votre cellulaire (10 chiffres).");
   const b = $("rGo"); b.disabled = true; b.textContent = "Réservation…";
   try {
-    const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_reserver", f: {
+    const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_reserver", f: { rep: repCode(),
       pneu: R.p.id, qte: R.qte, pickup: st.pickup, day: R.jour, t: ram ? null : R.t, mode: R.mode, livraison: ram ? "ramassage" : "pose", nom: m.nom, tel: m.tel, courriel: m.courriel,
       annee: m.a, marque: m.m, modele: m.mo, vehiculeId: R.vehId || 0, notes: ($("rNote").value || "").trim(), site: $("rSite").value } }) }).then(r => r.json());
     if (!j.ok) throw new Error(j.erreur || "Erreur");
@@ -937,7 +940,7 @@ function ouvrirDemande() {
     if (!taille && !veh) return msg("Indiquez la grandeur ou votre véhicule, pour qu'on trouve les bons pneus.");
     const b = $("qGo"); b.disabled = true; b.textContent = "Envoi…";
     try {
-      const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: {
+      const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: { rep: repCode(),
         nom: $("qNom").value, tel: $("qTel").value, courriel: $("qCour").value, taille: taille || "À trouver (voir le véhicule)", saison: st.saison, modele: veh, qte: "4",
         note: $("qNote").value.trim(), site: $("qSite").value } }) }).then(r => r.json());
       if (!j.ok) throw new Error(j.erreur || "Erreur");
@@ -956,7 +959,7 @@ function blocDemande(tTxt) {
    <input class="piege" id="dSite" tabindex="-1" aria-hidden="true"><div id="dMsg"></div><button class="btnor" type="button" id="dGo">Recevoir mon prix</button><p class="aide">Vous préférez parler à quelqu'un ? Appelez-nous au <a href="tel:+18192397671">${TEL}</a>.</p>`;
   setTimeout(() => { const s = JSON.parse(localStorage.getItem("glg-client") || "{}"); if (s.nom) $("dNom").value = s.nom; if (s.tel) $("dTel").value = s.tel; if (s.courriel) $("dCour").value = s.courriel; if (VEH.choix && $("parTaille").hidden) $("dVeh").value = VEH.choix;
     $("dGo").onclick = async () => { const b = $("dGo"); b.disabled = true; b.textContent = "Envoi…";
-      try { const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: {
+      try { const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: { rep: repCode(),
           nom: $("dNom").value, tel: $("dTel").value, courriel: $("dCour").value, taille: tTxt, saison: st.saison, modele: $("dVeh").value, qte: "4", site: $("dSite").value } }) }).then(r => r.json());
         if (!j.ok) throw new Error(j.erreur); d.innerHTML = `<h3>Merci !</h3><p>Votre demande est envoyée. On vous rappelle rapidement au ${esc($("dTel") ? $("dTel").value : "")}.</p>`;
       } catch (e) { $("dMsg").innerHTML = `<div class="msg">${esc(e.message || e)}</div>`; b.disabled = false; b.textContent = "Recevoir mon prix"; } }; }, 0);
