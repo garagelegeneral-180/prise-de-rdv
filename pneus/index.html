@@ -46,6 +46,12 @@ header.top .nom small{display:block;font-family:var(--f-body);font-weight:400;fo
 .champ select:focus,.champ input:focus,.champ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 auto;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.modes button{font-size:1.02rem;padding:12px}
+#vTailles{display:grid;gap:8px}
+#vTailles .t{display:flex;align-items:center;gap:10px;justify-content:space-between;width:100%;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:1.05rem}
+#vTailles .t[aria-pressed=true]{border-color:var(--gold);background:var(--soft)}
+#vTailles .t small{color:var(--muted);font-size:.85rem}
+#vTailles .note{color:var(--muted);font-size:.9rem;margin:0}
 .seg button[aria-pressed=true]{background:var(--soft);border-color:var(--gold);color:var(--gold-hi);font-weight:600}
 .aide{font-size:.9rem;color:var(--muted)}
 .aide summary{cursor:pointer;color:var(--gold-hi)}
@@ -83,7 +89,7 @@ select.tri{background:var(--panel);border:1px solid var(--line);border-radius:99
 .carte .img img{max-width:88%;max-height:92%;object-fit:contain}
 .badges{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .badge{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#1d1a14;color:var(--gold-hi)}
-.badge.rp{background:#1f4d33;color:#d9f5e3}.badge.clou{background:#29435a;color:#dff1ff}
+.badge.rp{background:#1f4d33;color:#d9f5e3}.badge.clou{background:#29435a;color:#dff1ff}.badge.ctb{background:transparent;color:#9fd3ff;border:1px dashed #4b7ea3}
 .carte .corps{padding:14px;display:grid;gap:8px;flex:1}
 .marque{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .modele{font-family:var(--f-display);font-size:1.45rem;line-height:1.05;margin:0;cursor:pointer}
@@ -166,7 +172,19 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
   <p>Prix installé, taxes incluses, sans surprise. Choisissez votre pneu ce soir, de chez vous, et réservez votre pose, ou votre ramassage en magasin, en 2 minutes.</p>
   <ul class="atouts"><li>Seulement des pneus disponibles</li><li>Installation au garage ou ramassage en magasin</li><li>Livraison possible : appelez-nous</li><li>Remises postales des manufacturiers</li><li>Conseils d'un vrai garage</li></ul>
   <form class="chercher" id="fCherche" autocomplete="off">
-    <div class="ligne">
+    <div class="seg modes" id="segMode" role="group" aria-label="Chercher par">
+      <button type="button" data-v="veh" aria-pressed="false">🚗 Par véhicule</button>
+      <button type="button" data-v="taille" aria-pressed="true">📏 Par grandeur</button>
+    </div>
+    <div id="parVeh" hidden>
+      <div class="ligne">
+        <label class="champ"><span>Année</span><select id="vA"><option value="">—</option></select></label>
+        <label class="champ"><span>Marque</span><select id="vM" disabled><option value="">—</option></select></label>
+        <label class="champ"><span>Modèle</span><select id="vMo" disabled><option value="">—</option></select></label>
+      </div>
+      <div id="vTailles"></div>
+    </div>
+    <div class="ligne" id="parTaille">
       <label class="champ"><span>Largeur</span><select id="sL" required><option value="">—</option></select></label>
       <label class="champ"><span>Profil</span><select id="sP" required><option value="">—</option></select></label>
       <label class="champ"><span>Diamètre</span><select id="sD" required><option value="">—</option></select></label>
@@ -294,7 +312,7 @@ function note(p, k) { const n = mod(p).n || {}; return n[k] ?? null; }
 function afficher() {
   const tTxt = st.taille.slice(0, 3) + "/" + st.taille.slice(3, 5) + "R" + st.taille.slice(5);
   let l = liste();
-  $("titreRes").textContent = tTxt + " · " + ({ hiver: "Hiver", "4saisons": "4 saisons / été", tous: "Toutes saisons" }[st.saison]);
+  $("titreRes").textContent = (VEH.choix && $("parTaille").hidden ? VEH.choix + " · " : "") + tTxt + " · " + ({ hiver: "Hiver", "4saisons": "4 saisons / été", tous: "Toutes saisons" }[st.saison]);
   l = filtrer(l);
   const moy = p => { const n = mod(p).n || {}; const v = Object.values(n); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 6; };
   const tri = {
@@ -349,7 +367,7 @@ const GROUPES = [
   ["marque", "Marques", p => [p.m]],
   ["gamme", "Gamme", p => [gamme(mod(p))], ["Premium", "Haut de gamme", "Intermédiaire", "Économique"]],
   ["usage", "Type de véhicule", p => usages(p)],
-  ["hiver", "Hiver", p => [p.clou && "Clouté", p.ctb && "Cloutable", (p.s === "hiver") && "Homologué hiver (flocon ❄)"]],
+  ["hiver", "Hiver", p => [cloute(p) && "Clouté (clous installés)", cloutable(p) && "Cloutable (clous en option)", (p.s === "hiver") && "Homologué hiver (flocon ❄)"]],
   ["constr", "Construction", p => [construction(p), /oui/i.test((mod(p).sp || {}).plat || "") && "Roulement à plat (run-flat)"]],
   ["vit", "Indice de vitesse", p => [p.cv && VIT[p.cv] ? p.cv + " (" + VIT[p.cv] + " km/h)" : null], Object.keys(VIT).map(k => k + " (" + VIT[k] + " km/h)")],
   ["dessin", "Dessin de semelle", p => [nd((mod(p).sp || {}).dessin)]],
@@ -429,13 +447,17 @@ const PMSF = '<svg viewBox="0 0 40 32" width="30" height="24" aria-hidden="true"
 function saison(p) {
   const s = String(mod(p).s || "").toLowerCase();
   if (p.s === "hiver" && /4 saisons/.test(s)) return { cls: "hiver", ico: PMSF, txt: "4 saisons homologué hiver" };
-  if (p.s === "hiver") return { cls: "hiver", ico: PMSF, txt: "Pneu d'hiver" };
+  if (p.s === "hiver") return { cls: "hiver", ico: PMSF, txt: cloute(p) ? "Pneu d'hiver clouté" : cloutable(p) ? "Pneu d'hiver cloutable" : "Pneu d'hiver" };
   return { cls: "ete", ico: "☀", txt: /été/.test(s) ? "Été" : "4 saisons / été" };
 }
 const badgeSaison = p => { const x = saison(p); return `<span class="saison ${x.cls}" title="${x.cls === "hiver" ? "Homologué pour l'hiver (symbole de la montagne et du flocon)" : "Pneu 4 saisons / été : pas homologué pour l'hiver"}">${x.ico}<span>${esc(x.txt)}</span></span>`; };
+/* Clouté = vendu avec les clous (modèles « À CLOUS » de Stox). Cloutable = peut recevoir des clous en option. */
+const tagsDe = p => ((st.cat.modeles[p.mk] || {}).tags || []);
+const cloute = p => /\bA CLOUS\b|CLOUT[ÉE]S?\b|\bSTUDDED\b/i.test((p.mo || "") + " " + (p.d || "")) || tagsDe(p).some(t => /^clout[ée]$/i.test(t));
+const cloutable = p => !cloute(p) && (p.clou || p.ctb || tagsDe(p).some(t => /^cloutable$/i.test(t)));
 function carte(p) {
   const m = mod(p), c = calcul(p, 4), d = document.createElement("article"); d.className = "carte";
-  const badges = [(gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, p.clou && '<span class="badge clou">Clouté</span>', p.ctb && '<span class="badge clou">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
+  const badges = [(gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
   d.innerHTML = `<div class="img" data-act="voir">${img(m, p, 'loading="lazy" alt="' + esc(p.m + " " + p.mo) + '"')}<div class="badges">${badges}</div></div>
    <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>${badgeSaison(p)}
    <div class="specs">${esc(p.d)}</div>${barres(p)}
@@ -470,7 +492,7 @@ function fiche(p) {
   // les données propres à une grandeur (charge, largeur, diamètre, poids, jantes) ne valent que pour la grandeur de la fiche Stox
   const sp = Object.assign({}, spM); if (!meme) ["charge", "vitesse", "section", "diametre", "poids", "jante", "jantes", "tours", "pression"].forEach(k => { sp[k] = ""; });
   const det = [["Grandeur", p.d], ["Saison", m.s], ["Catégorie", m.c], ["Gamme", m.g], ["Indice de charge", nd(sp.charge) || p.ic], ["Cote de vitesse", nd(sp.vitesse) || p.cv],
-    ["Profondeur de semelle neuve", nd(sp.semelle)], ["Roulement à plat (run-flat)", nd(sp.plat)], ["Cloutable", p.ctb ? "Oui" : (p.clou ? "Déjà clouté" : "Non")],
+    ["Profondeur de semelle neuve", nd(sp.semelle)], ["Roulement à plat (run-flat)", nd(sp.plat)], ["Clous", cloute(p) ? "Clouté : vendu avec les clous installés" : cloutable(p) ? "Cloutable : peut recevoir des clous en option (demandez-nous le prix)" : "Non cloutable"],
     ["Dessin de semelle", nd(sp.dessin)], ["Flanc", nd(sp.lettrage)], ["Usure UTQG (treadwear)", nd(sp.tw)], ["UTQG adhérence / température", [nd(sp.utqg_adh), nd(sp.utqg_temp)].filter(Boolean).join(" / ")],
     ["Pression maximale", nd(sp.pression)], ["Largeur de section", nd(sp.section)], ["Jante recommandée", nd(sp.jante)], ["Jantes acceptées", nd(sp.jantes)],
     ["Diamètre hors tout", nd(sp.diametre)], ["Poids du pneu", nd(sp.poids)], ["Homologation constructeur", nd(sp.homologation)], ["Garantie du manufacturier", m.garantie]].filter(x => x[1]);
@@ -602,7 +624,7 @@ function blocDemande(tTxt) {
    <div class="deux"><label class="champ"><span>Nom</span><input id="dNom" autocomplete="name"></label><label class="champ"><span>Cellulaire</span><input id="dTel" inputmode="tel" autocomplete="tel"></label></div>
    <div class="deux"><label class="champ"><span>Courriel (optionnel)</span><input id="dCour" type="email"></label><label class="champ"><span>Véhicule (optionnel)</span><input id="dVeh" placeholder="Ex. 2019 Honda CR-V"></label></div>
    <input class="piege" id="dSite" tabindex="-1" aria-hidden="true"><div id="dMsg"></div><button class="btnor" type="button" id="dGo">Recevoir mon prix</button>`;
-  setTimeout(() => { const s = JSON.parse(localStorage.getItem("glg-client") || "{}"); if (s.nom) $("dNom").value = s.nom; if (s.tel) $("dTel").value = s.tel; if (s.courriel) $("dCour").value = s.courriel;
+  setTimeout(() => { const s = JSON.parse(localStorage.getItem("glg-client") || "{}"); if (s.nom) $("dNom").value = s.nom; if (s.tel) $("dTel").value = s.tel; if (s.courriel) $("dCour").value = s.courriel; if (VEH.choix && $("parTaille").hidden) $("dVeh").value = VEH.choix;
     $("dGo").onclick = async () => { const b = $("dGo"); b.disabled = true; b.textContent = "Envoi…";
       try { const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_demande", f: {
           nom: $("dNom").value, tel: $("dTel").value, courriel: $("dCour").value, taille: tTxt, saison: st.saison, modele: $("dVeh").value, qte: "4", site: $("dSite").value } }) }).then(r => r.json());
@@ -611,13 +633,64 @@ function blocDemande(tTxt) {
   return d;
 }
 
+/* ===== Recherche par véhicule (données du guide de grandeurs de Stox) ===== */
+const VEH = { idx: null, marques: {}, choix: null };
+const slugV = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const opts = (el, l, vide = "—") => { el.innerHTML = `<option value="">${vide}</option>` + l.map(x => `<option>${esc(x)}</option>`).join(""); };
+async function vIndex() {
+  if (VEH.idx) return VEH.idx;
+  VEH.idx = await fetch("veh/index.json").then(r => r.json());
+  const ans = [...new Set(Object.values(VEH.idx).flat())].sort((a, b) => b - a);
+  opts($("vA"), ans.map(String)); return VEH.idx;
+}
+async function vMarque(m) {
+  if (!VEH.marques[m]) VEH.marques[m] = await fetch("veh/" + slugV(m) + ".json").then(r => r.json());
+  return VEH.marques[m];
+}
+const tailleDe = lbl => { const x = String(lbl).match(/(\d{3})\/(\d{2})Z?R(\d{2})/i); return x ? x[1] + x[2] + x[3] : null; };
+function pickupDe(mo) {
+  if (/\b(2500|3500|250|350|HD)\b/i.test(mo) && /silverado|sierra|ram|f-?\d50|super duty|2500|3500/i.test(mo)) return "34";
+  if (/silverado 1500|sierra 1500|ram 1500|f-?150|tundra|titan/i.test(mo)) return "12";
+  return "";
+}
+function choisirPickup(v) { st.pickup = v; [...$("segVeh").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v)); }
+async function vTailles() {
+  const a = $("vA").value, m = $("vM").value, mo = $("vMo").value, box = $("vTailles");
+  box.innerHTML = ""; if (!a || !m || !mo) return;
+  const d = (await vMarque(m))[a] || {}, l = d[mo] || [];
+  VEH.choix = a + " " + m + " " + mo; choisirPickup(pickupDe(mo));
+  const vus = new Set(), lignes = [];
+  for (const lbl of l) { const t = tailleDe(lbl); if (!t || vus.has(t)) continue; vus.add(t);
+    const n = (st.cat.tailles[t] || []).map(id => st.cat.pneus[id]).filter(Boolean).length; lignes.push({ t, lbl, n }); }
+  if (!lignes.length) { box.innerHTML = `<p class="note">On n’a pas la grandeur de ce véhicule. <a href="tel:+18192397671">Appelez-nous</a>, on vous la trouve.</p>`; return; }
+  box.innerHTML = `<p class="note">${lignes.length > 1 ? "Ce modèle existe en plusieurs grandeurs. Vérifiez celle écrite sur le flanc de vos pneus ou dans le cadre de la porte :" : "Grandeur d’origine de votre véhicule :"}</p>` +
+    lignes.map(x => `<button type="button" class="t" data-t="${x.t}" aria-pressed="false"><span><b>${esc(x.lbl)}</b></span><small>${x.n ? x.n + " pneus en ligne" : "sur demande"}</small></button>`).join("");
+  box.onclick = e => { const b = e.target.closest(".t"); if (!b) return; [...box.querySelectorAll(".t")].forEach(x => x.setAttribute("aria-pressed", x === b));
+    const t = b.dataset.t; $("sL").value = t.slice(0, 3); $("sP").value = t.slice(3, 5); $("sD").value = t.slice(5);
+    if ($("sL").value !== t.slice(0, 3) || $("sD").value !== t.slice(5)) { st.taille = t; $("resultats").hidden = false; afficher(); $("resultats").scrollIntoView({ behavior: "smooth" }); return; }
+    lancer(); };
+  if (lignes.length === 1) box.querySelector(".t").click();
+}
+$("segMode").onclick = async e => { const b = e.target.closest("button"); if (!b) return; [...$("segMode").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+  const veh = b.dataset.v === "veh"; $("parVeh").hidden = !veh; $("parTaille").hidden = veh; $("fCherche").querySelector('button[type=submit]').hidden = veh;
+  ["sL", "sP", "sD"].forEach(i => $(i).required = !veh); localStorage.setItem("glg-mode", b.dataset.v);
+  if (veh) { try { await vIndex(); } catch (x) { $("vTailles").innerHTML = '<p class="note">La liste des véhicules ne répond pas. Cherchez par grandeur.</p>'; } } };
+$("vA").onchange = async () => { const a = +$("vA").value; const idx = await vIndex();
+  opts($("vM"), Object.keys(idx).filter(m => idx[m].includes(a)).sort()); $("vM").disabled = !a; opts($("vMo"), []); $("vMo").disabled = true; $("vTailles").innerHTML = ""; };
+$("vM").onchange = async () => { const a = $("vA").value, m = $("vM").value; $("vTailles").innerHTML = "";
+  if (!m) { opts($("vMo"), []); $("vMo").disabled = true; return; }
+  const d = (await vMarque(m))[a] || {}; opts($("vMo"), Object.keys(d).sort((x, y) => x.localeCompare(y, "fr", { numeric: true }))); $("vMo").disabled = false; };
+$("vMo").onchange = vTailles;
+
 /* ===== Démarrage ===== */
 function seg(id, cle) { $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; st[cle] = b.dataset.v; [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b)); if (st.taille) { lancer(); } }; }
 seg("segSaison", "saison"); seg("segVeh", "pickup");
 if (matchMedia("(max-width:860px)").matches) $("avance").open = false;
 $("tri").onchange = () => { st.tri = $("tri").value; afficher(); };
 $("fCherche").onsubmit = e => { e.preventDefault(); lancer(); };
+$("segMode").hidden = true; vIndex().then(() => { $("segMode").hidden = false; if (localStorage.getItem("glg-mode") === "veh" && !/^#\d{7}/.test(location.hash)) $("segMode").children[0].click(); }).catch(() => {});
 chargerCatalogue().then(() => {
+  if (false && localStorage.getItem("glg-mode") === "veh" && !/^#\d{7}/.test(location.hash)) $("segMode").children[0].click();
   const h = location.hash.slice(1).split("-");
   if (/^\d{7}$/.test(h[0])) {
     $("sL").value = h[0].slice(0, 3); $("sP").value = h[0].slice(3, 5); $("sD").value = h[0].slice(5);
