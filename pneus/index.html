@@ -115,6 +115,7 @@ select.tri{background:var(--panel);border:1px solid var(--line);border-radius:99
 .actions .btnor{flex:1}
 .comparer{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);cursor:pointer}
 .bas-stock{background:#3a1414;border:1px solid #e05a4a;color:#ffd9d3;border-radius:8px;padding:5px 9px;font-size:.84rem;font-weight:700;margin:4px 0}.bas-stock small{display:block;font-weight:500;color:#ffb3a8}
+.hasard{background:#13202e;border:1px solid #4a86c5;color:#dbe9f7;border-radius:8px;padding:7px 10px;font-size:.88rem;margin:4px 0}.hasard b{color:#9cc8f2}.hasard.court{font-size:.8rem;font-weight:700;padding:4px 9px}
 .charge{font-size:.85rem;font-weight:600;margin:2px 0}.charge.ok{color:var(--ok)}.charge.bas{color:#e07a5f}
 .ve-encart{background:linear-gradient(100deg,#0f2a24,#14302b);border:1px solid #2fa37f;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;margin:14px 0;color:#e6f4ee}.ve-encart b{color:#7fe0bd}.ve-encart span{color:#b9d8cc;font-size:.92rem}.ve-encart .btn2{margin-left:auto;flex:0 0 auto}.badge.ve{background:#1f6b55;color:#eafff6}.ve-guide h3{margin:16px 0 4px;font-size:1.02rem}.ve-guide p{margin:0 0 6px}.ve-guide .src{font-size:.8rem;color:var(--muted)}
 .introuv{background:var(--panel);border:1px dashed var(--gold-lo);border-radius:14px;padding:14px 16px;display:grid;gap:6px;margin:14px 0}.introuv span{color:var(--muted)}.introuv-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.introuv-b a,.introuv-b button{text-decoration:none}
@@ -421,7 +422,7 @@ function lettrage(p) {
 const nd = v => v && !/^N\/D$/i.test(v) ? v : "";
 const GROUPES = [
   ["dispo", "Disponibilité", p => [{ p: "En stock", j1: "Livré en 1 jour", j2: "Livré en 1 à 2 jours", j3: "Livré en 1 à 3 jours" }[p.dispo]], ["En stock", "Livré en 1 jour", "Livré en 1 à 2 jours", "Livré en 1 à 3 jours"]],
-  ["offre", "Offres", p => [p.rp && "Remise postale", p.liq && "Liquidation", p.nouv && "Nouveauté", (mod(p).tags || []).includes("OEM") && "Équipement d'origine (OEM)", estVE(p) && "⚡ Conçu pour véhicule électrique", antiBruit(p) && "Mousse anti-bruit"]],
+  ["offre", "Offres", p => [p.rp && "Remise postale", p.liq && "Liquidation", p.nouv && "Nouveauté", (mod(p).tags || []).includes("OEM") && "Équipement d'origine (OEM)", estVE(p) && "⚡ Conçu pour véhicule électrique", antiBruit(p) && "Mousse anti-bruit", hasard(p) && "🛡️ Garantie hasard de route (manufacturier)"]],
   ["charge", "Indice de charge", p => [chargeOK(p) === true && "Charge OK pour mon véhicule", chargeOK(p) === false && "Charge trop basse"]],
   ["marque", "Marques", p => [p.m]],
   ["gamme", "Gamme", p => [gamme(mod(p))], ["Premium", "Haut de gamme", "Intermédiaire", "Économique"]],
@@ -518,6 +519,20 @@ const vehExigeIndice = () => !!(VEH.choix && $("parTaille").hidden && (VE_AUTOS.
 const sansIndice = p => !parseInt(p.ic || "", 10);
 /* Inventaire bas (David, 2026-12-09) : moins de 10 chez le fournisseur */
 const basHtml = (p, long) => p.bas ? `<div class="bas-stock">⚠ Low stock - inventaire bas - commandez rapidement!${long ? "<small>Il en reste moins de 10 chez notre fournisseur : réservez vite pour garder ce prix et ce pneu.</small>" : ""}</div>` : "";
+/* Garantie hasard de route du MANUFACTURIER (David, 2026-12-09) : seulement les marques et modèles confirmés
+   par un document officiel canadien du manufacturier ; si ce n'est pas certain, on n'en parle pas.
+   Vérifié le 2026-12-09. Exclus : pneus à clous, OE, « take-off ». */
+const HASARD = [
+  { m: "Nokian", re: /^(ONE|ONE HT|OUTPOST APT|OUTPOST N-AT|REMEDY WRG5|SURPASS AS01)$/, duree: "12 mois, ou tant qu'il reste plus de 60 % de semelle", quoi: "pneu remplacé gratuitement s'il ne peut pas être réparé", src: "https://fr.nokiantyres.ca/nos-engagements-clients/garantie-de-protection-contre-les-nids-de-poule-nokian-tyres/" },
+  { m: "Hankook", re: /^(VENTUS S1 AS( H125)?|VENTUS S1 NOBLE 2 H452|KINERGY (GT|GT H436|PT|PT H737|XP H446)|DYNAPRO (AT2 XTREME( RF12)?|HPX RA43|HP2|AT-M|HT RH12)|WINTER ICEPT EVO3 X)$/, duree: "1 an, ou les premiers 2/32 po d'usure", quoi: "pneu remplacé gratuitement", src: "https://www.hankooktire.com/content/dam/hankooktire/ca/help_support/Hankook_Tire_PCLT_2025_ENG.pdf" },
+  { m: "Continental", re: /./, duree: "12 mois, ou les premiers 2/32 po d'usure", quoi: "pneu remplacé gratuitement par un pneu comparable", src: "https://www.continental-tires.com/content/dam/conti-tires-cms/continental/market-content/ca/total-confidence-plan/ContinentalTire_PlandeConfianceTotale_2022_FR.pdf" },
+  { m: "General", re: /./, duree: "12 mois, ou les premiers 2/32 po d'usure", quoi: "pneu remplacé gratuitement par un pneu comparable", src: "https://www.generaltire.ca/car/warranty/" },
+  { m: "Sailun", re: /./, duree: "2 ans, ou les premiers 3/32 po d'usure", quoi: "pneu remplacé gratuitement (rotation aux 10 000 km exigée)", src: "https://sailuntire.ca/wp-content/uploads/2025/11/Sailun-PLT-Warranty-CA.pdf" },
+];
+function hasard(p) { if (cloute(p) || /TAKE-OFF|\bOE\b|\bEO\b|RF10|VANCO|GRABBER HD/i.test(p.mo)) return null; return HASARD.find(h => h.m === p.m && h.re.test(p.mo)) || null; }
+const hasardHtml = (p, long) => { const h = hasard(p); if (!h) return "";
+  return long ? `<div class="hasard"><b>🛡️ Garantie hasard de route du manufacturier ${esc(p.m)}</b> : ${esc(h.duree)} ; ${esc(h.quoi)} (nid-de-poule, clou, débris). Incluse gratuitement avec l'achat. Selon les conditions de ${esc(p.m)} : gardez votre facture. <a href="${esc(h.src)}" target="_blank" rel="noopener">Détails</a></div>`
+    : `<div class="hasard court">🛡️ Garantie hasard de route ${esc(p.m)} incluse</div>`; };
 /* Indice de charge (David, 2026-12-09) : égal ou plus élevé que celui d'origine du véhicule choisi, badge VÉ ou pas. */
 const chargeVeh = () => (VEH.ic && VEH.icT === st.taille && VEH.choix && $("parTaille").hidden) ? VEH.ic : 0;
 function chargeOK(p) { const o = chargeVeh(); if (!o) return null; const i = parseInt(p.ic || "", 10); return i ? i >= o : null; }
@@ -551,7 +566,7 @@ function carte(p) {
   const badges = [choixBoss(p) && '<span class="badge boss">👑 Choix du boss</span>', choixGarage(p) && `<span class="badge choix">★ ${esc(choixGarage(p))}</span>`, (gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, estVE(p) && '<span class="badge ve">⚡ Conçu pour VÉ</span>', cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $${remiseDe(p) ? " · jusqu’au " + esc(new Date(remiseDe(p).au + "T12:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" })) : ""}</span>`].filter(Boolean).join("");
   d.innerHTML = `<div class="img" data-act="voir">${img(m, p, 'loading="lazy" alt="' + esc(p.m + " " + p.mo) + '"')}<div class="badges">${badges}</div></div>
    <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>${badgeSaison(p)}
-   <div class="specs">${esc(p.d)}</div>${basHtml(p)}${chargeHtml(p)}${barres(p)}
+   <div class="specs">${esc(p.d)}</div>${basHtml(p)}${hasardHtml(p)}${chargeHtml(p)}${barres(p)}
    <div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    <div class="prix"><span class="unit">${argent(p.prix)}</span><small>/ pneu</small></div>
    <div class="total4">4 pneus installés : <b>${argent(c.total)}</b> <small>taxes incluses</small><br><small>ou ramassage en magasin : ${argent(calcul(p, 4, true).total)}</small></div>
@@ -622,7 +637,7 @@ function fiche(p) {
   const points = String(m.t || "").split("\n").map(x => x.trim()).filter(Boolean);
   ouvrir(`<div class="marque">${esc(p.m)}</div><h2>${esc(p.mo)}</h2>
    <div class="fiche"><div class="img">${img(m, p, 'alt=""')}</div>
-   <div style="display:grid;gap:12px">${basHtml(p, true)}${badgeSaison(p)}${choixBoss(p) ? `<div class="boss-mot"><b>👑 Le choix du boss</b> — « ${esc(choixBoss(p))} »</div>` : ""}${choixGarage(p) ? `<span class="badge choix" style="justify-self:start;font-size:.85rem;padding:5px 10px">★ ${esc(choixGarage(p))}</span>` : ""}${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
+   <div style="display:grid;gap:12px">${basHtml(p, true)}${hasardHtml(p, true)}${badgeSaison(p)}${choixBoss(p) ? `<div class="boss-mot"><b>👑 Le choix du boss</b> — « ${esc(choixBoss(p))} »</div>` : ""}${choixGarage(p) ? `<span class="badge choix" style="justify-self:start;font-size:.85rem;padding:5px 10px">★ ${esc(choixGarage(p))}</span>` : ""}${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    ${p.rp ? `<div class="badge rp" style="justify-self:start">Remise postale du manufacturier : ${p.rp} $</div>${boiteRemise(p)}` : ""}
    <div class="calc"><table>${lignesCalc(c, 4)}</table></div>
    <button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver ma pose</button></div></div>
@@ -672,7 +687,7 @@ function reserver(p) {
 async function dessinerRes(msg) {
   const p = R.p, ram = R.liv === "ramassage", c = calcul(p, R.qte, ram), m = R.memo || {};
   const min = ajouterOuvrables(aujourdhui(), DELAIS[p.dispo] || 4);
-  ouvrir(`<div class="marque">${esc(p.m)} · ${esc(p.d)}</div><h2>Réserver : ${esc(p.mo)}</h2>${basHtml(p, true)}
+  ouvrir(`<div class="marque">${esc(p.m)} · ${esc(p.d)}</div><h2>Réserver : ${esc(p.mo)}</h2>${basHtml(p, true)}${hasardHtml(p)}
    <div class="seg" id="rLiv"><button type="button" data-v="pose" aria-pressed="${!ram}">🔧 Installation au garage</button><button type="button" data-v="ramassage" aria-pressed="${ram}">🏬 Je ramasse mes pneus</button></div>
    <div class="aide">🚚 Vous préférez une livraison ? Appelez-nous au <a href="tel:+18192397671">${TEL}</a>.</div>
    <div class="seg" id="rQte">${[4, 2, 1].map(q => `<button type="button" data-q="${q}" aria-pressed="${R.qte === q}">${q} pneu${q > 1 ? "s" : ""}</button>`).join("")}</div>
