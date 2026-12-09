@@ -89,6 +89,9 @@ select.tri{background:var(--panel);border:1px solid var(--line);border-radius:99
 .carte .img img{max-width:88%;max-height:92%;object-fit:contain}
 .badges{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .badge{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#1d1a14;color:var(--gold-hi)}
+.badge.boss{background:linear-gradient(135deg,#f5d77a,#c9971f);color:#1a1408;box-shadow:0 0 0 1px #f5d77a}
+.boss-mot{border:1px solid var(--gold);background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.95rem}
+.boss-mot b{color:var(--gold-hi)}
 .badge.choix{background:var(--gold);color:#1a1408}
 .badge.rp{background:#1f4d33;color:#d9f5e3}.badge.clou{background:#29435a;color:#dff1ff}.badge.ctb{background:transparent;color:#9fd3ff;border:1px dashed #4b7ea3}
 .carte .corps{padding:14px;display:grid;gap:8px;flex:1}
@@ -320,7 +323,7 @@ function afficher() {
     prix: (a, b) => a.prix - b.prix, prixd: (a, b) => b.prix - a.prix,
     glace: (a, b) => (note(b, "glace") ?? -1) - (note(a, "glace") ?? -1), neige: (a, b) => (note(b, "neige") ?? -1) - (note(a, "neige") ?? -1),
     dur: (a, b) => (note(b, "dur") ?? -1) - (note(a, "dur") ?? -1), doux: (a, b) => (note(b, "doux") ?? -1) - (note(a, "doux") ?? -1),
-    reco: (a, b) => (!!choixGarage(b)) - (!!choixGarage(a)) || a.prix - b.prix
+    reco: (a, b) => (2 * !!choixBoss(b) + !!choixGarage(b)) - (2 * !!choixBoss(a) + !!choixGarage(a)) || a.prix - b.prix
   }[st.tri];
   l.sort(tri);
   $("compte").textContent = l.length ? l.length + " pneu" + (l.length > 1 ? "s" : "") + " disponible" + (l.length > 1 ? "s" : "") : "";
@@ -332,7 +335,14 @@ function afficher() {
 /* ===== Filtres approfondis ===== */
 const VIT = { Q: 160, R: 170, S: 180, T: 190, H: 210, V: 240, W: 270, Y: 300, Z: 300 };
 /* Choix du garage (David, 2026-12-09) : Sailun en intermédiaire, Nokian en haut de gamme d’hiver, Yokohama en haut de gamme été / 4 saisons */
+/* Choix du boss (David, 2026-12-09) : Nokian Nordman North 9 l’hiver, Yokohama Avid Ascend l’été / 4 saisons */
+function choixBoss(p) {
+  if (/^Nokian\|NORDMAN NORTH 9\b/i.test(p.mk)) return "Le pneu d’hiver que je suggère le plus : excellent pour nos hivers québécois.";
+  if (/^Yokohama\|AVID ASCEND\b/i.test(p.mk)) return "Mon choix pour l’été et les 4 saisons : confortable, silencieux et durable.";
+  return "";
+}
 function choixGarage(p) {
+  if (choixBoss(p)) return "";
   const m = String(p.m || p.mk.split("|")[0]).toLowerCase();
   if (m === "sailun") return "Notre choix · meilleur rapport qualité-prix";
   if (m === "nokian" && p.s === "hiver") return "Notre choix · haut de gamme hiver";
@@ -466,7 +476,7 @@ const cloute = p => /\bA CLOUS\b|CLOUT[ÉE]S?\b|\bSTUDDED\b/i.test((p.mo || "") 
 const cloutable = p => !cloute(p) && (p.clou || p.ctb || tagsDe(p).some(t => /^cloutable$/i.test(t)));
 function carte(p) {
   const m = mod(p), c = calcul(p, 4), d = document.createElement("article"); d.className = "carte";
-  const badges = [choixGarage(p) && `<span class="badge choix">★ ${esc(choixGarage(p))}</span>`, (gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
+  const badges = [choixBoss(p) && '<span class="badge boss">👑 Choix du boss</span>', choixGarage(p) && `<span class="badge choix">★ ${esc(choixGarage(p))}</span>`, (gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
   d.innerHTML = `<div class="img" data-act="voir">${img(m, p, 'loading="lazy" alt="' + esc(p.m + " " + p.mo) + '"')}<div class="badges">${badges}</div></div>
    <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>${badgeSaison(p)}
    <div class="specs">${esc(p.d)}</div>${barres(p)}
@@ -508,7 +518,7 @@ function fiche(p) {
   const points = String(m.t || "").split("\n").map(x => x.trim()).filter(Boolean);
   ouvrir(`<div class="marque">${esc(p.m)}</div><h2>${esc(p.mo)}</h2>
    <div class="fiche"><div class="img">${img(m, p, 'alt=""')}</div>
-   <div style="display:grid;gap:12px">${badgeSaison(p)}${choixGarage(p) ? `<span class="badge choix" style="justify-self:start;font-size:.85rem;padding:5px 10px">★ ${esc(choixGarage(p))}</span>` : ""}${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
+   <div style="display:grid;gap:12px">${badgeSaison(p)}${choixBoss(p) ? `<div class="boss-mot"><b>👑 Le choix du boss</b> — « ${esc(choixBoss(p))} »</div>` : ""}${choixGarage(p) ? `<span class="badge choix" style="justify-self:start;font-size:.85rem;padding:5px 10px">★ ${esc(choixGarage(p))}</span>` : ""}${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    ${p.rp ? `<div class="badge rp" style="justify-self:start">Remise postale du manufacturier : ${p.rp} $</div>` : ""}
    <div class="calc"><table>${lignesCalc(c, 4)}</table></div>
    <button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver ma pose</button></div></div>
