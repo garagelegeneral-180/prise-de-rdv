@@ -177,13 +177,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
   <a href="../" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit"><img src="logo-boutique.png" alt="Boutique de pneus du Garage Le Général"><span class="nom">Boutique Le Général<small>Pneus posés au 180, rue Galt Ouest, Sherbrooke</small></span></a>
   <span class="sp"></span>
   <a class="tel" href="tel:+18192397671">📞 819 239-7671</a>
-  <a class="btn2" href="../">Autres travaux</a>
+  <a class="btn2" href="roues.html">Mags et roues</a><a class="btn2" href="../">Autres travaux</a>
 </div></header>
 
 <section class="hero"><div class="wrap">
   <h1>Vos pneus, <em>au juste prix</em>,<br>posés chez nous.</h1>
   <p>Prix installé, taxes incluses, sans surprise. Choisissez votre pneu ce soir, de chez vous, et réservez votre pose, ou votre ramassage en magasin, en 2 minutes.</p>
-  <ul class="atouts"><li>Seulement des pneus disponibles</li><li>Installation au garage ou ramassage en magasin</li><li>Livraison possible : appelez-nous</li><li>Remises postales des manufacturiers</li><li>Conseils d'un vrai garage</li></ul>
+  <ul class="atouts"><li>Seulement des pneus disponibles</li><li>Pose complète : nettoyage des roues, valves neuves et balancement inclus</li><li>Ramassage en magasin possible</li><li>Livraison possible : appelez-nous</li><li>Remises postales des manufacturiers</li><li>Conseils d'un vrai garage</li></ul>
   <form class="chercher" id="fCherche" autocomplete="off">
     <div class="seg modes" id="segMode" role="group" aria-label="Chercher par">
       <button type="button" data-v="veh" aria-pressed="false">🚗 Par véhicule</button>
@@ -246,7 +246,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
 <footer><div class="wrap">
   Garage Le Général · 180, rue Galt Ouest, Sherbrooke · <a href="tel:+18192397671">819 239-7671</a><br>
   Installation au garage ou ramassage en magasin. Livraison : sur demande, appelez-nous.<br>
-  Prix en dollars canadiens, par pneu, avant taxes, sauf le « total installé » qui inclut la pose, l'équilibrage, le droit spécifique sur les pneus neufs (4,50 $/pneu) et les taxes (TPS et TVQ). Prix et disponibilité sujets à changement ; le prix est confirmé à la réservation. Remises postales : offertes par les manufacturiers selon leurs conditions.
+  Prix en dollars canadiens, par pneu, avant taxes, sauf le « total installé » qui inclut la pose (nettoyage des roues, remplacement des valves standard et balancement), le droit spécifique sur les pneus neufs (4,50 $/pneu) et les taxes (TPS et TVQ). Prix et disponibilité sujets à changement ; le prix est confirmé à la réservation. Remises postales : offertes par les manufacturiers selon leurs conditions.
 </div></footer>
 
 <script>
@@ -633,7 +633,7 @@ function fiche(p) {
    <table class="det">${det.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>`);
 }
 function lignesCalc(c, q, ram) {
-  return `<tr><td>${q} pneu${q > 1 ? "s" : ""}</td><td>${argent(c.pneus)}</td></tr>${ram ? "" : `<tr><td>Pose et équilibrage</td><td>${argent(c.pose)}</td></tr>`}
+  return `<tr><td>${q} pneu${q > 1 ? "s" : ""}</td><td>${argent(c.pneus)}</td></tr>${ram ? "" : `<tr><td>Pose (nettoyage des roues, valves neuves, balancement)</td><td>${argent(c.pose)}</td></tr>`}
    <tr><td>Droit spécifique pneus neufs</td><td>${argent(c.droit)}</td></tr><tr><td>TPS + TVQ</td><td>${argent(c.tx)}</td></tr>
    <tr class="tot"><td>${ram ? "Total, ramassage en magasin" : "Total installé"}</td><td>${argent(c.total)}</td></tr>`;
 }
