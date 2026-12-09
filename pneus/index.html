@@ -93,7 +93,8 @@ select.tri{background:var(--panel);border:1px solid var(--line);border-radius:99
 .boss-mot{border:1px solid var(--gold);background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.95rem}
 .boss-mot b{color:var(--gold-hi)}
 .badge.choix{background:var(--gold);color:#1a1408}
-.badge.rp{background:#1f4d33;color:#d9f5e3}.badge.clou{background:#29435a;color:#dff1ff}.badge.ctb{background:transparent;color:#9fd3ff;border:1px dashed #4b7ea3}
+.badge.rp{background:#1f4d33;color:#d9f5e3}
+.remise-boite{background:#13301f;border:1px solid #2f7a4d;border-radius:12px;padding:12px;display:grid;gap:6px;color:#d9f5e3;text-align:left}.remise-boite.attention{background:#3a2a10;border-color:#b5832a;color:#ffe7b8}.remise-liens{display:flex;gap:8px;flex-wrap:wrap}.badge.clou{background:#29435a;color:#dff1ff}.badge.ctb{background:transparent;color:#9fd3ff;border:1px dashed #4b7ea3}
 .carte .corps{padding:14px;display:grid;gap:8px;flex:1}
 .marque{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .modele{font-family:var(--f-display);font-size:1.45rem;line-height:1.05;margin:0;cursor:pointer}
@@ -259,10 +260,13 @@ const st = { cat: null, saison: "hiver", pickup: "", taille: "", tri: "prix", fa
 
 /* ===== Catalogue ===== */
 async function chargerCatalogue() {
-  const [r, f] = await Promise.all([fetch(API + "?api=pneus_catalogue"), fetch("fiches.json").catch(() => null)]);
+  const [r, f, rm] = await Promise.all([fetch(API + "?api=pneus_catalogue"), fetch("fiches.json").catch(() => null), fetch("remises.json", { cache: "no-cache" }).catch(() => null)]);
   st.cat = await r.json();
   try { st.fiches = f && f.ok ? await f.json() : {}; } catch (e) { st.fiches = {}; }
+  try { st.remises = rm && rm.ok ? (await rm.json()).remises || {} : {}; } catch (e) { st.remises = {}; }
   if (!st.cat.pneus) throw new Error("catalogue");
+  /* Remise postale : affichée seulement si la promotion du fabricant est en vigueur aujourd'hui (dates vérifiées dans remises.json). */
+  Object.values(st.cat.pneus).forEach(p => { if (p.rp && !remiseDe(p)) p.rp = 0; });
   const L = new Set(), P = new Set(), D = new Set();
   Object.keys(st.cat.tailles).forEach(t => { L.add(t.slice(0, 3)); P.add(t.slice(3, 5)); D.add(t.slice(5)); });
   [[$("sL"), [...L].sort()], [$("sP"), [...P].sort()], [$("sD"), [...D].sort()]].forEach(([s, v]) => {
@@ -274,6 +278,26 @@ async function chargerCatalogue() {
     [...tous].sort((a, b) => a - b).forEach(x => { const o = document.createElement("option"); o.value = x; o.textContent = s === $("sD") ? "R" + x : x; if (v.includes(x)) o.style.fontWeight = "700"; s.append(o); });
   });
   if (st.cat.maj) $("maj").textContent = "Prix et disponibilités mis à jour le " + new Date(st.cat.maj).toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" }) + ".";
+}
+
+/* ===== Remises postales ===== */
+const cleMarque = m => String(m || "").toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");
+function remiseDe(p, jour) {
+  const r = (st.remises || {})[cleMarque(p.m)]; if (!r) return null;
+  const j = jour || aujourdhui();
+  return j >= r.du && j <= r.au ? r : null;
+}
+const dateFr = iso => new Date(iso + "T12:00").toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er ");
+function boiteRemise(p, jour) {
+  if (!p.rp) return "";
+  const r = remiseDe(p); if (!r) return "";
+  if (jour && !remiseDe(p, jour)) return `<div class="remise-boite attention"><b>⚠️ Remise postale ${esc(p.m)}</b><br>La promotion se termine le ${esc(dateFr(r.au))}. Pour y avoir droit, l'achat${r.pose ? " et l'installation" : ""} doivent être faits au plus tard ce jour-là. Choisissez une date avant le ${esc(dateFr(r.au))} ou appelez-nous au ${TEL}.</div>`;
+  const lien = sur(r.en_ligne), pdf = sur(r.pdf);
+  return `<div class="remise-boite"><b>🎁 Remise postale ${esc(p.m)} : ${esc(r.montant || p.rp + " $")}</b>
+    <div>Achat${r.pose ? " et installation" : ""} du ${esc(dateFr(r.du))} au ${esc(dateFr(r.au))}. Réclamation au plus tard le <b>${esc(dateFr(r.limite))}</b>.</div>
+    ${r.note ? `<div class="aide">${esc(r.note)}</div>` : ""}
+    <div class="aide">Gardez votre facture finale du garage : elle est exigée pour la réclamation.</div>
+    <div class="remise-liens">${lien ? `<a class="btn2" target="_blank" rel="noopener" href="${esc(lien)}">Réclamer en ligne</a>` : ""}${pdf ? `<a class="btn2" target="_blank" rel="noopener" href="${esc(pdf)}">Formulaire (PDF)</a>` : ""}</div></div>`;
 }
 
 /* ===== Prix ===== */
@@ -480,7 +504,7 @@ const cloute = p => /\bA CLOUS\b|CLOUT[ÉE]S?\b|\bSTUDDED\b/i.test((p.mo || "") 
 const cloutable = p => !cloute(p) && (p.clou || p.ctb || tagsDe(p).some(t => /^cloutable$/i.test(t)));
 function carte(p) {
   const m = mod(p), c = calcul(p, 4), d = document.createElement("article"); d.className = "carte";
-  const badges = [choixBoss(p) && '<span class="badge boss">👑 Choix du boss</span>', choixGarage(p) && `<span class="badge choix">★ ${esc(choixGarage(p))}</span>`, (gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $</span>`].filter(Boolean).join("");
+  const badges = [choixBoss(p) && '<span class="badge boss">👑 Choix du boss</span>', choixGarage(p) && `<span class="badge choix">★ ${esc(choixGarage(p))}</span>`, (gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $${remiseDe(p) ? " · jusqu’au " + esc(new Date(remiseDe(p).au + "T12:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" })) : ""}</span>`].filter(Boolean).join("");
   d.innerHTML = `<div class="img" data-act="voir">${img(m, p, 'loading="lazy" alt="' + esc(p.m + " " + p.mo) + '"')}<div class="badges">${badges}</div></div>
    <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>${badgeSaison(p)}
    <div class="specs">${esc(p.d)}</div>${barres(p)}
@@ -555,7 +579,7 @@ function fiche(p) {
   ouvrir(`<div class="marque">${esc(p.m)}</div><h2>${esc(p.mo)}</h2>
    <div class="fiche"><div class="img">${img(m, p, 'alt=""')}</div>
    <div style="display:grid;gap:12px">${badgeSaison(p)}${choixBoss(p) ? `<div class="boss-mot"><b>👑 Le choix du boss</b> — « ${esc(choixBoss(p))} »</div>` : ""}${choixGarage(p) ? `<span class="badge choix" style="justify-self:start;font-size:.85rem;padding:5px 10px">★ ${esc(choixGarage(p))}</span>` : ""}${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
-   ${p.rp ? `<div class="badge rp" style="justify-self:start">Remise postale du manufacturier : ${p.rp} $</div>` : ""}
+   ${p.rp ? `<div class="badge rp" style="justify-self:start">Remise postale du manufacturier : ${p.rp} $</div>${boiteRemise(p)}` : ""}
    <div class="calc"><table>${lignesCalc(c, 4)}</table></div>
    <button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver ma pose</button></div></div>
    ${(m.tags || []).length ? `<div class="badges" style="position:static;flex-direction:row;flex-wrap:wrap">${m.tags.map(t => `<span class="badge">${esc(t)}</span>`).join("")}</div>` : ""}
@@ -611,6 +635,7 @@ async function dessinerRes(msg) {
    <div class="aide">${p.dispo === "p" ? "Ces pneus sont en stock chez notre distributeur" : "Ces pneus arrivent " + (p.dispo === "j1" ? "en 1 jour" : "en 1 à 3 jours")} : ${ram ? "prêts à ramasser" : "première date de pose possible"} le ${esc(jourLong(min))}.</div>
    <div><b>${ram ? "Quand passerez-vous les chercher ?" : "Quand ?"}</b><div class="jours" id="rJours" style="margin-top:8px"><span class="aide">Chargement de l'agenda…</span></div></div>
    <div class="heures" id="rHeures"></div>
+   <div id="rRemise"></div>
    ${ram ? `<div class="aide">Au 180, rue Galt Ouest, Sherbrooke, pendant nos heures d'ouverture. On vous appelle si quelque chose change.</div>` : ""}
    <div class="seg" id="rMode"${ram ? " hidden" : ""}><button type="button" data-v="attente" aria-pressed="${R.mode === "attente"}">J'attends sur place</button><button type="button" data-v="depot" aria-pressed="${R.mode === "depot"}">Je laisse le véhicule</button></div>
    <div class="deux"><label class="champ"><span>Nom</span><input id="rNom" autocomplete="name" value="${esc(m.nom || "")}"></label>
@@ -635,10 +660,11 @@ async function dessinerRes(msg) {
     jours.forEach(j => { const n = ram ? 1 : libres(d, j).length, b = document.createElement("button"); b.type = "button"; b.className = "jour"; b.disabled = !n;
       b.setAttribute("aria-pressed", R.jour === j); const dt = new Date(j + "T12:00");
       b.innerHTML = `<small>${dt.toLocaleDateString("fr-CA", { weekday: "short" })}</small><b>${dt.getDate()}</b> <small>${dt.toLocaleDateString("fr-CA", { month: "short" })}</small>`;
-      b.onclick = () => { R.jour = j; R.t = null; garder(); dessinerHeures(d); [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b)); }; box.append(b); });
-    dessinerHeures(d);
+      b.onclick = () => { R.jour = j; R.t = null; garder(); dessinerHeures(d); avertRemise(); [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b)); }; box.append(b); });
+    dessinerHeures(d); avertRemise();
   } catch (e) { const box = $("rJours"); if (box) box.innerHTML = `<span class="aide">L'agenda ne répond pas. Réessayez ou appelez-nous au ${TEL}.</span>`; }
 }
+function avertRemise() { const b = $("rRemise"); if (!b) return; const w = R.jour ? boiteRemise(R.p, R.jour) : ""; b.innerHTML = w.includes("attention") ? w : ""; }
 function garder() { const g = id => ($(id) || {}).value || ""; R.memo = { nom: g("rNom"), tel: g("rTel"), courriel: g("rCour"), a: g("rA"), m: g("rM"), mo: g("rMo") }; }
 function dessinerHeures(d) {
   const box = $("rHeures"); box.innerHTML = ""; if (!R.jour || R.liv === "ramassage") return;
@@ -661,10 +687,10 @@ async function envoyer() {
     const r = j.data;
     if (r.ramassage) return ouvrir(`<div class="okbox"><div class="rond">✓</div><h2>Vos pneus sont réservés !</h2>
       <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br>À ramasser à partir du <b>${esc(jourLong(R.jour))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
-      <p class="aide">Nous commandons vos pneus${m.courriel ? " et vous envoyons la confirmation par courriel" : ""}. Livraison, changement ou annulation : ${TEL}.</p></div>`);
+      <p class="aide">Nous commandons vos pneus${m.courriel ? " et vous envoyons la confirmation par courriel" : ""}. Livraison, changement ou annulation : ${TEL}.</p>${R.qte === 4 ? boiteRemise(R.p, R.jour) : ""}</div>`);
     ouvrir(`<div class="okbox"><div class="rond">✓</div><h2>C'est réservé !</h2>
       <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br><b>${esc(jourLong(r.day))} à ${esc(hFr(r.t))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
-      <p class="aide">Nous commandons vos pneus. Vous recevrez la confirmation par texto${m.courriel ? " et par courriel" : ""}. Pour changer ou annuler : ${TEL}.</p>
+      <p class="aide">Nous commandons vos pneus. Vous recevrez la confirmation par texto${m.courriel ? " et par courriel" : ""}. Pour changer ou annuler : ${TEL}.</p>${R.qte === 4 ? boiteRemise(R.p, r.day) : ""}
       <a class="btn2" style="justify-self:center" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: "Pose de pneus – Garage Le Général", dates: r.day.replace(/-/g, "") + "T" + hh(r.t).replace(":", "") + "00/" + r.day.replace(/-/g, "") + "T" + hh(r.t + (r.duree || 30)).replace(":", "") + "00", ctz: "America/Toronto", location: "180 rue Galt Ouest, Sherbrooke, QC" })}">Ajouter à mon calendrier</a></div>`);
   } catch (e) {
     const t = String(e.message || e).replace(/^.*PRIS:/, "");
