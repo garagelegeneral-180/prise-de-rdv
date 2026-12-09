@@ -114,6 +114,7 @@ select.tri{background:var(--panel);border:1px solid var(--line);border-radius:99
 .actions{display:flex;gap:8px;padding:0 14px 14px}
 .actions .btnor{flex:1}
 .comparer{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);cursor:pointer}
+.bas-stock{background:#3a1414;border:1px solid #e05a4a;color:#ffd9d3;border-radius:8px;padding:5px 9px;font-size:.84rem;font-weight:700;margin:4px 0}.bas-stock small{display:block;font-weight:500;color:#ffb3a8}
 .charge{font-size:.85rem;font-weight:600;margin:2px 0}.charge.ok{color:var(--ok)}.charge.bas{color:#e07a5f}
 .ve-encart{background:linear-gradient(100deg,#0f2a24,#14302b);border:1px solid #2fa37f;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;margin:14px 0;color:#e6f4ee}.ve-encart b{color:#7fe0bd}.ve-encart span{color:#b9d8cc;font-size:.92rem}.ve-encart .btn2{margin-left:auto;flex:0 0 auto}.badge.ve{background:#1f6b55;color:#eafff6}.ve-guide h3{margin:16px 0 4px;font-size:1.02rem}.ve-guide p{margin:0 0 6px}.ve-guide .src{font-size:.8rem;color:var(--muted)}
 .introuv{background:var(--panel);border:1px dashed var(--gold-lo);border-radius:14px;padding:14px 16px;display:grid;gap:6px;margin:14px 0}.introuv span{color:var(--muted)}.introuv-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.introuv-b a,.introuv-b button{text-decoration:none}
@@ -352,6 +353,7 @@ function afficher() {
   try { majVE(); } catch (e) {}
   const tTxt = st.taille.slice(0, 3) + "/" + st.taille.slice(3, 5) + "R" + st.taille.slice(5);
   let l = liste();
+  st.cachesIc = 0; if (vehExigeIndice()) { const n0 = l.length; l = l.filter(p => !sansIndice(p)); st.cachesIc = n0 - l.length; }
   $("titreRes").textContent = (VEH.choix && $("parTaille").hidden ? VEH.choix + " · " : "") + tTxt + " · " + ({ hiver: "Hiver", "4saisons": "4 saisons / été", tous: "Toutes saisons" }[st.saison]);
   l = filtrer(l);
   const moy = p => { const n = mod(p).n || {}; const v = Object.values(n); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 6; };
@@ -363,6 +365,7 @@ function afficher() {
   }[st.tri];
   l.sort(tri);
   $("compte").textContent = l.length ? l.length + " pneu" + (l.length > 1 ? "s" : "") + " disponible" + (l.length > 1 ? "s" : "") : "";
+  if (st.cachesIc) $("compte").textContent += " · " + st.cachesIc + " retiré" + (st.cachesIc > 1 ? "s" : "") + " (indice de charge non indiqué)";
   const g = $("grille"); g.innerHTML = "";
   if (!l.length) { g.append(blocDemande(tTxt)); return; }
   l.forEach(p => g.append(carte(p)));
@@ -509,6 +512,12 @@ function saison(p) {
 const badgeSaison = p => { const x = saison(p); return `<span class="saison ${x.cls}" title="${x.cls === "hiver" ? "Homologué pour l'hiver (symbole de la montagne et du flocon)" : "Pneu 4 saisons / été : pas homologué pour l'hiver"}">${x.ico}<span>${esc(x.txt)}</span></span>`; };
 /* Clouté = vendu avec les clous (modèles « À CLOUS » de Stox). Cloutable = peut recevoir des clous en option. */
 const tagsDe = p => ((st.cat.modeles[p.mk] || {}).tags || []);
+/* VUS et VÉ : un pneu sans indice de charge connu ne peut pas être choisi (David, 2026-12-09) */
+const VUS_AUTOS = /\b(rav4|cr-?v|hr-?v|rogue|qashqai|kicks|murano|pathfinder|armada|escape|explorer|expedition|edge|bronco|ecosport|flex|equinox|traverse|tahoe|suburban|blazer|trailblazer|trax|terrain|acadia|yukon|envoy|encore|envision|enclave|escalade|xt[456]|highlander|4runner|sequoia|venza|c-?hr|corolla cross|bz4x|pilot|passport|prologue|cx-?\d{1,2}|tucson|santa fe|palisade|kona|venue|ioniq 5|ioniq 9|sorento|sportage|telluride|seltos|ev9|forester|ascent|crosstrek|outback|solterra|tiguan|atlas|taos|id\.?4|q[3-8]|e-?tron|x[1-7]|ix|gl[abces]|ml|eq[bes] suv|rx|nx|ux|gx|lx|mdx|rdx|zdx|qx\d+|durango|journey|grand cherokee|cherokee|compass|renegade|wrangler|wagoneer|nautilus|aviator|navigator|corsair|mk[cxt]|outlander|rvr|eclipse cross|macan|cayenne|xc[469]0|c40|ex[39]0|evoque|velar|discovery|range rover|defender|stelvio|levante|vitara|model [xy]|mach-?e|lyriq|ariya|niro|soul)\b/i;
+const vehExigeIndice = () => !!(VEH.choix && $("parTaille").hidden && (VE_AUTOS.test(VEH.choix) || VUS_AUTOS.test(VEH.choix)));
+const sansIndice = p => !parseInt(p.ic || "", 10);
+/* Inventaire bas (David, 2026-12-09) : moins de 10 chez le fournisseur */
+const basHtml = (p, long) => p.bas ? `<div class="bas-stock">⚠ Low stock - inventaire bas - commandez rapidement!${long ? "<small>Il en reste moins de 10 chez notre fournisseur : réservez vite pour garder ce prix et ce pneu.</small>" : ""}</div>` : "";
 /* Indice de charge (David, 2026-12-09) : égal ou plus élevé que celui d'origine du véhicule choisi, badge VÉ ou pas. */
 const chargeVeh = () => (VEH.ic && VEH.icT === st.taille && VEH.choix && $("parTaille").hidden) ? VEH.ic : 0;
 function chargeOK(p) { const o = chargeVeh(); if (!o) return null; const i = parseInt(p.ic || "", 10); return i ? i >= o : null; }
@@ -542,7 +551,7 @@ function carte(p) {
   const badges = [choixBoss(p) && '<span class="badge boss">👑 Choix du boss</span>', choixGarage(p) && `<span class="badge choix">★ ${esc(choixGarage(p))}</span>`, (gamme(m) || m.g) && `<span class="badge">${esc(gamme(m) || m.g)}</span>`, estVE(p) && '<span class="badge ve">⚡ Conçu pour VÉ</span>', cloute(p) && '<span class="badge clou">Clouté</span>', cloutable(p) && '<span class="badge ctb">Cloutable</span>', p.rp && `<span class="badge rp">Remise postale ${p.rp} $${remiseDe(p) ? " · jusqu’au " + esc(new Date(remiseDe(p).au + "T12:00").toLocaleDateString("fr-CA", { day: "numeric", month: "short" })) : ""}</span>`].filter(Boolean).join("");
   d.innerHTML = `<div class="img" data-act="voir">${img(m, p, 'loading="lazy" alt="' + esc(p.m + " " + p.mo) + '"')}<div class="badges">${badges}</div></div>
    <div class="corps"><div class="marque">${esc(p.m)}</div><h3 class="modele" data-act="voir">${esc(p.mo)}</h3>${badgeSaison(p)}
-   <div class="specs">${esc(p.d)}</div>${chargeHtml(p)}${barres(p)}
+   <div class="specs">${esc(p.d)}</div>${basHtml(p)}${chargeHtml(p)}${barres(p)}
    <div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    <div class="prix"><span class="unit">${argent(p.prix)}</span><small>/ pneu</small></div>
    <div class="total4">4 pneus installés : <b>${argent(c.total)}</b> <small>taxes incluses</small><br><small>ou ramassage en magasin : ${argent(calcul(p, 4, true).total)}</small></div>
@@ -613,7 +622,7 @@ function fiche(p) {
   const points = String(m.t || "").split("\n").map(x => x.trim()).filter(Boolean);
   ouvrir(`<div class="marque">${esc(p.m)}</div><h2>${esc(p.mo)}</h2>
    <div class="fiche"><div class="img">${img(m, p, 'alt=""')}</div>
-   <div style="display:grid;gap:12px">${badgeSaison(p)}${choixBoss(p) ? `<div class="boss-mot"><b>👑 Le choix du boss</b> — « ${esc(choixBoss(p))} »</div>` : ""}${choixGarage(p) ? `<span class="badge choix" style="justify-self:start;font-size:.85rem;padding:5px 10px">★ ${esc(choixGarage(p))}</span>` : ""}${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
+   <div style="display:grid;gap:12px">${basHtml(p, true)}${badgeSaison(p)}${choixBoss(p) ? `<div class="boss-mot"><b>👑 Le choix du boss</b> — « ${esc(choixBoss(p))} »</div>` : ""}${choixGarage(p) ? `<span class="badge choix" style="justify-self:start;font-size:.85rem;padding:5px 10px">★ ${esc(choixGarage(p))}</span>` : ""}${barres(p, true)}<div class="dispo ${p.dispo}">${DISPO_TXT[p.dispo] || ""}</div>
    ${p.rp ? `<div class="badge rp" style="justify-self:start">Remise postale du manufacturier : ${p.rp} $</div>${boiteRemise(p)}` : ""}
    <div class="calc"><table>${lignesCalc(c, 4)}</table></div>
    <button class="btnor" type="button" onclick="reserverId('${esc(p.id)}')">Réserver ma pose</button></div></div>
@@ -655,6 +664,7 @@ function libres(d, day) {
   return res;
 }
 function reserver(p) {
+  if (vehExigeIndice() && sansIndice(p)) { ouvrir(`<h2>Ce pneu n'est pas offert pour votre véhicule</h2><p>Son indice de charge n'est pas indiqué. Pour un VUS ou un véhicule électrique, on vend seulement des pneus dont l'indice de charge est confirmé. Choisissez un autre pneu ou appelez-nous au 819 239-7671.</p>`); return; }
   Object.assign(R, { p, qte: 4, jour: null, t: null, mode: "attente", liv: "pose" });
   try { const s = JSON.parse(localStorage.getItem("glg-client") || "null"); if (s) R.memo = s; } catch (e) {}
   dessinerRes();
@@ -662,7 +672,7 @@ function reserver(p) {
 async function dessinerRes(msg) {
   const p = R.p, ram = R.liv === "ramassage", c = calcul(p, R.qte, ram), m = R.memo || {};
   const min = ajouterOuvrables(aujourdhui(), DELAIS[p.dispo] || 4);
-  ouvrir(`<div class="marque">${esc(p.m)} · ${esc(p.d)}</div><h2>Réserver : ${esc(p.mo)}</h2>
+  ouvrir(`<div class="marque">${esc(p.m)} · ${esc(p.d)}</div><h2>Réserver : ${esc(p.mo)}</h2>${basHtml(p, true)}
    <div class="seg" id="rLiv"><button type="button" data-v="pose" aria-pressed="${!ram}">🔧 Installation au garage</button><button type="button" data-v="ramassage" aria-pressed="${ram}">🏬 Je ramasse mes pneus</button></div>
    <div class="aide">🚚 Vous préférez une livraison ? Appelez-nous au <a href="tel:+18192397671">${TEL}</a>.</div>
    <div class="seg" id="rQte">${[4, 2, 1].map(q => `<button type="button" data-q="${q}" aria-pressed="${R.qte === q}">${q} pneu${q > 1 ? "s" : ""}</button>`).join("")}</div>
