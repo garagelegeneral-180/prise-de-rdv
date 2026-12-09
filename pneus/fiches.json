@@ -1976,6 +1976,7 @@
   ]
  },
  "GT Radial|CLIMATEACTIVE": {
+  "fait": 1,
   "img": "img/gt-radial-climateactive.jpg"
  },
  "GT Radial|ICEPRO 3": {
@@ -3437,7 +3438,9 @@
   ]
  },
  "HiFly|EHF-501": {
-  "img": "img/hifly-ehf-501.jpg"
+  "fait": 1,
+  "img": "img/hifly-ehf-501.jpg",
+  "t": "Pneu 4 saisons économique.\nFabriqué en Asie.\nBon choix pour un petit budget ou un véhicule qui roule peu.\nDonne une conduite correcte au quotidien, sur route sèche ou mouillée."
  },
  "HiFly|HF201": {
   "fait": 1,
@@ -4393,7 +4396,14 @@
   ]
  },
  "Nexen|NFERA SUPREME": {
-  "img": "img/nexen-nfera-supreme.jpg"
+  "fait": 1,
+  "img": "img/nexen-nfera-supreme.jpg",
+  "sp": {
+   "dessin": "Asymétrique"
+  },
+  "src": [
+   "https://www.prioritytire.com/by-brand/nexen-tires/n-fera-supreme"
+  ]
  },
  "Nexen|NPRIZ AH5": {
   "fait": 1,
@@ -4734,6 +4744,7 @@
   ]
  },
  "Nokian|HAKKAPELIITTA 10 SUV": {
+  "fait": 1,
   "img": "img/nokian-hakkapeliitta-10-suv.jpg",
   "sp": {
    "tw": "Sans objet (pneu d’hiver)"
@@ -5572,7 +5583,19 @@
   ]
  },
  "Sailun|INSPIRE": {
-  "img": "img/sailun-inspire.jpg"
+  "fait": 1,
+  "img": "img/sailun-inspire.jpg",
+  "sp": {
+   "dessin": "Asymétrique",
+   "tw": "520",
+   "utqg_adh": "A",
+   "utqg_temp": "A"
+  },
+  "src": [
+   "https://gosailun.com/wp-content/uploads/2024/02/Inspire.pdf",
+   "https://neotires.com/sailun-inspire-tires",
+   "https://quattrotires.com/tires/inspire"
+  ]
  },
  "Sailun|TERRAMAX AT2": {
   "fait": 1,
