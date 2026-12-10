@@ -73,6 +73,7 @@ details.vente summary::-webkit-details-marker{display:none}
 details.vente summary .t{font-weight:600}
 details.vente summary .m{font-family:var(--f-mono);font-weight:500;white-space:nowrap}
 details.vente summary .s{grid-column:1/-1;color:var(--muted);font-size:.9rem}
+details.vente summary .r{grid-column:1/-1;color:var(--ink);font-size:.95rem;line-height:1.35;margin-top:2px}
 details.vente[open] summary{border-bottom:1px solid var(--line)}
 .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 .tag.estime{background:var(--or);color:#1d1a14}.tag.facture{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.tag.en_cours{background:transparent;color:var(--gold);border:1px solid var(--gold)}
@@ -512,7 +513,8 @@ function vente(s, vehs, planifiable) {
     el("summary", {},
       el("span", { class: "t" }, el("span", { class: "tag " + s.type, text: titre }), "n° " + s.no),
       el("span", { class: "m", text: argent(s.total) }),
-      el("span", { class: "s", text: [jour(s.date), vehs[s.vehicule] ? nomVeh(vehs[s.vehicule]) : ""].filter(Boolean).join(" · ") })),
+      el("span", { class: "s", text: [jour(s.date), vehs[s.vehicule] ? nomVeh(vehs[s.vehicule]) : ""].filter(Boolean).join(" · ") }),
+      s.resume ? el("span", { class: "r", text: s.resume }) : null),
     tb);
   if (!planifiable) return d;
   const act = el("div", { class: "estime-act" });
