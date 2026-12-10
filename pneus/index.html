@@ -257,6 +257,16 @@ body{background:linear-gradient(180deg,rgba(10,9,8,.25),rgba(10,9,8,.55)),url(fo
 header.top{background:linear-gradient(180deg,rgba(43,41,38,.97),rgba(22,21,19,.97));border-bottom:2px solid #c99a2e}
 .chercher,.carte,.vitrine,.introuv,.vide{background:rgba(24,22,19,.94)!important;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
 .carte{border-color:#4a4438}
+/* ===== Options et encart roues (David, 2026-12-10) ===== */
+fieldset.options{border:1px solid var(--gold-lo);border-radius:12px;padding:10px 12px;margin:0;display:grid;gap:10px;background:#221d14}
+fieldset.options legend{padding:0 6px;color:var(--gold-hi);font-weight:700}
+fieldset.options label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+fieldset.options input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#d8b660}
+fieldset.options small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+.roues-encart{background:linear-gradient(100deg,#2a2112,#3a2c12);border:1px solid var(--gold-lo);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;margin:14px 0;color:var(--ink);text-decoration:none}
+.roues-encart b{color:var(--gold-hi)}.roues-encart span{color:#d9ccb0;font-size:.92rem}.roues-encart .btn2{margin-left:auto;flex:0 0 auto;color:var(--ink);font-size:1rem}
+.roues-encart:hover{border-color:var(--gold-hi)}
+@media(max-width:640px){.roues-encart{flex-wrap:wrap;gap:8px 10px;padding:12px}.roues-encart > div{flex:1 1 200px;min-width:0}.roues-encart .btn2{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -307,6 +317,7 @@ header.top{background:linear-gradient(180deg,rgba(43,41,38,.97),rgba(22,21,19,.9
       <p>205 = largeur, 55 = profil, 16 = diamètre. Elle est aussi sur l'autocollant dans le cadre de la porte du conducteur. Pas sûr ? <a href="tel:+18192397671">Appelez-nous</a>, on vous la trouve.</p>
     </details>
     <div class="ve-encart"><span style="font-size:1.6rem">⚡</span><div><b>Vous avez un véhicule électrique ?</b><br><span>Choisir un pneu, ce n'est pas pareil : charge, usure, autonomie, bruit. Nos conseils en 1 minute.</span></div><button class="btn2" type="button" data-ve>Nos conseils VÉ</button></div>
+    <a class="roues-encart" href="roues.html"><span style="font-size:1.6rem">🛞</span><div><b>On vend aussi des mags et des roues</b><br><span>Un 2e jeu de roues pour vos pneus d'hiver : changements de saison plus rapides et moins chers. Roues qui fittent votre véhicule, posées chez nous.</span></div><span class="btn2">Voir les roues</span></a>
     <div class="introuv"><b>Vous ne trouvez pas votre grandeur ou le pneu qu'il vous faut ?</b><span>On vous le trouve : envoyez-nous une demande en ligne ou appelez-nous.</span><div class="introuv-b"><button class="btn2" type="button" data-demande>✉️ Envoyer une demande</button><a class="btn2" href="tel:+18192397671">📞 819 239-7671</a></div></div>
   </form>
 </div></section>
@@ -819,9 +830,18 @@ function libres(d, day) {
   }
   return res;
 }
+/* Options suggérées avant de finaliser (David, 2026-12-10) : capteurs TPMS Autel 95 $/roue, entreposage 75 $/saison (4 pneus = 18,75 $/pneu) */
+const TPMS_PRIX = 95, ENT_PNEU = 18.75;
+const optMontant = q => (R.tpms ? TPMS_PRIX * q : 0) + (R.ent ? ENT_PNEU * q : 0);
+function optionsHtml(q) {
+  return `<fieldset class="options" id="rOpts"><legend>Avant de finaliser : voulez-vous ajouter…</legend>
+   <label><input type="checkbox" id="oTpms"${R.tpms ? " checked" : ""}><span><b>Capteurs de pression (TPMS)</b> · ${argent(TPMS_PRIX)} par roue, ${q} roue${q > 1 ? "s" : ""} : ${argent(TPMS_PRIX * q)}<small>Capteurs Autel de qualité, pile longue durée, posés et programmés. Utile si vos roues n'ont pas de capteurs (ex. 2e jeu de roues) : sinon le voyant reste allumé.</small></span></label>
+   <label><input type="checkbox" id="oEnt"${R.ent ? " checked" : ""}><span><b>Entreposage de vos pneus</b> · ${argent(ENT_PNEU * q)} par saison${q === 4 ? " (4 pneus)" : ""}<small>On garde vos pneus de l'autre saison au garage, au sec. Pas de place à faire chez vous.</small></span></label>
+  </fieldset>`;
+}
 function reserver(p) {
   if (vehExigeIndice() && sansIndice(p)) { ouvrir(`<h2>Ce pneu n'est pas offert pour votre véhicule</h2><p>Son indice de charge n'est pas indiqué. Pour un VUS ou un véhicule électrique, on vend seulement des pneus dont l'indice de charge est confirmé. Choisissez un autre pneu ou appelez-nous au 819 239-7671.</p>`); return; }
-  Object.assign(R, { p, qte: 4, jour: null, t: null, mode: "attente", liv: "pose" });
+  Object.assign(R, { p, qte: 4, jour: null, t: null, mode: "attente", liv: "pose", tpms: false, ent: false });
   try { const s = JSON.parse(localStorage.getItem("glg-client") || "null"); if (s) R.memo = s; } catch (e) {}
   dessinerRes();
 }
@@ -847,16 +867,18 @@ async function dessinerRes(msg) {
    <label class="champ"><span>Courriel (pour la confirmation, optionnel)</span><input id="rCour" type="email" autocomplete="email" value="${esc(m.courriel || "")}"></label>
    <div class="deux" id="rVehChamps" style="grid-template-columns:90px 1fr 1fr"${R.vehId ? " hidden" : ""}><label class="champ"><span>Année</span><input id="rA" inputmode="numeric" value="${esc(m.a || "")}"></label>
    <label class="champ"><span>Marque</span><input id="rM" value="${esc(m.m || "")}"></label><label class="champ"><span>Modèle</span><input id="rMo" value="${esc(m.mo || "")}"></label></div>
-   <label class="champ"><span>Note (optionnel)</span><textarea id="rNote" rows="2" placeholder="Ex. pneus sur jantes, capteurs de pression, entreposage…"></textarea></label>
+   <label class="champ"><span>Note (optionnel)</span><textarea id="rNote" rows="2" placeholder="Ex. pneus déjà sur jantes, une question…"></textarea></label>
    <input class="piege" id="rSite" tabindex="-1" autocomplete="off" aria-hidden="true">
    ${msg ? `<div class="msg">${esc(msg)}</div>` : ""}
+   ${ram ? "" : optionsHtml(R.qte)}
    <p class="aide" style="border-left:3px solid var(--gold-lo);padding-left:8px"><b>Annulation :</b> avisez-nous au moins 24 h à l'avance au 819 239-7671. Sinon, des frais de retour de 15 % du prix des pneus s'appliquent, car ils sont commandés pour vous.</p>
-   <button class="btnor" id="rGo" type="button">Confirmer ma réservation · ${argent(c.total)}</button>
+   <button class="btnor" id="rGo" type="button">Confirmer ma réservation · ${argent(c.total + (ram ? 0 : optMontant(R.qte) * (1 + TAXES)))}</button>
    <p class="aide">Rien à payer en ligne : vous payez au garage, ${ram ? "en ramassant vos pneus" : "après la pose"}. Le prix affiché est réservé pour vous.</p>`);
   $("rLiv").onclick = e => { const b = e.target.closest("button"); if (!b) return; garder(); R.liv = b.dataset.v; R.t = null; dessinerRes(); };
   $("rQte").onclick = e => { const b = e.target.closest("button"); if (!b) return; R.qte = +b.dataset.q; garder(); dessinerRes(); };
   $("rMode").onclick = e => { const b = e.target.closest("button"); if (!b) return; R.mode = b.dataset.v; [...$("rMode").children].forEach(x => x.setAttribute("aria-pressed", x === b)); };
   $("rGo").onclick = envoyer;
+  if ($("rOpts")) $("rOpts").onchange = () => { R.tpms = $("oTpms").checked; R.ent = $("oEnt").checked; $("rGo").textContent = "Confirmer ma réservation · " + argent(c.total + optMontant(R.qte) * (1 + TAXES)); };
   $("rIdBtn").onclick = () => identifier(true);
   $("rTel").addEventListener("input", () => { if ($("rTel").value.replace(/\D/g, "").length >= 10) identifier(false); });
   $("rTel").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); identifier(true); } });
@@ -928,6 +950,7 @@ async function envoyer() {
   try {
     const j = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ api: "pneus_reserver", f: { rep: repCode(),
       pneu: R.p.id, qte: R.qte, pickup: st.pickup, day: R.jour, t: ram ? null : R.t, mode: R.mode, livraison: ram ? "ramassage" : "pose", nom: m.nom, tel: m.tel, courriel: m.courriel,
+      tpms: !ram && R.tpms ? R.qte : 0, entreposage: !ram && !!R.ent,
       annee: m.a, marque: m.m, modele: m.mo, vehiculeId: R.vehId || 0, notes: ($("rNote").value || "").trim(), site: $("rSite").value } }) }).then(r => r.json());
     if (!j.ok) throw new Error(j.erreur || "Erreur");
     try { localStorage.setItem("glg-client", JSON.stringify(m)); } catch (e) {}
@@ -936,7 +959,7 @@ async function envoyer() {
       <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br>À ramasser à partir du <b>${esc(jourLong(R.jour))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
       <p class="aide">Nous commandons vos pneus${m.courriel ? " et vous envoyons la confirmation par courriel" : ""}. Livraison ou changement : ${TEL}.</p><p class="aide" style="border-left:3px solid var(--gold-lo);padding-left:8px"><b>Annulation :</b> avisez-nous au moins 24 h à l'avance au ${TEL}. Sinon, des frais de retour de 15 % du prix des pneus s'appliquent, car ils sont commandés pour vous.</p>${R.qte === 4 ? boiteRemise(R.p, R.jour) : ""}</div>`);
     ouvrir(`<div class="okbox"><div class="rond">✓</div><h2>C'est réservé !</h2>
-      <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}<br><b>${esc(jourLong(r.day))} à ${esc(hFr(r.t))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
+      <p>${R.qte} × ${esc(R.p.m)} ${esc(R.p.mo)}${!ram && R.tpms ? "<br>+ " + R.qte + " capteurs TPMS" : ""}${!ram && R.ent ? "<br>+ entreposage (1 saison)" : ""}<br><b>${esc(jourLong(r.day))} à ${esc(hFr(r.t))}</b><br>180, rue Galt Ouest, Sherbrooke</p>
       <p class="aide">Nous commandons vos pneus. Vous recevrez la confirmation par texto${m.courriel ? " et par courriel" : ""}. Pour changer : ${TEL}.</p><p class="aide" style="border-left:3px solid var(--gold-lo);padding-left:8px"><b>Annulation :</b> avisez-nous au moins 24 h à l'avance au ${TEL}. Sinon, des frais de retour de 15 % du prix des pneus s'appliquent, car ils sont commandés pour vous.</p>${R.qte === 4 ? boiteRemise(R.p, r.day) : ""}
       <a class="btn2" style="justify-self:center" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: "Pose de pneus – Garage Le Général", dates: r.day.replace(/-/g, "") + "T" + hh(r.t).replace(":", "") + "00/" + r.day.replace(/-/g, "") + "T" + hh(r.t + (r.duree || 30)).replace(":", "") + "00", ctz: "America/Toronto", location: "180 rue Galt Ouest, Sherbrooke, QC" })}">Ajouter à mon calendrier</a></div>`);
   } catch (e) {

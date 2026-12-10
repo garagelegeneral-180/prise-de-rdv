@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mags et roues d'hiver | Garage Le Général, Sherbrooke</title>
+<title>Mags et roues | Garage Le Général, Sherbrooke</title>
 <meta name="description" content="Mags d'aluminium et roues d'acier qui fittent votre véhicule, disponibles rapidement. Choisissez votre véhicule et réservez au Garage Le Général, Sherbrooke.">
 <meta name="theme-color" content="#110f0c">
 <link rel="icon" href="icone-boutique-180.png">
@@ -82,6 +82,26 @@ header.top{background:linear-gradient(180deg,rgba(43,41,38,.97),rgba(22,21,19,.9
 .carte .img img{mix-blend-mode:multiply;object-fit:contain}
 .types,.form,form{box-shadow:0 8px 24px rgba(0,0,0,.45)}
 @media(max-width:640px){.carte .img{aspect-ratio:1/1!important;min-height:0!important;align-self:start;margin:10px 0 0 10px;border-radius:12px}.carte .img img{max-width:90%;max-height:90%}}
+/* ===== Choix du type et options (David, 2026-12-10) ===== */
+.hero .atouts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px;padding:0;list-style:none;font-size:.92rem}.hero .atouts li::before{content:"✓ ";color:var(--gold)}
+h2.etape{display:flex;align-items:center;gap:10px;font-family:var(--f-display);text-transform:uppercase;font-size:1.45rem;margin:18px 0 10px}
+h2.etape span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or);color:#1d1a14;font-size:1.1rem}
+.choixType{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.choixType button{display:grid;gap:6px;justify-items:center;text-align:center;background:rgba(24,22,19,.94);border:2px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:border-color .15s,transform .15s}
+.choixType button:hover{border-color:var(--gold-lo);transform:translateY(-2px)}
+.choixType button[aria-pressed=true]{border-color:var(--gold-hi);box-shadow:0 0 0 2px var(--gold),0 8px 24px rgba(0,0,0,.45)}
+.choixType button[aria-pressed=true] b::before{content:"✓ "}
+.choixType img{width:min(220px,80%);height:auto}
+.choixType b{font-family:var(--f-display);font-size:1.4rem;color:var(--gold-hi)}
+.choixType small{color:var(--muted);font-size:.88rem;max-width:340px}
+#fVeh[inert]{opacity:.45;filter:grayscale(.6)}
+#choisirAvant{margin:0 0 8px;color:var(--gold-hi)}
+fieldset.options{border:1px solid var(--gold-lo);border-radius:12px;padding:10px 12px;margin:10px 0;display:grid;gap:10px;background:#221d14}
+fieldset.options legend{padding:0 6px;color:var(--gold-hi);font-weight:700}
+fieldset.options label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+fieldset.options input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#d8b660}
+fieldset.options small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+@media(max-width:640px){.choixType{gap:8px}.choixType button{padding:10px 8px}.choixType b{font-size:1.1rem}.choixType small{font-size:.76rem}h2.etape{font-size:1.2rem}}
 </style>
 </head>
 <body>
@@ -92,18 +112,18 @@ header.top{background:linear-gradient(180deg,rgba(43,41,38,.97),rgba(22,21,19,.9
 </div></header>
 <main class="wrap">
   <section class="hero">
-    <h1>Mags et roues <em>qui fittent</em> votre véhicule</h1>
-    <p>Choisissez votre véhicule : on affiche seulement les roues compatibles (boulonnage, déport) et centrées sur le moyeu de votre véhicule : aucune bague de centrage, juste un ajustement parfait. Disponibles rapidement. Prix par roue, avant taxes.</p>
+    <h1>On vend des mags <em>et des roues</em></h1>
+    <p>Roues neuves pour votre véhicule, vendues et posées chez nous. On affiche seulement celles qui fittent : bon boulonnage, bon déport et centrées sur le moyeu, sans bague de centrage. Prix par roue, avant taxes.</p>
+    <ul class="atouts"><li>Roues neuves, livrées en 1 à 3 jours</li><li>Montage de vos pneus et balancement</li><li>Ajustement parfait garanti pour votre véhicule</li><li>Un 2e jeu pour l'hiver = changements de saison plus rapides</li></ul>
   </section>
-  <section class="types">
-    <img src="roues_types.svg" alt="À gauche, un mag d'aluminium à rayons ; à droite, une roue d'acier noire">
-    <ul>
-      <li><b>Mag d'aluminium (alliage)</b> : plus léger et plus beau. Parfait pour l'été ou pour garder votre véhicule chic. Le sel d'hiver peut l'abîmer avec le temps.</li>
-      <li><b>Roue d'acier</b> : robuste, moins chère, facile à réparer si elle plie. Le choix pratique pour vos pneus d'hiver.</li>
-      <li><b>Astuce</b> : avoir un 2e jeu de roues pour l'hiver, c'est des changements de saison plus rapides et moins chers, et vos pneus durent plus longtemps.</li>
-    </ul>
-  </section>
-  <form class="form" id="fVeh" onsubmit="return false">
+  <h2 class="etape"><span>1</span> Quel type de roue voulez-vous ?</h2>
+  <div class="choixType" id="choixType" role="group" aria-label="Type de roue">
+    <button type="button" data-t="alliage" aria-pressed="false"><img src="roue_alu.svg" alt=""><b>Mag d'aluminium</b><small>Plus léger et plus beau. Parfait pour l'été ou pour garder votre véhicule chic. Le sel d'hiver peut l'abîmer avec le temps.</small></button>
+    <button type="button" data-t="acier" aria-pressed="false"><img src="roue_acier.svg" alt=""><b>Roue d'acier</b><small>Robuste, moins chère, facile à réparer si elle plie. Le choix pratique pour vos pneus d'hiver.</small></button>
+  </div>
+  <h2 class="etape" id="etape2"><span>2</span> Votre véhicule</h2>
+  <p class="aide" id="choisirAvant">Choisissez d'abord le type de roue ci-dessus.</p>
+  <form class="form" id="fVeh" onsubmit="return false" inert>
     <label class="champ"><span>Marque</span><select id="vM"><option value="">—</option></select></label>
     <label class="champ"><span>Modèle</span><select id="vMo" disabled><option value="">—</option></select></label>
     <label class="champ"><span>Année</span><select id="vA" disabled><option value="">—</option></select></label>
@@ -112,8 +132,7 @@ header.top{background:linear-gradient(180deg,rgba(43,41,38,.97),rgba(22,21,19,.9
   <div id="res" hidden>
     <p class="monte" id="monte"></p>
     <div class="barre" id="barre"></div>
-    <h2 class="groupe" id="hAlliage">Mags d'aluminium</h2><div class="grille" id="gAlliage"></div>
-    <h2 class="groupe" id="hAcier">Roues d'acier</h2><div class="grille" id="gAcier"></div>
+    <h2 class="groupe" id="hRes"></h2><div class="grille" id="gRes"></div>
   </div>
   <p class="maj" id="maj"></p>
 </main>
@@ -128,7 +147,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const argent = v => v.toLocaleString("fr-CA", { style: "currency", currency: "CAD" });
 const DISPO = { p: "En stock chez le fournisseur · prête en 1 jour ouvrable", j3: "Livrée en 1 à 3 jours", dai: "Livrée en 1 à 2 jours" };
-const st = { cat: null, cle: null, diam: null };
+const st = { cat: null, cle: null, diam: null, type: "" };
+/* Étape 1 obligatoire : mag d'aluminium ou roue d'acier (David, 2026-12-10) */
+$("choixType").onclick = e => {
+  const b = e.target.closest("button[data-t]"); if (!b) return;
+  st.type = b.dataset.t; [...$("choixType").children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  $("fVeh").inert = false; $("fVeh").classList.add("pret"); $("choisirAvant").hidden = true;
+  if (st.cle && st.cat.veh[st.cle]) afficher(); else $("etape2").scrollIntoView({ behavior: "smooth", block: "start" });
+};
 function ouvrir(html) { $("dlgCorps").innerHTML = `<button class="ferme" type="button" onclick="document.getElementById('dlg').close()" aria-label="Fermer">✕</button>` + html; $("dlg").showModal(); }
 const opts = (sel, l) => { sel.innerHTML = '<option value="">—</option>' + l.map(v => `<option>${esc(v)}</option>`).join(""); sel.disabled = !l.length; };
 function vehs() { return Object.keys(st.cat.veh).map(k => k.split("|")); }
@@ -158,26 +184,42 @@ function afficher() {
     ` <span class="aide">Une roue d'un autre diamètre demande des pneus d'une autre grandeur : on vous conseille au besoin.</span>`;
   $("barre").innerHTML = '<span class="aide">Diamètre :</span>' + [0, ...diams].map(d => `<button class="btn2" type="button" data-d="${d}" aria-pressed="${st.diam === d}">${d ? d + " po" + (d === orig ? " (origine)" : "") : "Tous"}</button>`).join("");
   $("barre").onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; st.diam = +b.dataset.d; afficher(); };
+  if (!st.type) return;
   const f = l.filter(r => !st.diam || r.d === st.diam).sort((a, b) => a.prix - b.prix);
-  for (const [t, g, h] of [["alliage", "gAlliage", "hAlliage"], ["acier", "gAcier", "hAcier"]]) {
+  { const t = st.type, g = "gRes", h = "hRes";
     const x = f.filter(r => r.t === t).slice(0, t === "acier" ? 3 : Infinity); /* acier : les 3 moins chères seulement (David, 2026-12-09) */ $(g).innerHTML = ""; x.forEach(r => $(g).appendChild(carte(r)));
-    $(h).textContent = (t === "acier" ? "Roues d'acier" : "Mags d'aluminium") + " (" + x.length + ")";
-    if (!x.length) $(g).innerHTML = `<div class="vide">Aucune ${t === "acier" ? "roue d'acier" : "mag"} disponible dans ce diamètre en ce moment. Appelez-nous au ${TEL} : on vous en trouve.</div>`;
+    $(h).textContent = (t === "acier" ? "Roues d'acier" : "Mags d'aluminium") + " pour votre véhicule (" + x.length + ")";
+    if (!x.length) $(g).innerHTML = `<div class="vide">Aucune ${t === "acier" ? "roue d'acier" : "mag"} disponible dans ce diamètre en ce moment. Essayez l'autre type ou un autre diamètre, ou appelez-nous au ${TEL} : on vous en trouve.</div>`;
   }
   $("res").hidden = false;
+}
+/* Options suggérées avant de finaliser (David, 2026-12-10) : capteurs TPMS Autel 95 $/roue, entreposage 75 $/saison (4 pneus) */
+const TPMS_PRIX = 95, ENT_PRIX = 75;
+function optionsHtml(n, avecEnt) {
+  return `<fieldset class="options" id="qOpts"><legend>Avant de finaliser : voulez-vous ajouter…</legend>
+   <label><input type="checkbox" id="oTpms"><span><b>Capteurs de pression (TPMS)</b> · ${argent(TPMS_PRIX)} par roue, ${n} roues : ${argent(TPMS_PRIX * n)}<small>Capteurs Autel de qualité, pile longue durée, posés et programmés. Utile si votre véhicule a des capteurs : sinon le voyant reste allumé avec vos nouvelles roues.</small></span></label>
+   <label><input type="checkbox" id="oEnt"><span><b>Entreposage de vos pneus</b> · ${argent(ENT_PRIX)} par saison (4 pneus)<small>On garde vos pneus de l'autre saison au garage, au sec. Pas de place à faire chez vous.</small></span></label>
+  </fieldset>`;
+}
+function optionsChoisies(n) {
+  const t = !!($("oTpms") || {}).checked, e = !!($("oEnt") || {}).checked;
+  return { tpms: t ? n : 0, ent: e, montant: (t ? TPMS_PRIX * n : 0) + (e ? ENT_PRIX : 0) };
 }
 function reserver(r) {
   const s = (() => { try { return JSON.parse(localStorage.getItem("glg-client") || "{}"); } catch (e) { return {}; } })();
   ouvrir(`<h2>Réserver 4 roues</h2><p><b>${esc(r.m + " " + r.mo)}</b> · ${r.d} × ${esc(r.l)} po · ${esc(r.coul || "")}<br>${argent(r.prix)} / roue · 4 roues : <b>${argent(r.prix * 4)}</b> + taxes</p>
-   <p class="aide">On commande vos roues et on vous rappelle pour confirmer le prix total et fixer la pose. La pose comprend le montage de vos pneus, le nettoyage, des valves standard neuves et le balancement. Capteurs de pression (TPMS) au besoin : capteurs Autel de qualité, à pile longue durée, 95 $ par roue, posés et programmés.</p>
+   <p class="aide">On commande vos roues et on vous rappelle pour confirmer le prix total et fixer la pose. La pose comprend le montage de vos pneus, le nettoyage, des valves standard neuves et le balancement.</p>
    <div class="deux"><label class="champ"><span>Nom</span><input id="qNom" autocomplete="name" value="${esc(s.nom || "")}"></label><label class="champ"><span>Cellulaire</span><input id="qTel" inputmode="tel" autocomplete="tel" value="${esc(s.tel || "")}"></label></div>
    <label class="champ"><span>Courriel (optionnel)</span><input id="qCour" type="email" autocomplete="email" value="${esc(s.courriel || "")}"></label>
    <label class="champ"><span>Note (optionnel)</span><textarea id="qNote" rows="2" placeholder="Ex. j'ai déjà mes pneus d'hiver, je veux aussi des pneus…"></textarea></label>
    <input id="qSite" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+   ${optionsHtml(4, false)}
    <p class="aide" style="border-left:3px solid var(--gold-lo);padding-left:8px"><b>Annulation :</b> avisez-nous au moins 24 h à l'avance au ${TEL}. Sinon, des frais de retour de 15 % du prix des roues s'appliquent, car elles sont commandées pour vous.</p>
    <div id="qMsg"></div><button class="btnor" id="qGo" type="button" style="width:100%">Envoyer ma réservation</button>`);
+  const totalTxt = () => { const o = optionsChoisies(4); $("qGo").textContent = "Envoyer ma réservation · " + argent(r.prix * 4 + o.montant) + " + taxes"; };
+  $("qOpts").onchange = totalTxt; totalTxt();
   $("qGo").onclick = async () => {
-    const b = $("qGo"); b.disabled = true; b.textContent = "Envoi…";
+    const b = $("qGo"), avant = b.textContent; b.disabled = true; b.textContent = "Envoi…";
     try {
       localStorage.setItem("glg-client", JSON.stringify(Object.assign(s, { nom: $("qNom").value, tel: $("qTel").value, courriel: $("qCour").value })));
       const [ma, mo, an] = st.cle.split("|");
@@ -185,10 +227,11 @@ function reserver(r) {
         type: "roues", nom: $("qNom").value, tel: $("qTel").value, courriel: $("qCour").value, taille: "ROUES " + r.d + "x" + r.l + " " + r.bp, qte: "4",
         annee: an, marque: ma, modele: mo, saison: r.t === "acier" ? "Roue d'acier" : "Mag d'aluminium",
         note: ("4 × " + r.m + " " + r.mo + " " + r.d + "x" + r.l + " " + r.bp + " déport " + r.off + " moyeu " + r.cb + " " + (r.coul || "") + " · " + (r.four === "dai" ? "Direct Auto Import" : "Stox") + " code " + r.code + " · " + argent(r.prix) + "/roue · " + (DISPO[r.dispo] || "") + ($("qNote").value.trim() ? " · Note du client : " + $("qNote").value.trim() : "")),
+        tpms: optionsChoisies(4).tpms, entreposage: optionsChoisies(4).ent,
         site: $("qSite").value } }) }).then(x => x.json());
       if (!j.ok) throw new Error(j.erreur || "Erreur");
       $("dlgCorps").innerHTML = `<button class="ferme" type="button" onclick="document.getElementById('dlg').close()" aria-label="Fermer">✕</button><h2>Merci !</h2><p>Votre réservation est envoyée. On vous rappelle rapidement pour confirmer.</p>`;
-    } catch (e) { $("qMsg").innerHTML = `<div class="msg">${esc(e.message || e)}</div>`; b.disabled = false; b.textContent = "Envoyer ma réservation"; }
+    } catch (e) { $("qMsg").innerHTML = `<div class="msg">${esc(e.message || e)}</div>`; b.disabled = false; b.textContent = avant; }
   };
 }
 (async () => {
