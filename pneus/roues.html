@@ -73,6 +73,15 @@ dialog::backdrop{background:rgba(0,0,0,.6)}.ferme{float:right;background:none;bo
   dialog{width:100vw;max-width:100vw;border-radius:16px 16px 0 0;margin:auto auto 0}
   .deux{grid-template-columns:1fr}
 }
+/* ===== Fond tôle à carreaux du garage (David, 2026-12-09) ===== */
+body{background:linear-gradient(180deg,rgba(10,9,8,.25),rgba(10,9,8,.55)),url(fond-tole.svg) repeat #1a1917;background-attachment:fixed}
+header.top{background:linear-gradient(180deg,rgba(43,41,38,.97),rgba(22,21,19,.97));border-bottom:2px solid #c99a2e}
+.chercher,.carte,.vitrine,.introuv,.vide{background:rgba(24,22,19,.94)!important;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+.carte{border-color:#4a4438}
+.carte .img{background:radial-gradient(circle at 50% 42%,#fff 0%,#f6f3ec 55%,#e4ddcf 100%)}
+.carte .img img{mix-blend-mode:multiply;object-fit:contain}
+.types,.form,form{box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@media(max-width:640px){.carte .img{aspect-ratio:1/1!important;min-height:0!important;align-self:start;margin:10px 0 0 10px;border-radius:12px}.carte .img img{max-width:90%;max-height:90%}}
 </style>
 </head>
 <body>
