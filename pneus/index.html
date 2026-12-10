@@ -831,12 +831,12 @@ function libres(d, day) {
   return res;
 }
 /* Options suggérées avant de finaliser (David, 2026-12-10) : capteurs TPMS Autel 95 $/roue, entreposage 75 $/saison (4 pneus = 18,75 $/pneu) */
-const TPMS_PRIX = 95, ENT_PNEU = 18.75, ENT_RABAIS = 5; /* rabais 20 $ (5 $/pneu) sur l'entreposage quand le client achète ses pneus chez nous (David, 2026-12-10) */
-const optMontant = q => (R.tpms ? TPMS_PRIX * q : 0) + (R.ent ? (ENT_PNEU - ENT_RABAIS) * q : 0);
+const TPMS_PRIX = 95, ENT_PNEU = 18.75, ENT_RABAIS = 5; /* rabais 20 $ (5 $/pneu) sur l'entreposage quand le client achète ses pneus chez nous ; on entrepose toujours un ensemble de 4 pneus (David, 2026-12-10) */
+const optMontant = q => (R.tpms ? TPMS_PRIX * q : 0) + (R.ent ? (ENT_PNEU - ENT_RABAIS) * 4 : 0);
 function optionsHtml(q) {
   return `<fieldset class="options" id="rOpts"><legend>Avant de finaliser : voulez-vous ajouter…</legend>
    <label><input type="checkbox" id="oTpms"${R.tpms ? " checked" : ""}><span><b>Capteurs de pression (TPMS)</b> · ${argent(TPMS_PRIX)} par roue, ${q} roue${q > 1 ? "s" : ""} : ${argent(TPMS_PRIX * q)}<small>Capteurs Autel de qualité, pile longue durée, posés et programmés. Utile si vos roues n'ont pas de capteurs (ex. 2e jeu de roues) : sinon le voyant reste allumé.</small></span></label>
-   <label><input type="checkbox" id="oEnt"${R.ent ? " checked" : ""}><span><b>Entreposage de vos pneus</b> · <s>${argent(ENT_PNEU * q)}</s> <b style="color:var(--gold-hi)">${argent((ENT_PNEU - ENT_RABAIS) * q)}</b> par saison${q === 4 ? " (4 pneus)" : ""}<small><b style="color:#7fe0bd">${argent(ENT_RABAIS * q)} de rabais</b> parce que vous achetez vos pneus chez nous. On garde vos pneus de l'autre saison au garage, au sec. Pas de place à faire chez vous.</small></span></label>
+   <label><input type="checkbox" id="oEnt"${R.ent ? " checked" : ""}><span><b>Entreposage de vos pneus</b> · <s>${argent(ENT_PNEU * 4)}</s> <b style="color:var(--gold-hi)">${argent((ENT_PNEU - ENT_RABAIS) * 4)}</b> par saison (ensemble de 4 pneus)<small><b style="color:#7fe0bd">${argent(ENT_RABAIS * 4)} de rabais</b> parce que vous achetez vos pneus chez nous. On garde vos pneus de l'autre saison au garage, au sec. Pas de place à faire chez vous.</small></span></label>
   </fieldset>`;
 }
 function reserver(p) {
