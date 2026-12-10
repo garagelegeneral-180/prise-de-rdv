@@ -198,7 +198,7 @@ const TPMS_PRIX = 95, ENT_PRIX = 75;
 function optionsHtml(n, avecEnt) {
   return `<fieldset class="options" id="qOpts"><legend>Avant de finaliser : voulez-vous ajouter…</legend>
    <label><input type="checkbox" id="oTpms"><span><b>Capteurs de pression (TPMS)</b> · ${argent(TPMS_PRIX)} par roue, ${n} roues : ${argent(TPMS_PRIX * n)}<small>Capteurs Autel de qualité, pile longue durée, posés et programmés. Utile si votre véhicule a des capteurs : sinon le voyant reste allumé avec vos nouvelles roues.</small></span></label>
-   <label><input type="checkbox" id="oEnt"><span><b>Entreposage de vos pneus</b> · ${argent(ENT_PRIX)} par saison (4 pneus)<small>On garde vos pneus de l'autre saison au garage, au sec. Pas de place à faire chez vous.</small></span></label>
+   <label><input type="checkbox" id="oEnt"><span><b>Entreposage de vos pneus</b> · ${argent(ENT_PRIX)} par saison (4 pneus)<small>On garde vos pneus de l'autre saison au garage, au sec. Pas de place à faire chez vous. 20 $ de rabais si vous achetez aussi vos pneus chez nous.</small></span></label>
   </fieldset>`;
 }
 function optionsChoisies(n) {
