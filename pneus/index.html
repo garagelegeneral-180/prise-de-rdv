@@ -244,6 +244,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
 .carte .img img,.fiche .img img{position:absolute;left:0;top:4%;width:100%;height:89%;max-height:none}
 .carte .img::after,.fiche .img::after{content:"";position:absolute;left:30%;right:30%;bottom:6%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,45,20,.30),transparent);z-index:0}
 .carte .img .badges{z-index:2}
+/* Fiche sur cellulaire : photo dans son cadre, défilement, retour (David, 2026-12-12) */
+.carte .img,.fiche .img{position:relative}
+dialog{max-height:92dvh;overscroll-behavior:contain}.dlg{max-height:92dvh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:620px){dialog,.dlg{max-height:90dvh}}
 .carte{transition:border-color .15s,transform .15s,box-shadow .15s}
 .carte:hover{border-color:#d8b660!important;box-shadow:0 0 0 1px #d8b660,0 12px 30px rgba(0,0,0,.55)!important}
 .carte:hover .img img{transform:scale(1.04);transition:transform .25s}
@@ -776,7 +781,12 @@ window.ficheId = id => fiche(st.cat.pneus[id]);
 window.reserverId = id => reserver(st.cat.pneus[id]);
 
 /* ===== Fiche détaillée ===== */
-function ouvrir(html) { $("dlgCorps").innerHTML = '<button class="ferme" type="button" onclick="document.getElementById(\'dlg\').close()" aria-label="Fermer">✕</button>' + html; if (!$("dlg").open) $("dlg").showModal(); $("dlgCorps").scrollTop = 0; }
+function ouvrir(html) { $("dlgCorps").innerHTML = '<button class="ferme" type="button" onclick="document.getElementById(\'dlg\').close()" aria-label="Fermer">✕</button>' + html; if (!$("dlg").open) { $("dlg").showModal(); try { history.pushState({ dlg: 1 }, "", location.href); dlgPousse = true; } catch (e) {} } $("dlgCorps").scrollTop = 0; }
+/* Bouton Retour du cellulaire : ferme la fiche au lieu de quitter la page (David, 2026-12-12) */
+let dlgPousse = false;
+addEventListener("popstate", () => { if (dlgPousse) { dlgPousse = false; if ($("dlg").open) $("dlg").close(); } });
+$("dlg").addEventListener("close", () => { if (dlgPousse) { dlgPousse = false; history.back(); } });
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
 function fiche(p) {
   const m = mod(p), c = calcul(p, 4), spM = m.sp || {}, meme = m.spTaille && m.spTaille === String(p.d.match(/(\d{3})\/(\d{2})Z?R(\d{2})/) || []).split(",").slice(1).join("");
   // les données propres à une grandeur (charge, largeur, diamètre, poids, jantes) ne valent que pour la grandeur de la fiche Stox
