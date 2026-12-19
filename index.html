@@ -118,10 +118,13 @@ input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg)
 .photos .ph.on::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--ok);font-weight:700}
 .photos input{display:none}
 .err{color:var(--err);margin:0}
+.primary.off{opacity:.45}
+#barMsg{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--bg,#fff);border:1px solid var(--err);font-weight:600}
 .loading{color:var(--muted);font-size:.95rem}
 .bar{position:sticky;bottom:0;z-index:5;margin-inline:-16px;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
 .bar .in{display:flex;align-items:center;gap:10px}
 .bar .info{flex:1;min-width:0;font-size:.9rem;color:var(--muted)}
+@media (max-width:480px){.bar .info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}}
 .bar .info b{display:block;color:var(--ink);font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:880px){
   .bar{position:static;margin:0;border:0;background:none;padding:0}
@@ -190,7 +193,7 @@ aside.side h2{font-size:1.3rem}
         <div class="fields">
           <label class="full">Nom complet<input id="nom" autocomplete="name" maxlength="80"></label>
           <label class="full">Courriel (optionnel)<input id="courriel" type="email" autocomplete="email" maxlength="120"></label>
-          <label class="trap" aria-hidden="true">Site web<input id="site" tabindex="-1" autocomplete="off"></label>
+          <label class="trap" aria-hidden="true">Laisser vide<input id="site" name="zz_hp" tabindex="-1" autocomplete="off"></label>
         </div>
         <p class="muted">La confirmation de votre rendez-vous vous sera envoyée par texto à ce numéro.</p>
         <h2 style="font-size:1.25rem">Votre véhicule</h2>
@@ -245,6 +248,7 @@ aside.side h2{font-size:1.3rem}
       </section>
 
       <div class="bar" id="bar">
+        <p class="err" id="barMsg" role="alert" hidden></p>
         <div class="in">
           <button type="button" class="ghost" id="back" hidden>Retour</button>
           <div class="info" id="barInfo"><b>Choisissez vos travaux</b></div>
@@ -426,7 +430,9 @@ function recapRows() {
     ...(Object.keys(st.photos).length ? [["Photos", Object.keys(st.photos).join(", ")]] : [])]
     .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
 }
-const telOk = () => /^1?\d{10}$/.test($("tel").value.replace(/\D/g, ""));
+/* Cellulaire : tous les formats sont acceptés (8196745753, 819-674-5753, 1-819674-5753, 1-(819)-674-5753, +1 819 674 5753…) */
+const telChiffres = () => $("tel").value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+const telOk = () => telChiffres().length === 10;
 const mailOk = () => { const v = $("courriel").value.trim(); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
 /* ===== Identification par le cellulaire (2026-12-02) ===== */
 const champsVeh = () => ["vAnnee", "vMarque", "vModele"].map(id => $(id).closest("label"));
@@ -467,6 +473,7 @@ async function identifier(force) {
 }
 $("idBtn").onclick = () => identifier(true);
 $("tel").addEventListener("input", () => { if ($("tel").value.replace(/\D/g, "").length >= 10) identifier(false); });
+$("tel").addEventListener("blur", () => { if (telOk()) $("tel").value = telChiffres().replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2-$3"); });
 $("tel").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); identifier(true); } });
 ["vAnnee", "vMarque", "vModele"].forEach(id => $(id).addEventListener("input", () => { if (st.vehId) { st.vehId = 0; st.vehAuto = false; [...$("idVehs").children].forEach(b => b.setAttribute("aria-pressed", "false")); } }));
 function canNext() {
@@ -477,6 +484,24 @@ function canNext() {
   if (st.step === 3) return $("nom").value.trim() && telOk() && mailOk() && !!vehTxt() && !st.demo;
   return false;
 }
+/* Ce qui manque pour continuer : affiché au-dessus du bouton au lieu d'un bouton qui ne réagit pas */
+function manque() {
+  if (st.step === 0) {
+    if (!st.servs.length) return "Choisissez au moins un travail.";
+    if (st.servs.includes("Autre") && !$("autre").value.trim()) return "Décrivez le problème en quelques mots.";
+    if (aReparation() && st.dejaDiag === null) return "Indiquez si le problème a déjà été diagnostiqué.";
+  }
+  if (st.step === 1 || st.step === 3) {
+    if (!telOk()) return "Entrez votre numéro de cellulaire (10 chiffres, par exemple 819 674-5753).";
+    if (!$("nom").value.trim()) return "Entrez votre nom.";
+    if (!mailOk()) return "L'adresse courriel n'est pas valide. Corrigez-la ou laissez-la vide.";
+    if (!vehTxt()) return "Entrez l'année, la marque et le modèle de votre véhicule.";
+  }
+  if (st.step === 2 && !st.slot) return "Choisissez une journée, puis une heure.";
+  if (st.step === 3 && st.demo) return `La réservation en ligne n'est pas disponible pour le moment. Appelez-nous au ${TEL_GARAGE}.`;
+  return "";
+}
+function msgBar(t, k) { const b = $("barMsg"); b.textContent = t || ""; b.hidden = !t; b.dataset.k = t ? (k || "") : ""; }
 function update() {
   document.querySelectorAll(".pane[data-step]").forEach(p => p.hidden = st.done || +p.dataset.step !== st.step);
   [...$("progress").children].forEach((li, i) => { li.classList.toggle("on", i <= st.step); li.hidden = st.estime && i === 2; });
@@ -484,7 +509,9 @@ function update() {
   $("progress").hidden = st.done;
   $("back").hidden = st.step === 0 || st.done;
   if (!st.busy) $("next").textContent = st.step === 3 ? (st.demo ? "Réservation non disponible" : st.estime ? "Envoyer ma demande d'estimé" : "Confirmer le rendez-vous") : "Continuer";
-  $("next").disabled = !canNext();
+  $("next").disabled = !!st.busy;
+  $("next").classList.toggle("off", !canNext());
+  if ($("barMsg").dataset.k === "manque" && canNext()) msgBar("");
   const m = dur();
   $("barInfo").innerHTML = st.servs.length
     ? `<b>${esc(st.servs.length > 1 ? st.servs.length + " travaux" : st.servs[0])}${st.estime ? "" : " · " + dureeTxt(m)}</b>${st.estime ? "Estimé seulement" : st.slot ? esc(dayLong(st.day) + " à " + fmtFr(st.slot.t)) : "Temps estimé"}`
@@ -495,6 +522,7 @@ function update() {
 }
 function go(n) {
   st.step = n;
+  msgBar("");
   if (n === 2) renderDays();
   update();
   try { document.querySelector("header").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch {}
@@ -502,7 +530,7 @@ function go(n) {
 
 /* ===== Actions ===== */
 $("back").onclick = () => go(st.estime && st.step === 3 ? 1 : st.step - 1);
-$("next").onclick = () => { if (st.step < 3) go(st.estime && st.step === 1 ? 3 : st.step + 1); else book(); };
+$("next").onclick = () => { if (st.busy) return; if (!canNext()) { msgBar(manque() || "Vérifiez les renseignements ci-dessus.", "manque"); return; } if (st.step < 3) go(st.estime && st.step === 1 ? 3 : st.step + 1); else book(); };
 $("estimeBtn").onclick = () => { st.estime = !st.estime; st.slot = null; $("estimeBtn").setAttribute("aria-pressed", st.estime); $("estimeTxt").hidden = !st.estime; update(); };
 
 /* ===== Photos optionnelles : réduites dans le téléphone avant l'envoi (1600 px, JPEG) ===== */
@@ -537,12 +565,12 @@ function renderPhotos() {
   });
 }
 renderPhotos();
-["prec", "autre", "vAnnee", "vMarque", "vModele", "nom", "tel", "courriel"].forEach(id => $(id).addEventListener("input", update));
+["prec", "autre", "vAnnee", "vMarque", "vModele", "nom", "tel", "courriel"].forEach(id => { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
 $("diagSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.dejaDiag = b.dataset.v === "true"; st.slot = null; renderServices(); update(); };
 $("mode").onclick = e => { const b = e.target.closest("button"); if (!b) return; st.mode = b.dataset.v; [...$("mode").children].forEach(x => x.setAttribute("aria-pressed", x === b)); update(); };
 
 async function book() {
-  const msg = $("msg"); msg.hidden = true;
+  const msg = $("msg"); msg.hidden = true; msgBar("");
   st.busy = true; $("next").textContent = "Réservation…"; update();
   try {
     const r = await serveur(st.estime ? "estime" : "reserver", {
@@ -584,6 +612,7 @@ async function book() {
     }
     msg.textContent = texte || `La réservation n'a pas pu être enregistrée. Appelez-nous au ${TEL_GARAGE}.`;
     msg.hidden = false;
+    msgBar(msg.textContent, "serveur");
     if (st.step === 2) { $("slotHint").textContent = msg.textContent; }
     update();
   }
